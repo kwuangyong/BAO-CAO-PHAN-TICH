@@ -31,6 +31,8 @@ def pe_target(net_income, shares, multiple) -> Decimal:
 def ev_ebitda_target(ebitda, multiple, net_debt, minorities, shares) -> Decimal:
     if D(ebitda) <= 0:
         raise ValuationError("EV/EBITDA undefined for non-positive EBITDA")
+    if D(shares) <= 0:
+        raise ValuationError("share count must be positive")
     ev = D(ebitda) * D(multiple)
     return (ev - D(net_debt) - D(minorities)) / D(shares)
 
@@ -57,13 +59,15 @@ def fcff_dcf(fcff: Sequence, wacc, g, net_debt, shares, minorities=0,
     pv = Decimal(0)
     for t, cf in enumerate(fcff, start=1):
         exp = D(t) - (Decimal("0.5") if mid_year else 0)
-        pv += D(cf) / (1 + wacc) ** int(exp) if not mid_year else D(cf) / Decimal(float((1 + wacc)) ** float(exp))
+        pv += D(cf) / (1 + wacc) ** exp
     n = len(fcff)
     tcf = D(terminal_fcff) if terminal_fcff is not None else D(fcff[-1]) * (1 + g)
     tv = tcf / (wacc - g)
     pv_tv = tv / (1 + wacc) ** n
     ev = pv + pv_tv
     equity = ev - D(net_debt) - D(minorities)
+    if D(shares) <= 0:
+        raise ValuationError("share count must be positive")
     return DCFResult(ev, pv, pv_tv, pv_tv / ev, equity, equity / D(shares))
 
 
@@ -83,6 +87,8 @@ def justified_pb(roe, cost_of_equity, g) -> Decimal:
 
 
 def upside(target, price) -> Decimal:
+    if D(price) <= 0:
+        raise ValuationError("reference price must be positive")
     return D(target) / D(price) - 1
 
 

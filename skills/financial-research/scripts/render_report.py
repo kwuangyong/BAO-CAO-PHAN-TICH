@@ -12,7 +12,7 @@ from reportlab.lib.styles import ParagraphStyle
 from reportlab.lib.units import mm
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
-from reportlab.platypus import (SimpleDocTemplate, Paragraph, Spacer, Table, TableStyle, PageBreak, KeepTogether)
+from reportlab.platypus import (CondPageBreak, SimpleDocTemplate, Paragraph, Spacer, Table, TableStyle, PageBreak, KeepTogether)
 from reportlab.graphics.shapes import Drawing, String
 from reportlab.graphics.charts.lineplots import LinePlot
 from reportlab.graphics.charts.barcharts import VerticalBarChart
@@ -45,6 +45,9 @@ class Raw(str):
 
 
 INT_UNITS = {"cp", "phiên"}
+KIND_VI = {"actual": "thực tế", "forecast": "dự phóng", "assumption": "giả định", "derived": "tính toán",
+           "broker_estimate": "ước tính CTCK"}
+NA = "không khả dụng"
 
 
 def fmt(v, unit=""):
@@ -67,8 +70,11 @@ def _styles():
     base = dict(fontName="FR", fontSize=9.2, leading=12.5)
     return {
         "h1": ParagraphStyle("h1", fontName="FR-B", fontSize=17, leading=22, textColor=NAVY, spaceAfter=6),
-        "h2": ParagraphStyle("h2", fontName="FR-B", fontSize=12, leading=16, textColor=NAVY, spaceBefore=10, spaceAfter=4),
+        "h2": ParagraphStyle("h2", fontName="FR-B", fontSize=12, leading=16, textColor=NAVY, spaceBefore=10, spaceAfter=4,
+                             keepWithNext=1),
         "p": ParagraphStyle("p", **base, spaceAfter=4),
+        "h3": ParagraphStyle("h3", fontName="FR-B", fontSize=10, leading=13, textColor=NAVY, spaceBefore=6,
+                             spaceAfter=2, keepWithNext=1),
         "small": ParagraphStyle("s", fontName="FR", fontSize=7.4, leading=9.5, textColor=colors.HexColor("#555555")),
         "cell": ParagraphStyle("c", fontName="FR", fontSize=8, leading=10),
         "cellb": ParagraphStyle("cb", fontName="FR-B", fontSize=8, leading=10, textColor=colors.white),
@@ -81,14 +87,20 @@ class Builder:
         self.st = _styles()
         self.story = []
         self.shown = []   # (claim, displayed text) for validation
+        self.missing = []
 
     def P(self, text, style="p"):
+        if style in ("h2", "h3"):   # never leave a heading alone at the bottom of a page
+            self.story.append(CondPageBreak((45 if style == "h2" else 30) * mm))
         self.story.append(Paragraph(text, self.st[style]))
 
     def val(self, name):
-        c = self.m.ledger.get(name)
+        c = self.m.ledger.claims.get(name)
+        if c is None:
+            self.missing.append(name)
+            return NA
         txt = fmt(c.value, c.unit)
-        self.shown.append((name, c.value))
+        self.shown.append((name, txt))      # displayed TEXT, validated against the ledger after formatting
         return txt
 
     def table(self, header, rows, widths=None, note=None):
@@ -105,20 +117,29 @@ class Builder:
             ("ALIGN", (1, 1), (-1, -1), "RIGHT"),
         ]))
         block = [t]
+        if len(data) <= 1:
+            return
         if note:
             block.append(Paragraph(note, self.st["small"]))
-        self.story.append(KeepTogether(block))
+        # short tables stay in one piece; long ones split across pages with the header row repeated
+        self.story.extend(block) if len(data) > 25 else self.story.append(KeepTogether(block))
         self.story.append(Spacer(1, 4))
 
     def kv(self, pairs, note=None):
-        self.table(["Chỉ tiêu", "Giá trị", "Đơn vị", "Kỳ", "Loại"],
-                   [[lab, name, self.m.ledger.get(name).unit, self.m.ledger.get(name).period, self.m.ledger.get(name).kind]
-                    for lab, name in pairs if name in self.m.ledger.claims],
+        rows = []
+        for lab, name in pairs:
+            c = self.m.ledger.claims.get(name)
+            if c is None:
+                self.missing.append(name)
+                rows.append([lab, Raw(NA), "", "", ""])
+            else:
+                rows.append([lab, name, c.unit, c.period, KIND_VI.get(c.kind, c.kind)])
+        self.table(["Chỉ tiêu", "Giá trị", "Đơn vị", "Kỳ", "Loại"], rows,
                    widths=[60 * mm, 28 * mm, 28 * mm, 34 * mm, 26 * mm], note=note)
 
     def price_chart(self):
         pts = self.m.series.get("price")
-        if not pts:
+        if not pts or len(pts) < 2:
             return
         d = Drawing(170 * mm, 55 * mm)
         lp = LinePlot()
@@ -138,7 +159,7 @@ class Builder:
 
     def quarterly_chart(self):
         q = self.m.series.get("quarterly")
-        if not q:
+        if not q or len(q) < 2:
             return
         d = Drawing(170 * mm, 60 * mm)
         bc = VerticalBarChart()
@@ -186,6 +207,11 @@ def render(model: ResearchModel, out_path, font_regular=None, font_bold=None) ->
                     "không phải lợi nhuận đảm bảo.")
     if inp.get("thesis"):
         b.P("Luận điểm của chuyên viên (đầu vào, không phải dữ liệu MCP): " + inp["thesis"])
+    if inp.get("risks"):
+        b.P("<b>Rủi ro chính:</b> " + " ".join(inp["risks"][:2]))
+    if m.blocked:
+        b.P("<b>Hạn chế quan trọng:</b> chưa thực hiện " + ", ".join(dict.fromkeys(n for n, _ in m.blocked))
+            + " do thiếu đầu vào (chi tiết mục 13).")
 
     # 2. Data & method
     b.P("2. Dữ liệu và phương pháp", "h2")
@@ -207,18 +233,21 @@ def render(model: ResearchModel, out_path, font_regular=None, font_bold=None) ->
         b.quarterly_chart()
         t = m.tables["quarterly"]
         b.table(t["header"], t["rows"], note="Nguồn: get_fundamentals (Q). EPS/ROE theo định nghĩa nguồn, chưa chuẩn hóa.")
-        ytd = [(f"Doanh thu {L['ytd.rev'].period}", "ytd.rev"), ("Tăng trưởng DT cùng kỳ", "ytd.rev_yoy"),
-               (f"LNST {L['ytd.ni'].period}", "ytd.ni"), ("Tăng trưởng LNST cùng kỳ", "ytd.ni_yoy"),
-               ("LNST 4 quý gần nhất", "ttm.ni")] if "ytd.rev" in L else []
-        ytd += [("Chênh lệch DT YTD MCP vs BCTC", "recon.ytd.rev"), ("Chênh lệch LNST YTD MCP vs BCTC", "recon.ytd.ni")]
-        b.kv(ytd, note="Đối chiếu MCP với BCTC công bố; ngưỡng chấp nhận 0,2%.")
+        ytd = [("Doanh thu lũy kế năm", "ytd.rev"), ("Tăng trưởng DT cùng kỳ", "ytd.rev_yoy"),
+               ("LNST lũy kế năm", "ytd.ni"), ("Tăng trưởng LNST cùng kỳ", "ytd.ni_yoy"),
+               ("LNST 4 quý gần nhất", "ttm.ni")]
+        if any(k.startswith("disc.") for k in L):
+            ytd += [("Chênh lệch DT lũy kế MCP vs BCTC", "recon.ytd.rev"),
+                    ("Chênh lệch LNST lũy kế MCP vs BCTC", "recon.ytd.ni")]
+        b.kv(ytd, note="Kỳ của từng dòng ở cột Kỳ. Đối chiếu MCP với BCTC công bố; ngưỡng chấp nhận 0,2%.")
 
     # 5. Balance sheet & cash flow
     disc = [(c.formula, n) for n, c in L.items() if n.startswith("disc.")]
     if disc:
         b.P("5. Bảng cân đối và dòng tiền", "h2")
-        b.kv(disc + [("Biên LN gộp lũy kế", "calc.gm_ytd"), ("FCF đơn giản (CFO − capex)", "calc.fcf"),
-                     ("Tiền ròng (proxy thanh khoản)", "calc.net_cash")],
+        nc = [("Tiền ròng (proxy thanh khoản)", "calc.net_cash")] if "calc.net_cash" in L else \
+             [("Tiền + ĐTNH − nợ vay ngắn hạn (chưa trừ nợ dài hạn)", "calc.net_cash_st")]
+        b.kv(disc + [("Biên LN gộp lũy kế", "calc.gm_ytd"), ("FCF đơn giản (CFO − capex)", "calc.fcf")] + nc,
              note="Nguồn: BCTC hợp nhất do chuyên viên cung cấp (xem Phụ lục). FCF đơn giản chưa trừ lãi vay/cổ tức; "
                   "tiền ròng là proxy, không phải toàn bộ là tiền tự do.")
 
@@ -242,13 +271,28 @@ def render(model: ResearchModel, out_path, font_regular=None, font_bold=None) ->
         b.table(t["header"], t["rows"], note=f"Nguồn: {inp['forecast']['source']}. " + inp["forecast"].get("note", ""))
 
     # 8. Valuation
-    b.P("8. Định giá theo kịch bản", "h2")
-    if "pe" in m.tables:
-        t = m.tables["pe"]
+    t = m.tables.get("pe")
+    mode = t["mode"] if t else None
+    b.P("8. Độ nhạy theo hệ số P/E" if mode == "multiple_sensitivity" else "8. Định giá theo kịch bản", "h2")
+    if t:
+        if mode == "multiple_sensitivity":
+            first = t["rows"][0][1]
+            b.P(f"Các mức P/E dưới đây dùng cùng một LNST chuẩn hóa {b.val(first)} tỷ đồng; đây là độ nhạy theo "
+                "bội số, không phải kịch bản lợi nhuận bear/bull.")
         b.table(t["header"], t["rows"], note=inp["valuation"]["pe"].get("note", ""))
-    for k, lab in (("val.ev_ebitda.post", "EV/EBITDA"), ("val.dcf.post", "DCF FCFF")):
-        if k in L:
-            b.kv([(lab, k)])
+    for key, lab in (("ev_ebitda", "EV/EBITDA"), ("dcf", "DCF FCFF")):
+        k = f"val.{key}"
+        if f"{k}.post" not in L:
+            continue
+        b.P(f"Kiểm tra chéo – {lab}: cầu nối EV → vốn chủ", "p")
+        rows = [("EBITDA", f"{k}.ebitda"), ("Bội số EV/EBITDA", f"{k}.mult")] if key == "ev_ebitda" else \
+               [("PV dòng tiền giai đoạn dự phóng", f"{k}.pv_explicit"), ("PV giá trị cuối kỳ", f"{k}.pv_terminal"),
+                ("Tỷ trọng giá trị cuối kỳ", f"{k}.tv_share")]
+        rows += [("Giá trị doanh nghiệp (EV)", f"{k}.ev"), ("Trừ: nợ ròng", f"{k}.net_debt"),
+                 ("Trừ: lợi ích CĐ không kiểm soát", f"{k}.minorities"), ("Giá trị vốn chủ", f"{k}.equity"),
+                 ("Giá trị/cp sau sự kiện", f"{k}.post"), ("Tương đương trước quyền", f"{k}.incl"),
+                 ("Chênh lệch so với giá", f"{k}.upside")]
+        b.kv(rows)
 
     # 9. Sensitivity
     sens = [(c.formula, n) for n, c in L.items() if n.startswith("sens.")]
@@ -287,17 +331,20 @@ def render(model: ResearchModel, out_path, font_regular=None, font_bold=None) ->
 
     # 13. Limitations
     b.story.append(PageBreak())
-    b.P("13. Hạn chế, khoảng trống dữ liệu và phân tích chưa thực hiện", "h2")
-    for name, why in m.blocked:
-        b.P(f"• Chưa thực hiện – {name}: {why}")
-    for topic, g in dict.fromkeys(m.gaps):
-        b.P(f"• Khoảng trống – {topic}: {g}")
+    b.P("13. Hạn chế", "h2")
+    b.P("13.1. Phân tích chưa thể thực hiện", "h3")
+    for name, why in dict.fromkeys(m.blocked) or [("—", "không có")]:
+        b.P(f"• {name}: {why}")
+    b.P("13.2. Dữ liệu còn thiếu", "h3")
+    gaps = list(dict.fromkeys(m.gaps)) + [("Báo cáo", f"chỉ tiêu không khả dụng: {n}") for n in dict.fromkeys(b.missing)]
+    for topic, g in gaps or [("—", "không có")]:
+        b.P(f"• {topic}: {g}")
     b.P("Phụ lục A. Nguồn", "h2")
     for s in dict.fromkeys(m.sources):
         b.P(s, "small")
     b.P("Phụ lục B. Sổ kiểm toán số liệu", "h2")
     b.table(["Mã claim", "Giá trị", "Đơn vị", "Kỳ", "Loại", "Công thức"],
-            [[Raw(n), n, c.unit, c.period, c.kind, c.formula] for n, c in L.items()],
+            [[Raw(n), n, c.unit, c.period, KIND_VI.get(c.kind, c.kind), c.formula] for n, c in L.items()],
             widths=[40 * mm, 22 * mm, 22 * mm, 26 * mm, 22 * mm, 48 * mm])
     b.P("Tuyên bố miễn trừ: Tài liệu chỉ phục vụ nghiên cứu, không phải lời khuyên đầu tư. Các kịch bản không "
         "hàm ý xác suất. Dữ liệu LATEST_SNAPSHOT không dùng cho kiểm định lịch sử theo thời điểm.", "small")
@@ -309,4 +356,6 @@ def render(model: ResearchModel, out_path, font_regular=None, font_bold=None) ->
                             author="financial-research skill")
     foot = f"{tk} · {inp['research_date']} · financial-research · không phải khuyến nghị đầu tư" + (" · SYNTHETIC" if m.synthetic else "")
     doc.build(b.story, onFirstPage=lambda c, d: _footer(c, d, foot), onLaterPages=lambda c, d: _footer(c, d, foot))
-    return {"path": str(out_path), "shown": b.shown}
+    from .validate import check_displayed_against_ledger
+    check_displayed_against_ledger(b.shown, m.ledger)
+    return {"path": str(out_path), "shown": b.shown, "missing": b.missing}

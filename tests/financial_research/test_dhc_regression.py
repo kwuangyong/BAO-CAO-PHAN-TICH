@@ -6,7 +6,7 @@ import pytest
 from scripts import mcp_adapter as A
 from scripts.research import build, load_inputs
 from scripts.render_report import render
-from scripts.validate import check_tables_against_ledger
+from scripts.validate import check_displayed_against_ledger
 
 ROOT = Path(__file__).resolve().parents[2]
 SNAP = Path(__file__).parent / "fixtures/private/DHC_ALGO_snapshot_20261217.json"
@@ -37,7 +37,7 @@ def test_eps_field_is_ttm(m):
 
 def test_statements_and_actions(m):
     rel(m.v("calc.gm_ytd"), "22.99", "0.001"); rel(m.v("calc.fcf"), "103.02", "0.0002")
-    assert m.v("calc.net_cash") == D("398.69")
+    assert m.v("calc.net_cash_st") == D("398.69") and "calc.net_cash" not in m.ledger.claims
     assert m.v("shares.post") == 116_874_582
     rel(m.v("ca.0.terp"), "30363.64", "0.000001")
 
@@ -56,4 +56,4 @@ def test_gaps_and_blocks_reported(m):
 
 def test_render(m, tmp_path):
     out = render(m, tmp_path / "dhc.pdf")
-    check_tables_against_ledger(out["shown"], m.ledger)
+    check_displayed_against_ledger(out["shown"], m.ledger)

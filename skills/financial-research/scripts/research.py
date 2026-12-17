@@ -14,8 +14,8 @@ from . import financial_metrics as M
 from . import valuation as V
 from . import forecasts as F
 from .audit import Claim, Ledger, D
-from .corporate_actions import (CorporateAction, post_action_shares_max, theoretical_ex_price,
-                                value_per_pre_action_share, is_pre_action)
+from .corporate_actions import (CorporateAction, post_action_shares_max, chain_theoretical_price,
+                                chain_value_per_pre_action_share, is_pre_action)
 from .normalize import SCALES
 
 BN = Decimal(10) ** 9
@@ -36,6 +36,7 @@ class ResearchModel:
 
     def claim(self, name, value, unit, period, kind, provenance, formula="", notes=""):
         prov = tuple(provenance) if isinstance(provenance, (list, tuple)) else (provenance,)
+        prov = tuple(p for p in prov if p and str(p).strip())
         return self.ledger.add(Claim(name, None if value is None else D(value), unit, period, kind, prov, formula, notes))
 
     def v(self, name):
@@ -133,12 +134,12 @@ def build(bundle: dict, inputs: dict, *, allow_synthetic=False) -> ResearchModel
     else:
         m.claim("shares.pre", sh["pre_action"], "cp", sh.get("as_of", ""), "actual", sh["source"])
         shares_val = int(sh["pre_action"])
-        if len(pending) > 1:
-            m.warnings.append("Nhiều sự kiện doanh nghiệp đang chờ; chỉ áp dụng tuần tự theo ngày đăng ký.")
-        for i, a in enumerate(sorted(pending, key=lambda a: a.record_date)):
+        pending.sort(key=lambda a: a.record_date)
+        for i, a in enumerate(pending):
             shares_val = post_action_shares_max(shares_val, a.bonus_ratio)
-            m.claim(f"ca.{i}.terp", theoretical_ex_price(price, a), "VND", str(a.record_date), "derived",
-                    (a.source, pl), "(P - cash)/(1 + bonus)", "Minh họa lý thuyết, không phải giá giao dịch tương lai")
+            m.claim(f"ca.{i}.terp", chain_theoretical_price(price, pending[:i + 1]), "VND", str(a.record_date), "derived",
+                    (a.source, pl), "(P - cash)/(1 + bonus), áp dụng tuần tự theo ngày đăng ký",
+                    "Minh họa lý thuyết, không phải giá giao dịch tương lai")
             m.claim(f"ca.{i}.bonus", a.bonus_ratio * 100, "%", str(a.record_date), "actual", a.source)
             m.claim(f"ca.{i}.cash", a.cash_per_share, "VND/cp", str(a.payment_date or ""), "actual", a.source)
         m.claim("shares.post", shares_val, "cp", "sau sự kiện", "derived", sh["source"],
@@ -239,24 +240,37 @@ def _quarterly(m: ResearchModel, fq, rdate):
 def _balance_and_cash(m: ResearchModel):
     g = lambda k: m.ledger.claims.get(f"disc.{k}")
     cfo, capex = g("cfo"), g("capex_cash")
-    if cfo and capex:
-        if cfo.period != capex.period:
-            raise ValueError("CFO and capex periods differ")
+    if cfo and capex and (cfo.period != capex.period or None in (cfo.value, capex.value)):
+        m.gaps.append(("Dòng tiền", "CFO và capex lệch kỳ hoặc null; không tính FCF"))
+    elif cfo and capex:
         m.claim("calc.fcf", M.simple_fcf(cfo.value, capex.value), "tỷ VND", cfo.period, "derived",
                 (cfo.provenance + capex.provenance), "CFO - capex tiền mặt", "FCF đơn giản, chưa trừ lãi vay/cổ tức")
     else:
         m.gaps.append(("Dòng tiền", "thiếu CFO hoặc capex từ BCTC; không tính FCF"))
     parts = [g(k) for k in ("cash", "st_investments", "st_debt")]
-    if all(parts):
+    if all(p and p.value is not None for p in parts) and len({p.period for p in parts}) == 1:
         lt = g("lt_debt")
-        nc = M.net_cash(parts[0].value, parts[1].value, parts[2].value, lt.value if lt else Decimal(0))
-        note = "Proxy thanh khoản; không phải toàn bộ là tiền tự do" + ("" if lt else "; nợ dài hạn không được cung cấp")
-        m.claim("calc.net_cash", nc, "tỷ VND", parts[0].period, "derived", parts[0].provenance,
-                "tiền + ĐTNH - nợ vay NH" + (" - nợ vay DH" if lt else ""), note)
+        prov = sum((p.provenance for p in parts), ())
+        if lt and lt.value is not None and lt.period == parts[0].period:
+            m.claim("calc.net_cash", M.net_cash(parts[0].value, parts[1].value, parts[2].value, lt.value),
+                    "tỷ VND", parts[0].period, "derived", prov + lt.provenance,
+                    "tiền + ĐTNH - nợ vay NH - nợ vay DH", "Proxy thanh khoản; không phải toàn bộ là tiền tự do")
+        else:
+            m.claim("calc.net_cash_st", M.net_cash(parts[0].value, parts[1].value, parts[2].value),
+                    "tỷ VND", parts[0].period, "derived", prov, "tiền + ĐTNH - nợ vay NH",
+                    "Chỉ trừ nợ vay ngắn hạn; nợ vay dài hạn chưa được cung cấp")
+            m.gaps.append(("Bảng cân đối", "thiếu nợ vay dài hạn: chỉ tính tiền ròng trừ nợ ngắn hạn, "
+                                          "không phải tiền ròng đầy đủ"))
+    elif any(parts):
+        m.gaps.append(("Bảng cân đối", "thiếu hoặc lệch kỳ giữa tiền, ĐTNH, nợ vay NH: không tính tiền ròng"))
     rev, gp = g("revenue_ytd"), g("gross_profit_ytd")
     if rev and gp:
-        m.claim("calc.gm_ytd", M.margin(gp.value, rev.value) * 100, "%", rev.period, "derived",
-                rev.provenance, "LN gộp / DT thuần")
+        gm = M.margin(gp.value, rev.value) if rev.period == gp.period else None
+        if gm is None:
+            m.gaps.append(("Biên LN gộp", "doanh thu/LN gộp thiếu, bằng 0 hoặc lệch kỳ"))
+        else:
+            m.claim("calc.gm_ytd", gm * 100, "%", rev.period, "derived", rev.provenance + gp.provenance,
+                    "LN gộp / DT thuần")
 
 
 def _reconcile(m: ResearchModel, tol=Decimal("0.002")):
@@ -265,6 +279,12 @@ def _reconcile(m: ResearchModel, tol=Decimal("0.002")):
     for a, b in pairs:
         ca, cb = m.ledger.claims.get(a), m.ledger.claims.get(b)
         if not (ca and cb) or ca.value is None or cb.value is None:
+            continue
+        if ca.period != cb.period:
+            m.gaps.append(("Đối chiếu", f"{a} kỳ {ca.period} khác {b} kỳ {cb.period}; không đối chiếu"))
+            continue
+        if cb.value == 0:
+            m.gaps.append(("Đối chiếu", f"{b} bằng 0; không tính chênh lệch tương đối"))
             continue
         diff = abs(ca.value - cb.value) / abs(cb.value)
         status = "khớp" if diff <= tol else "LỆCH"
@@ -275,57 +295,98 @@ def _reconcile(m: ResearchModel, tol=Decimal("0.002")):
 
 
 def _valuation(m: ResearchModel, price, shares, pending, pl):
+    """Each method is evaluated independently; a missing input blocks only that method."""
     val = m.inputs.get("valuation", {})
-    pe = val.get("pe")
-    if not pe or shares is None:
-        m.blocked.append(("Định giá P/E", "thiếu giả định hoặc số cổ phiếu"))
+    if shares is None:
+        for lab in ("Định giá P/E", "EV/EBITDA", "DCF FCFF"):
+            m.blocked.append((lab, "thiếu số cổ phiếu lưu hành"))
         return
-    act = pending[0] if pending else None
-    fc = m.inputs.get("forecast", {}).get("years", {})
-    rows = []
-    scen = pe.get("scenarios") or []
-    for s in scen:
-        earn = s.get("net_income") or {y: fc.get(str(y), {}).get("net_income") for y in pe["weights"]}
-        if any(earn.get(str(y), earn.get(y)) is None for y in pe["weights"]):
-            m.blocked.append((f"Kịch bản {s['name']}", "thiếu LNST dự phóng theo kịch bản"))
-            continue
-        ni = V.normalised_earnings({str(y): D(earn.get(str(y), earn.get(y))) * BN for y in pe["weights"]},
-                                   {str(y): w for y, w in pe["weights"].items()})
-        post = V.pe_target(ni, shares, s["multiple"])
-        name = s["name"]
-        m.claim(f"val.pe.{name}.earn", ni / BN, "tỷ VND", "chuẩn hóa", "assumption", s.get("source", "independent_assumption"),
-                " + ".join(f"{w}x{y}F" for y, w in pe["weights"].items()))
-        m.claim(f"val.pe.{name}.mult", s["multiple"], "x", "giả định", "assumption", s.get("source", "independent_assumption"))
-        m.claim(f"val.pe.{name}.post", post, "VND/cp", "sau sự kiện", "derived", s.get("source", "independent_assumption"),
-                "LN chuẩn hóa / cp sau sự kiện x P/E")
-        incl = value_per_pre_action_share(post, act) if act else post
-        m.claim(f"val.pe.{name}.incl", incl, "VND/cp trước quyền", m.inputs["reference_session"], "derived", (act.source if act else "", pl),
-                "post x (1+bonus) + cổ tức tiền" if act else "không có sự kiện chờ")
-        m.claim(f"val.pe.{name}.upside", V.upside(incl, price) * 100, "%", m.inputs["reference_session"], "derived", pl, "giá trị/giá tham chiếu - 1",
+    ref = m.inputs["reference_session"]
+    act_src = tuple(a.source for a in pending) or ("không có sự kiện chờ",)
+
+    def per_share_claims(key, post, src, formula):
+        m.claim(f"{key}.post", post, "VND/cp", "sau sự kiện" if pending else ref, "derived", src, formula)
+        incl = chain_value_per_pre_action_share(post, pending) if pending else post
+        m.claim(f"{key}.incl", incl, "VND/cp trước quyền", ref, "derived", act_src + (pl,),
+                "post x (1+thưởng) + cổ tức tiền, tuần tự" if pending else "không có sự kiện chờ")
+        m.claim(f"{key}.upside", V.upside(incl, price) * 100, "%", ref, "derived", pl, "giá trị/giá tham chiếu - 1",
                 "Không phải xác suất hay lợi nhuận đảm bảo")
-        rows.append([name, f"val.pe.{name}.earn", f"val.pe.{name}.mult", f"val.pe.{name}.post",
-                     f"val.pe.{name}.incl", f"val.pe.{name}.upside"])
-    if rows:
-        m.tables["pe"] = {"header": ["Trường hợp", "LN chuẩn hóa (tỷ)", "P/E (x)", "Giá trị sau quyền",
-                                     "Tương đương trước quyền", "Chênh lệch %"], "rows": rows}
+
+    # ---- P/E ----
+    pe = val.get("pe")
+    if not pe:
+        m.blocked.append(("Định giá P/E", "chưa cung cấp giả định P/E"))
+    else:
+        fc = m.inputs.get("forecast", {}).get("years", {})
+        weights = {str(y): w for y, w in pe["weights"].items()}
+        rows, kinds = [], set()
+        for s_ in pe.get("scenarios") or []:
+            name = s_["name"]
+            own = s_.get("net_income")
+            if own:
+                kind, earn, esrc = "earnings_scenario", {str(k): v for k, v in own.items()}, s_.get("source", "independent_assumption")
+            elif s_.get("use_base_earnings"):
+                kind, earn = "multiple_sensitivity", {y: fc.get(y, {}).get("net_income") for y in weights}
+                esrc = m.inputs.get("forecast", {}).get("source", "forecast")
+            else:
+                m.blocked.append((f"Kịch bản {name}", "thiếu LNST riêng của kịch bản; "
+                                  "chỉ dùng LNST cơ sở khi khai báo rõ use_base_earnings"))
+                continue
+            if any(earn.get(y) is None for y in weights):
+                m.blocked.append((f"Kịch bản {name}", "thiếu LNST cho năm có trọng số"))
+                continue
+            ni = V.normalised_earnings({y: D(earn[y]) * BN for y in weights}, weights)
+            if ni <= 0:
+                m.blocked.append((f"Kịch bản {name}", "LN chuẩn hóa không dương; P/E không có ý nghĩa"))
+                continue
+            kinds.add(kind)
+            k = f"val.pe.{name}"
+            m.claim(f"{k}.earn", ni / BN, "tỷ VND", "chuẩn hóa", "assumption", esrc,
+                    " + ".join(f"{w}x{y}F" for y, w in weights.items()),
+                    "LNST cơ sở (độ nhạy bội số)" if kind == "multiple_sensitivity" else "LNST riêng của kịch bản")
+            m.claim(f"{k}.mult", s_["multiple"], "x", "giả định", "assumption", s_.get("source", "independent_assumption"))
+            per_share_claims(k, V.pe_target(ni, shares, s_["multiple"]), esrc, "LN chuẩn hóa / cp sau sự kiện x P/E")
+            rows.append([name, f"{k}.earn", f"{k}.mult", f"{k}.post", f"{k}.incl", f"{k}.upside"])
+        if rows:
+            m.tables["pe"] = {"header": ["Trường hợp", "LN chuẩn hóa (tỷ)", "P/E (x)", "Giá trị sau quyền",
+                                         "Tương đương trước quyền", "Chênh lệch %"], "rows": rows,
+                              "mode": "multiple_sensitivity" if kinds == {"multiple_sensitivity"} else
+                                      ("earnings_scenario" if kinds == {"earnings_scenario"} else "mixed")}
+
+    # ---- EV/EBITDA and DCF: same EV -> equity bridge ----
     for key, label in (("ev_ebitda", "EV/EBITDA"), ("dcf", "DCF FCFF")):
         cfg = val.get(key)
         if not cfg or not cfg.get("inputs_complete"):
             m.blocked.append((label, (cfg or {}).get("blocked_reason", "chưa cung cấp đầu vào")))
             continue
+        missing = [f for f in ("net_debt_bn", "minorities_bn") if cfg.get(f) is None]
+        if missing:
+            m.blocked.append((label, f"thiếu cầu nối EV→vốn chủ: {', '.join(missing)} (không mặc định bằng 0)"))
+            continue
+        src, vd = cfg["source"], cfg.get("valuation_date", label)
+        nd, mi = D(cfg["net_debt_bn"]), D(cfg["minorities_bn"])
+        sh_bn = Decimal(shares) / BN
         if key == "ev_ebitda":
-            v = V.ev_ebitda_target(D(cfg["ebitda_bn"]) * BN, cfg["multiple"], D(cfg["net_debt_bn"]) * BN,
-                                   D(cfg.get("minorities_bn", 0)) * BN, shares)
-            m.claim("val.ev_ebitda.post", v, "VND/cp", cfg.get("valuation_date", "EV/EBITDA"), "derived", cfg["source"], "(EBITDA x bội số - nợ ròng)/cp")
+            ev = D(cfg["ebitda_bn"]) * D(cfg["multiple"])
+            post = V.ev_ebitda_target(D(cfg["ebitda_bn"]), cfg["multiple"], nd, mi, sh_bn)
+            m.claim("val.ev_ebitda.ebitda", D(cfg["ebitda_bn"]), "tỷ VND", vd, "assumption", src, "EBITDA")
+            m.claim("val.ev_ebitda.mult", cfg["multiple"], "x", vd, "assumption", src, "EV/EBITDA")
         else:
             term = None
             if cfg.get("terminal_roic"):
                 term = V.terminal_fcff_from_roic(D(cfg["nopat_next_bn"]), cfg["g"], cfg["terminal_roic"])
-            r = V.fcff_dcf([D(x) for x in cfg["fcff_bn"]], cfg["wacc"], cfg["g"], D(cfg["net_debt_bn"]),
-                           Decimal(shares) / BN, terminal_fcff=term)
-            m.claim("val.dcf.post", r.per_share, "VND/cp", cfg.get("valuation_date", ""), "derived", cfg["source"],
-                    "FCFF chiết khấu, WACC/g", f"TV {r.terminal_share:.0%} EV")
-            m.claim("val.dcf.tv_share", r.terminal_share * 100, "%", cfg.get("valuation_date", "DCF"), "derived", cfg["source"], "PV(TV)/EV")
+            r = V.fcff_dcf([D(x) for x in cfg["fcff_bn"]], cfg["wacc"], cfg["g"], nd, sh_bn, minorities=mi,
+                           terminal_fcff=term, mid_year=bool(cfg.get("mid_year")))
+            ev, post = r.ev, r.per_share
+            m.claim("val.dcf.pv_explicit", r.pv_explicit, "tỷ VND", vd, "derived", src, "Σ FCFF/(1+WACC)^t")
+            m.claim("val.dcf.pv_terminal", r.pv_terminal, "tỷ VND", vd, "derived", src, "TV/(1+WACC)^N")
+            m.claim("val.dcf.tv_share", r.terminal_share * 100, "%", vd, "derived", src, "PV(TV)/EV")
+        k = f"val.{key}"
+        m.claim(f"{k}.ev", ev, "tỷ VND", vd, "derived", src, "giá trị doanh nghiệp")
+        m.claim(f"{k}.net_debt", nd, "tỷ VND", vd, "assumption", src, "trừ: nợ ròng")
+        m.claim(f"{k}.minorities", mi, "tỷ VND", vd, "assumption", src, "trừ: lợi ích CĐ không kiểm soát")
+        m.claim(f"{k}.equity", ev - nd - mi, "tỷ VND", vd, "derived", src, "EV - nợ ròng - CĐ thiểu số")
+        per_share_claims(k, post, src, "vốn chủ / cp sau sự kiện")
 
 
 def _relative(m: ResearchModel, bundle, tk, ref, allow_synthetic=False):
@@ -360,7 +421,7 @@ def _relative(m: ResearchModel, bundle, tk, ref, allow_synthetic=False):
     m.tables["relative"] = {"header": ["Mã / chỉ số", "P/E (x)", "P/B (x)", "Ngày"], "rows": rows}
     # EPS-definition probe: price / source P/E vs MCP EPS
     pe = m.ledger.claims.get(f"rel.{tk}.pe")
-    if pe and pe.value:
+    if pe and pe.value and pe.value > 0:
         m.claim("probe.eps_implied", m.v("price.ref") / pe.value, "VND", pe.period, "derived", pe.provenance,
                 "giá / P/E nguồn", "Dùng để kiểm tra định nghĩa EPS nguồn")
 

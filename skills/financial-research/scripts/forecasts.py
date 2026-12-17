@@ -50,4 +50,6 @@ def driver_pnl(revenue, gross_margin, sga_pct, net_fin_pct, tax_rate, minority_s
 def cagr(first, last, years) -> Decimal:
     if D(first) <= 0 or years <= 0:
         raise ValueError("CAGR needs a positive start value and years > 0")
-    return Decimal(float(D(last) / D(first)) ** (1 / years) - 1)
+    if D(last) <= 0:
+        raise ValueError("CAGR undefined for a non-positive end value")
+    return (D(last) / D(first)) ** (Decimal(1) / D(years)) - 1

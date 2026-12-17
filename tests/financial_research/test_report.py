@@ -6,7 +6,7 @@ import pytest
 from scripts import mcp_adapter as A
 from scripts.research import build, load_inputs
 from scripts.render_report import render
-from scripts.validate import check_tables_against_ledger
+from scripts.validate import check_displayed_against_ledger
 
 FX = Path(__file__).parent / "fixtures"
 
@@ -36,9 +36,10 @@ def test_generic_model(model):
 
 def test_render_and_validate(model, tmp_path):
     out = render(model, tmp_path / "r.pdf")
-    check_tables_against_ledger(out["shown"], model.ledger)
+    check_displayed_against_ledger(out["shown"], model.ledger)
+    assert out["shown"] and all(isinstance(t, str) for _, t in out["shown"])
     assert Path(out["path"]).stat().st_size > 10_000
     if shutil.which("pdftotext"):
         txt = subprocess.run(["pdftotext", "-layout", out["path"], "-"], capture_output=True, text=True).stdout
-        for s in ("Định giá theo kịch bản", "Hạn chế, khoảng trống", "Sổ kiểm toán", "13.500"):
+        for s in ("Định giá theo kịch bản", "Phân tích chưa thể thực hiện", "Dữ liệu còn thiếu", "Sổ kiểm toán", "giả định", "thực tế", "13.500"):
             assert s in txt, s   # Vietnamese glyphs extracted intact; base post value 13.500

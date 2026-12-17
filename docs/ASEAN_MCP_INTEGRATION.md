@@ -8,6 +8,7 @@ Implementation: `skills/financial-research/scripts/mcp_adapter.py`. No change to
 | Contract item | Adapter behaviour | Test |
 |---|---|---|
 | Text block carrying JSON; `structuredContent` sometimes empty | `decode()` accepts dict, JSON string or `{content:[{type:text}]}`. It prefers a non-empty `structuredContent`. | `test_decode_text_block_and_structured` |
+| Saved bundles mixing plain JSON, text blocks, `structuredContent` and JSON strings; `isError` with non-JSON text | `load_snapshot_bundle` / `classify_items` decode each item before classifying it. A decode failure becomes a typed error entry (`error`, `error_type`, original detail), never an unrecognised item. | `test_review_round1.py::test_bundle_decodes_every_envelope`, `test_mixed_bundle_and_typed_errors` |
 | `error=NO_DATA / INVALID_ARGUMENT / UNAUTHORIZED` | Each code raises its own exception (`MCPNoData` etc.) with the original payload kept. An error is never turned into a zero row. | `test_errors_are_typed_not_zero_rows` |
 | `synthetic=true`, `pilot_sample_quote` | Rejected as evidence (`SyntheticDataError`). Tests have to pass `allow_synthetic` explicitly, and the report then carries a SYNTHETIC banner. | `test_synthetic_refused`, `test_synthetic_needs_explicit_flag` |
 | `get_stock_price` rows include intraday/incomplete sessions | Rows after `reference_session`, and rows with null closes, are excluded and counted. | `test_price_excludes_incomplete_session_and_nulls` |

@@ -34,6 +34,8 @@ class Claim:
     def __post_init__(self):
         if self.kind not in KINDS:
             raise ValueError(f"unknown claim kind {self.kind!r}")
+        if not self.provenance or not all(str(p).strip() for p in self.provenance):
+            raise ValueError(f"claim {self.name!r}: empty provenance")
 
     def to_dict(self):
         d = asdict(self)
@@ -46,6 +48,8 @@ class Ledger:
     claims: dict = field(default_factory=dict)
 
     def add(self, c: Claim) -> Claim:
+        if c.name in self.claims:
+            raise ValueError(f"duplicate claim id {c.name!r}")
         self.claims[c.name] = c
         return c
 

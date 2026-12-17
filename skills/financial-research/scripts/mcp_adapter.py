@@ -38,15 +38,25 @@ def decode(payload: Any) -> dict:
     """Accept a dict, a JSON string, or an MCP result {content:[{type:text,text:...}], structuredContent?}."""
     if isinstance(payload, str):
         payload = json.loads(payload)
-    if isinstance(payload, dict) and "content" in payload and "symbol" not in payload and "index" not in payload:
+    is_envelope = isinstance(payload, dict) and ("content" in payload or "structuredContent" in payload) \
+        and "symbol" not in payload and "index" not in payload and "error" not in payload
+    if is_envelope:
         sc = payload.get("structuredContent")
+        texts = [c.get("text", "") for c in payload.get("content") or [] if isinstance(c, dict) and c.get("type") == "text"]
         if isinstance(sc, dict) and sc:
-            payload = sc
+            inner = sc
+        elif texts:
+            try:
+                inner = json.loads(texts[0])
+            except json.JSONDecodeError:
+                if payload.get("isError"):
+                    raise MCPError({"error": "TOOL_ERROR", "text": texts[0]})
+                raise MCPSchemaError({"reason": "text content is not JSON", "text": texts[0][:200]})
         else:
-            texts = [c.get("text", "") for c in payload["content"] if c.get("type") == "text"]
-            if not texts:
-                raise MCPSchemaError({"reason": "no text content"})
-            payload = json.loads(texts[0])
+            raise MCPSchemaError({"reason": "envelope without structuredContent or text"})
+        if payload.get("isError") and isinstance(inner, dict) and "error" not in inner:
+            inner = dict(inner, error="TOOL_ERROR")
+        payload = inner
     if not isinstance(payload, dict):
         raise MCPSchemaError({"reason": f"unexpected payload type {type(payload).__name__}"})
     err = payload.get("error")
@@ -222,11 +232,28 @@ def load_snapshot_bundle(path) -> dict:
     Items are classified by shape; errors are kept, not dropped."""
     with open(path, encoding="utf-8") as fh:
         raw = json.load(fh)
+    if isinstance(raw, list):
+        return classify_items(raw)
+    return classify_items(raw.get("data", []) + raw.get("peer", []))
+
+
+def classify_items(items) -> dict:
+    """Decode each item (plain JSON, MCP text block, structuredContent, JSON string) then classify.
+    Errors are kept with their type and original detail."""
     out = {"prices": [], "fundamentals": [], "valuation": [], "index": [], "errors": []}
-    for item in raw.get("data", []) + raw.get("peer", []):
-        if "error" in item:
-            out["errors"].append(item)
-        elif "index" in item:
+    for raw_item in items:
+        try:
+            item = decode(raw_item)
+        except MCPError as e:
+            det = dict(e.detail) if isinstance(e.detail, dict) else {"detail": e.detail}
+            det.setdefault("error", e.kind)
+            det["error_type"] = type(e).__name__
+            out["errors"].append(det)
+            continue
+        except (ValueError, TypeError) as e:
+            out["errors"].append({"error": "UNDECODABLE", "detail": str(e)})
+            continue
+        if "index" in item:
             out["index"].append(item)
         elif "field_mapping" in item or "frequency" in item:
             out["fundamentals"].append(item)
