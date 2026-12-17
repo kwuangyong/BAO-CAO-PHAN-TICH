@@ -67,7 +67,7 @@
     {
      "name": "Base",
      "multiple": "12",
-     "use_base_earnings": true
+     "earnings_basis": "base"
     },
     {
      "name": "Bull",
@@ -85,7 +85,8 @@
    "multiple": "7",
    "net_debt_bn": 300,
    "source": "SYNTHETIC assumption",
-   "minorities_bn": 0
+   "minorities_bn": 0,
+   "valuation_date": "2026-12-31"
   },
   "dcf": {
    "inputs_complete": true,

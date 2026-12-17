@@ -51,8 +51,10 @@ def test_base_valuation_matches_handover(m):
 def test_gaps_and_blocks_reported(m):
     names = [b[0] for b in m.blocked]
     assert "EV/EBITDA" in names and "DCF FCFF" in names
-    assert any("GVT" in g for _, g in m.gaps) and any("NO_DATA" in g for _, g in m.gaps)
-    assert any("gross_profit_raw" in g for _, g in m.gaps)
+    assert any("GVT" in g for _, g in m.gaps)
+    assert [e["error_codes"] for e in m.source_errors] == [["NO_DATA"]]          # raw code kept for appendix C
+    assert any("không có số liệu đã xác minh" in g for _, g in m.gaps)          # analyst-facing wording
+    assert any(g.startswith("Lợi nhuận gộp chưa có") for _, g in m.gaps)
 
 def test_render(m, tmp_path):
     out = render(m, tmp_path / "dhc.pdf")

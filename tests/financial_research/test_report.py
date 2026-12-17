@@ -31,7 +31,7 @@ def test_generic_model(model):
     assert v("val.pe.Base.incl") == v("val.pe.Base.post")          # no pending corporate action
     assert v("val.ev_ebitda.post") == (Decimal(400) * 7 - 300) * 10**9 / 200_000_000
     assert 0 < v("val.dcf.tv_share") < 100
-    assert ("Peer", "PEERX: MCP không trả dữ liệu; không điền thay thế") in model.gaps
+    assert any(t == "So sánh ngang ngành" and g.startswith("PEERX") for t, g in model.gaps)
     assert not model.blocked
 
 def test_render_and_validate(model, tmp_path):

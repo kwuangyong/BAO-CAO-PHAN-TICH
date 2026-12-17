@@ -51,7 +51,8 @@ def test_schema_error_on_missing_fields():
 def test_status_compat():
     s = A.parse_status({"version": "0.5.1", "catalog_revision": "0.5.1", "tool_count": 10, "mode": "live-enabled"})
     assert s["compatible"]
-    assert not A.parse_status({"version": "0.6", "catalog_revision": "0.6.0", "tool_count": 11, "mode": "x"})["compatible"]
+    assert A.parse_status({"version": "0.6.0", "catalog_revision": "0.6.0", "tool_count": 10, "mode": "x"})["compatible"]
+    assert not A.parse_status({"version": "0.7", "catalog_revision": "0.7.0", "tool_count": 11, "mode": "x"})["compatible"]
 
 def test_bank_tools_marked_unverified():
     assert A.parse_bank_tool({"rows": []}, "get_bank_metrics")["verified_fields"] is False

@@ -33,6 +33,7 @@ class ResearchModel:
     compat: list = field(default_factory=list)        # MCP incompatibilities observed this run
     blocked: list = field(default_factory=list)       # analyses not run and why
     synthetic: bool = False
+    source_errors: list = field(default_factory=list)   # raw MCP error details (audit appendix only)
 
     def claim(self, name, value, unit, period, kind, provenance, formula="", notes=""):
         prov = tuple(provenance) if isinstance(provenance, (list, tuple)) else (provenance,)
@@ -53,9 +54,10 @@ def build(bundle: dict, inputs: dict, *, allow_synthetic=False) -> ResearchModel
     ref = date.fromisoformat(inputs["reference_session"])
     rdate = date.fromisoformat(inputs["research_date"])
 
-    # ---------- MCP errors are kept as gaps ----------
+    # ---------- MCP errors: analyst-facing explanation in gaps, raw codes kept for the appendix ----------
     for e in bundle.get("errors", []):
-        m.gaps.append(("MCP", f"{e.get('error')} from {e.get('source', '?')}: {e.get('warning', '')}"))
+        m.source_errors.append(e)
+        m.gaps.append(("Nguồn dữ liệu", explain_source_error(e)))
 
     # ---------- price ----------
     price_items = [p for p in bundle["prices"] if p["symbol"] == tk]
@@ -86,14 +88,17 @@ def build(bundle: dict, inputs: dict, *, allow_synthetic=False) -> ResearchModel
         elif r.frequency == "Y":
             fy = r
         m.sources.append(r.provenance.label())
+        freq_vi = "theo quý" if r.frequency == "Q" else "theo năm"
         if r.provenance.data_mode == "LATEST_SNAPSHOT":
-            m.warnings.append(f"get_fundamentals {r.frequency}: LATEST_SNAPSHOT, pit_eligible={r.pit_eligible}, "
-                              f"publication_verified={r.publication_verified} — không dùng cho backtest PIT.")
+            m.warnings.append(f"Số liệu tài chính {freq_vi} từ nguồn thị trường là bản cập nhật mới nhất; ngày công bố "
+                              "chưa được xác minh, nên chỉ dùng cho phân tích hiện tại, không dùng để kiểm định lịch sử.")
         for fname, upstream in r.field_mapping.items():
             if upstream is None:
-                m.gaps.append(("get_fundamentals", f"{fname}: không có mapping nguồn (null)"))
+                m.gaps.append(("Số liệu tài chính", f"{FIELD_VI.get(fname, fname)} chưa có trong nguồn dữ liệu thị "
+                                                  "trường; dùng BCTC nếu được cung cấp."))
         if r.cfo_status and r.cfo_status != "AVAILABLE":
-            m.gaps.append(("get_fundamentals", f"CFO {r.frequency}: cfo_status={r.cfo_status}"))
+            m.gaps.append(("Số liệu tài chính", f"Lưu chuyển tiền từ HĐKD {freq_vi} chỉ có một phần trong nguồn dữ "
+                                              "liệu thị trường; dùng BCTC cho dòng tiền."))
     if fq is None:
         m.blocked.append(("Kết quả theo quý", "MCP không trả get_fundamentals Q"))
     else:
@@ -153,13 +158,16 @@ def build(bundle: dict, inputs: dict, *, allow_synthetic=False) -> ResearchModel
     else:
         actual_years = [int(k.split(".")[-1]) for k in m.ledger.claims if k.startswith("fy.ni.")]
         F.check_no_overlap(actual_years, [int(y) for y in fc["years"]])
+        fc_kind = fc.get("kind", "assumption")   # "assumption" (independent), "forecast" or "broker_estimate"
+        if fc_kind not in ("assumption", "forecast", "broker_estimate"):
+            raise ValueError(f"forecast.kind must be assumption|forecast|broker_estimate, got {fc_kind!r}")
         rows = []
         for y, vals in sorted(fc["years"].items()):
             for k in ("revenue", "net_income", "gross_margin"):
                 if vals.get(k) is not None:
                     unit = "%" if k == "gross_margin" else "tỷ VND"
                     v = D(vals[k]) * 100 if k == "gross_margin" else D(vals[k])
-                    m.claim(f"fc.{k}.{y}", v, unit, f"FY{y}F", "assumption" if fc["source"].startswith("independent") else "forecast",
+                    m.claim(f"fc.{k}.{y}", v, unit, f"FY{y}F", fc_kind,
                             fc["source"], "input assumption", fc.get("note", ""))
             rows.append([f"FY{y}F", f"fc.revenue.{y}", f"fc.net_income.{y}", f"fc.gross_margin.{y}"])
         m.tables["forecast"] = {"header": ["Năm", "Doanh thu (tỷ)", "LNST (tỷ)", "Biên LN gộp (%)"], "rows": rows}
@@ -178,7 +186,7 @@ def build(bundle: dict, inputs: dict, *, allow_synthetic=False) -> ResearchModel
         elif s["type"] == "asp":
             v = F.asp_gp_sensitivity(s["volume_t"], s["shock_vnd_per_kg"]) / BN
         else:
-            m.gaps.append(("sensitivity", f"loại không hỗ trợ: {s['type']}"))
+            m.gaps.append(("Độ nhạy", f"loại độ nhạy chưa hỗ trợ: {s['type']}"))
             continue
         m.claim(f"sens.{i}", v, "tỷ VND", "năm, sản lượng cố định", "derived", s["source"], s["formula_label"],
                 "Trước tác động chuyển giá/bù trừ")
@@ -212,29 +220,62 @@ def _quarterly(m: ResearchModel, fq, rdate):
                                         "EPS nguồn", "ROE nguồn %"], "rows": rows}
     m.series["quarterly"] = [(r[0], m.v(r[1]), m.v(r[2])) for r in rows]
 
-    # YTD of latest year vs prior-year YTD, only when all quarters present
+    _ytd_ttm(m, fq, lab)
+
+
+def _qidx(d: date) -> int:
+    return d.year * 4 + (d.month - 1) // 3
+
+
+def required_windows(last: date) -> dict:
+    """Earliest period_end each calculation needs, for a latest quarter ending `last`."""
+    return {"ytd": date(last.year, 3, 31),
+            "ytd_yoy": date(last.year - 1, 3, 31),
+            "ttm": _qend(_qidx(last) - 3),
+            "quarter_yoy": _qend(_qidx(last) - 4)}
+
+
+def _qend(idx: int) -> date:
+    y, q = divmod(idx, 4)
+    return {0: date(y, 3, 31), 1: date(y, 6, 30), 2: date(y, 9, 30), 3: date(y, 12, 31)}[q]
+
+
+def _ytd_ttm(m: ResearchModel, fq, lab):
+    """Current YTD, prior-year YTD comparison and TTM are independent calculations."""
+    by_q = {_qidx(r["period_end"]): r for r in fq.rows}
     last = fq.rows[-1]["period_end"]
-    ytd = [r for r in fq.rows if r["period_end"].year == last.year]
-    pytd = [r for r in fq.rows if r["period_end"].year == last.year - 1 and r["period_end"].month <= last.month]
-    n = len(ytd)
-    if n == last.month // 3 and len(pytd) == n:
-        lbl = f"{3 * n}M{last.year}"
+    li = _qidx(last)
+    win = required_windows(last)
+    nq = (last.month - 1) // 3 + 1
+    lbl = f"{3 * nq}M{last.year}"
+    cur_idx = [li - k for k in range(nq)]
+    prev_idx = [i - 4 for i in cur_idx]
+
+    # 1) current YTD: all quarters of the current year up to the latest one
+    if all(i in by_q for i in cur_idx):
         for key, fld in (("rev", "net_revenue_raw"), ("ni", "net_income")):
-            vals = [r[fld] for r in ytd]
-            pvals = [r[fld] for r in pytd]
+            vals = [by_q[i][fld] for i in cur_idx]
             if None in vals:
-                m.gaps.append(("YTD", f"{fld} thiếu quý trong {lbl}"))
+                m.gaps.append(("Lũy kế năm", f"{FIELD_VI.get(fld, fld)} thiếu ít nhất một quý trong {lbl}; không tính lũy kế."))
                 continue
-            cur = sum(vals) / BN
-            m.claim(f"ytd.{key}", cur, "tỷ VND", lbl, "derived", lab, f"tổng {n} quý")
-            if None not in pvals:
-                g = M.growth(cur, sum(pvals) / BN)
+            m.claim(f"ytd.{key}", sum(vals) / BN, "tỷ VND", lbl, "derived", lab, f"tổng {nq} quý")
+            # 2) prior-year comparison: optional, needs the same quarters one year earlier
+            if all(i in by_q for i in prev_idx) and None not in [by_q[i][fld] for i in prev_idx]:
+                g = M.growth(sum(vals) / BN, sum(by_q[i][fld] for i in prev_idx) / BN)
                 m.claim(f"ytd.{key}_yoy", None if g is None else g * 100, "%", lbl, "derived", lab, "YTD/YTD(t-1)-1")
-        # implied TTM check of EPS definition
-        ttm = [r for r in fq.rows if (last.year * 12 + last.month) - (r["period_end"].year * 12 + r["period_end"].month) < 12]
-        if len(ttm) == 4 and None not in [r["net_income"] for r in ttm]:
-            m.claim("ttm.ni", sum(r["net_income"] for r in ttm) / BN, "tỷ VND", f"TTM {_q_label(last)}", "derived",
-                    lab, "tổng 4 quý gần nhất")
+        if not all(i in by_q for i in prev_idx):
+            m.gaps.append(("Lũy kế năm", f"Chưa có số liệu cùng kỳ năm trước nên chưa so sánh tăng trưởng lũy kế; "
+                                         f"cần dữ liệu quý từ {win['ytd_yoy']:%d/%m/%Y}."))
+    else:
+        m.gaps.append(("Lũy kế năm", f"Thiếu quý trong năm {last.year}; cần dữ liệu quý từ {win['ytd']:%d/%m/%Y}."))
+
+    # 3) TTM: four consecutive quarters ending at the latest quarter
+    ttm_idx = [li - k for k in range(4)]
+    if all(i in by_q for i in ttm_idx) and None not in [by_q[i]["net_income"] for i in ttm_idx]:
+        m.claim("ttm.ni", sum(by_q[i]["net_income"] for i in ttm_idx) / BN, "tỷ VND", f"TTM {_q_label(last)}",
+                "derived", lab, "tổng 4 quý liên tiếp gần nhất")
+    else:
+        m.gaps.append(("LNST 4 quý", f"Chưa đủ 4 quý liên tiếp có LNST; cần dữ liệu quý từ {win['ttm']:%d/%m/%Y}."))
 
 
 def _balance_and_cash(m: ResearchModel):
@@ -322,16 +363,19 @@ def _valuation(m: ResearchModel, price, shares, pending, pl):
         rows, kinds = [], set()
         for s_ in pe.get("scenarios") or []:
             name = s_["name"]
-            own = s_.get("net_income")
-            if own:
-                kind, earn, esrc = "earnings_scenario", {str(k): v for k, v in own.items()}, s_.get("source", "independent_assumption")
-            elif s_.get("use_base_earnings"):
+            basis = earnings_basis(s_)
+            if basis is None:
+                m.blocked.append((f"Kịch bản {name}", "chưa khai báo cơ sở LNST (earnings_basis: own | base)"))
+                continue
+            if basis == "own":
+                if not s_.get("net_income"):
+                    m.blocked.append((f"Kịch bản {name}", "khai báo LNST riêng của kịch bản nhưng chưa cung cấp số liệu"))
+                    continue
+                kind, earn = "earnings_scenario", {str(k): v for k, v in s_["net_income"].items()}
+                esrc = s_.get("source", "independent_assumption")
+            else:
                 kind, earn = "multiple_sensitivity", {y: fc.get(y, {}).get("net_income") for y in weights}
                 esrc = m.inputs.get("forecast", {}).get("source", "forecast")
-            else:
-                m.blocked.append((f"Kịch bản {name}", "thiếu LNST riêng của kịch bản; "
-                                  "chỉ dùng LNST cơ sở khi khai báo rõ use_base_earnings"))
-                continue
             if any(earn.get(y) is None for y in weights):
                 m.blocked.append((f"Kịch bản {name}", "thiếu LNST cho năm có trọng số"))
                 continue
@@ -346,9 +390,9 @@ def _valuation(m: ResearchModel, price, shares, pending, pl):
                     "LNST cơ sở (độ nhạy bội số)" if kind == "multiple_sensitivity" else "LNST riêng của kịch bản")
             m.claim(f"{k}.mult", s_["multiple"], "x", "giả định", "assumption", s_.get("source", "independent_assumption"))
             per_share_claims(k, V.pe_target(ni, shares, s_["multiple"]), esrc, "LN chuẩn hóa / cp sau sự kiện x P/E")
-            rows.append([name, f"{k}.earn", f"{k}.mult", f"{k}.post", f"{k}.incl", f"{k}.upside"])
+            rows.append([name, BASIS_VI[basis], f"{k}.earn", f"{k}.mult", f"{k}.post", f"{k}.incl", f"{k}.upside"])
         if rows:
-            m.tables["pe"] = {"header": ["Trường hợp", "LN chuẩn hóa (tỷ)", "P/E (x)", "Giá trị sau quyền",
+            m.tables["pe"] = {"header": ["Trường hợp", "Cơ sở LNST", "LN chuẩn hóa (tỷ)", "P/E (x)", "Giá trị sau quyền",
                                          "Tương đương trước quyền", "Chênh lệch %"], "rows": rows,
                               "mode": "multiple_sensitivity" if kinds == {"multiple_sensitivity"} else
                                       ("earnings_scenario" if kinds == {"earnings_scenario"} else "mixed")}
@@ -363,7 +407,11 @@ def _valuation(m: ResearchModel, price, shares, pending, pl):
         if missing:
             m.blocked.append((label, f"thiếu cầu nối EV→vốn chủ: {', '.join(missing)} (không mặc định bằng 0)"))
             continue
-        src, vd = cfg["source"], cfg.get("valuation_date", label)
+        src = cfg["source"]
+        vd = cfg.get("valuation_date")
+        if not vd:
+            m.blocked.append((label, "chưa khai báo ngày định giá (valuation_date)"))
+            continue
         nd, mi = D(cfg["net_debt_bn"]), D(cfg["minorities_bn"])
         sh_bn = Decimal(shares) / BN
         if key == "ev_ebitda":
@@ -381,11 +429,18 @@ def _valuation(m: ResearchModel, price, shares, pending, pl):
             m.claim("val.dcf.pv_explicit", r.pv_explicit, "tỷ VND", vd, "derived", src, "Σ FCFF/(1+WACC)^t")
             m.claim("val.dcf.pv_terminal", r.pv_terminal, "tỷ VND", vd, "derived", src, "TV/(1+WACC)^N")
             m.claim("val.dcf.tv_share", r.terminal_share * 100, "%", vd, "derived", src, "PV(TV)/EV")
+            m.claim("val.dcf.wacc", D(cfg["wacc"]) * 100, "%", vd, "assumption", src, "WACC")
+            m.claim("val.dcf.g", D(cfg["g"]) * 100, "%", vd, "assumption", src, "tăng trưởng dài hạn g")
+            if cfg.get("terminal_roic"):
+                m.claim("val.dcf.roic", D(cfg["terminal_roic"]) * 100, "%", vd, "assumption", src, "ROIC dài hạn")
         k = f"val.{key}"
         m.claim(f"{k}.ev", ev, "tỷ VND", vd, "derived", src, "giá trị doanh nghiệp")
         m.claim(f"{k}.net_debt", nd, "tỷ VND", vd, "assumption", src, "trừ: nợ ròng")
         m.claim(f"{k}.minorities", mi, "tỷ VND", vd, "assumption", src, "trừ: lợi ích CĐ không kiểm soát")
-        m.claim(f"{k}.equity", ev - nd - mi, "tỷ VND", vd, "derived", src, "EV - nợ ròng - CĐ thiểu số")
+        m.claim(f"{k}.equity", ev - nd - mi, "tỷ VND", vd, "derived", src,
+                "EV - nợ ròng - CĐ thiểu số", "Giá trị vốn chủ thuộc cổ đông công ty mẹ")
+        m.claim(f"{k}.shares", shares, "cp", "sau sự kiện" if pending else vd, "derived", m.ledger.get("shares.pre").provenance,
+                "số cổ phiếu dùng làm mẫu số")
         per_share_claims(k, post, src, "vốn chủ / cp sau sự kiện")
 
 
@@ -395,7 +450,7 @@ def _relative(m: ResearchModel, bundle, tk, ref, allow_synthetic=False):
         s = A.parse_valuation_history(item, allow_synthetic=allow_synthetic)
         pt = s.on_or_before(ref)
         if pt is None:
-            m.gaps.append(("P/E nguồn", f"{s.key}: không có điểm trước {ref}"))
+            m.gaps.append(("P/E, P/B", f"{s.key}: chưa có số liệu đến ngày {ref:%d/%m/%Y}."))
             continue
         m.sources.append(s.provenance.label())
         m.claim(f"rel.{s.key}.pe", pt[1], "x", str(pt[0]), "actual", s.provenance.label(), "P/E nguồn")
@@ -412,12 +467,13 @@ def _relative(m: ResearchModel, bundle, tk, ref, allow_synthetic=False):
             m.claim(f"rel.{s.key}.pb", pt[2], "x", str(pt[0]), "actual", s.provenance.label(), "P/B chỉ số")
             rows.append([s.key, f"rel.{s.key}.pe", f"rel.{s.key}.pb", str(pt[0])])
         if s.meta.get("missing_latest"):
-            m.gaps.append((s.key, f"thiếu: {', '.join(s.meta['missing_latest'])}"))
+            m.gaps.append((s.key, f"Chưa có {', '.join(FIELD_VI.get(x, x) for x in s.meta['missing_latest'])} của chỉ số."))
         if not s.meta.get("historical_statistics"):
-            m.gaps.append((s.key, "không có thống kê lịch sử (historical_statistics rỗng)"))
+            m.gaps.append((s.key, "Chưa có thống kê định giá lịch sử của chỉ số (trung bình, phân vị)."))
     for p in m.inputs.get("peers", []):
         if not any(r[0].startswith(p) for r in rows):
-            m.gaps.append(("Peer", f"{p}: MCP không trả dữ liệu; không điền thay thế"))
+            m.gaps.append(("So sánh ngang ngành", f"{p}: chưa có số liệu định giá đã xác minh; không đưa vào so sánh "
+                                                "và không dùng số liệu thay thế."))
     m.tables["relative"] = {"header": ["Mã / chỉ số", "P/E (x)", "P/B (x)", "Ngày"], "rows": rows}
     # EPS-definition probe: price / source P/E vs MCP EPS
     pe = m.ledger.claims.get(f"rel.{tk}.pe")
@@ -429,3 +485,48 @@ def _relative(m: ResearchModel, bundle, tk, ref, allow_synthetic=False):
 def load_inputs(path) -> dict:
     with open(path, encoding="utf-8") as fh:
         return json.load(fh)
+
+
+FIELD_VI = {"gross_profit_raw": "Lợi nhuận gộp", "equity_raw": "Vốn chủ sở hữu", "operating_cf_raw": "Lưu chuyển tiền HĐKD",
+            "net_income": "LNST", "net_revenue_raw": "Doanh thu thuần", "eps": "EPS", "roe": "ROE",
+            "total_assets_raw": "Tổng tài sản", "bvps": "Giá trị sổ sách/cp"}
+BASIS_VI = {"own": "LNST riêng của kịch bản", "base": "LNST cơ sở"}
+ERROR_VI = {
+    "NO_DATA": "nguồn dữ liệu không có số liệu đã xác minh",
+    "INVALID_ARGUMENT": "yêu cầu dữ liệu không hợp lệ hoặc mã không được hỗ trợ",
+    "UNAUTHORIZED": "chưa được cấp quyền truy cập dữ liệu",
+    "TOOL_ERROR": "nguồn dữ liệu báo lỗi",
+    "SCHEMA": "dữ liệu trả về không đúng định dạng mong đợi",
+}
+
+
+def explain_source_error(e: dict) -> str:
+    sym = e.get("symbol") or (e.get("arguments") or {}).get("symbol") or e.get("index")
+    who = f"{sym}: " if sym else ""
+    codes = e.get("error_codes") or [e.get("error")]
+    if e.get("error") == "CONFLICTING_ERRORS" or len(set(codes)) > 1:
+        why = "nguồn dữ liệu trả về thông tin lỗi không nhất quán (" + "; ".join(ERROR_VI.get(c, "lỗi khác") for c in codes) + ")"
+    else:
+        why = ERROR_VI.get(codes[0], "nguồn dữ liệu báo lỗi")
+    return f"{who}{why}; không sử dụng dữ liệu này và không điền số liệu thay thế. Mã lỗi gốc ở Phụ lục C."
+
+
+def earnings_basis(s: dict):
+    """Resolve 'own' | 'base' from earnings_basis (preferred) or legacy use_base_earnings. Contradictions raise."""
+    b = s.get("earnings_basis")
+    legacy = s.get("use_base_earnings")
+    if b is not None and b not in ("own", "base"):
+        raise ValueError(f"scenario {s.get('name')!r}: earnings_basis must be 'own' or 'base', got {b!r}")
+    if b == "own" and legacy:
+        raise ValueError(f"scenario {s.get('name')!r}: earnings_basis='own' contradicts use_base_earnings=true")
+    if (b == "base" or legacy) and s.get("net_income"):
+        raise ValueError(f"scenario {s.get('name')!r}: base earnings declared but own net_income also given")
+    if b == "base" and legacy is False:
+        raise ValueError(f"scenario {s.get('name')!r}: earnings_basis='base' contradicts use_base_earnings=false")
+    if b:
+        return b
+    if legacy:
+        return "base"
+    if s.get("net_income"):
+        return "own"
+    return None

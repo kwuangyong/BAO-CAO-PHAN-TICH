@@ -6,7 +6,7 @@
  "reference_session": "2026-12-16",
  "currency": "VND",
  "horizon": "12 tháng",
- "_note": "Analyst inputs only. Company disclosures from public primary statements; forecast/valuation are the handover's independent benchmark assumptions, NOT company guidance. No ALGO data in this file.",
+ "_note": "Analyst inputs only. Company disclosures from public primary statements; forecast/valuation are independent analyst benchmark assumptions, NOT company guidance. No ALGO data in this file.",
  "company_disclosures": [
   {
    "field": "revenue_ytd",
@@ -115,8 +115,8 @@
   }
  ],
  "forecast": {
-  "source": "independent_assumption (handover benchmark)",
-  "note": "Giả định độc lập, không phải hướng dẫn của công ty. LNST làm tròn.",
+  "source": "Giả định độc lập của chuyên viên",
+  "note": "Giả định độc lập, không phải kế hoạch của công ty. LNST làm tròn.",
   "years": {
    "2026": {
     "revenue": 4150,
@@ -133,7 +133,8 @@
     "net_income": 670,
     "gross_margin": "0.185"
    }
-  }
+  },
+  "kind": "assumption"
  },
  "valuation": {
   "pe": {
@@ -141,32 +142,32 @@
     "2027": "0.7",
     "2028": "0.3"
    },
-   "note": "Ba mức P/E dùng cùng LNST chuẩn hóa (70% 2027F + 30% 2028F), cổ phiếu sau thưởng. LNST riêng theo kịch bản bear/bull chưa được cung cấp nên không tái tạo giá trị bear/bull của handover.",
+   "note": "LNST chuẩn hóa = 70% LNST 2027F + 30% LNST 2028F; số cổ phiếu sau đợt thưởng.",
    "scenarios": [
     {
      "name": "P/E 6,5x trên LN cơ sở",
      "multiple": "6.5",
-     "use_base_earnings": true
+     "earnings_basis": "base"
     },
     {
      "name": "Cơ sở (P/E 9x)",
      "multiple": "9",
-     "use_base_earnings": true
+     "earnings_basis": "base"
     },
     {
      "name": "P/E 10x trên LN cơ sở",
      "multiple": "10",
-     "use_base_earnings": true
+     "earnings_basis": "base"
     }
    ]
   },
   "ev_ebitda": {
    "inputs_complete": false,
-   "blocked_reason": "thiếu EBITDA dự phóng, bội số và cầu nối EV→vốn chủ (nằm trong prototype riêng)"
+   "blocked_reason": "chưa có EBITDA dự phóng, bội số EV/EBITDA và cầu nối sang vốn chủ đã được xác nhận"
   },
   "dcf": {
    "inputs_complete": false,
-   "blocked_reason": "thiếu dòng FCFF từng năm và NOPAT năm cuối (handover chỉ nêu WACC 13,5%, g 2,5%, ROIC 14%, nợ ròng 100 tỷ)"
+   "blocked_reason": "chưa có dòng tiền FCFF từng năm và NOPAT năm cuối đã được xác nhận (mới có WACC 13,5%, g 2,5%, ROIC dài hạn 14%, nợ ròng 100 tỷ)"
   }
  },
  "sensitivities": [
@@ -177,14 +178,14 @@
    "shock_usd_per_t": 10,
    "fx": 25980,
    "formula_label": "OCC +10 USD/t: −sản lượng × hệ số × 10 × tỷ giá",
-   "source": "Giả định handover: sản lượng GL1/2 316.000 t/năm, hệ số 1,2, tỷ giá 25.980"
+   "source": "Giả định của chuyên viên: sản lượng GL1/2 316.000 t/năm, hệ số 1,2, tỷ giá 25.980"
   },
   {
    "type": "asp",
    "volume_t": 316000,
    "shock_vnd_per_kg": 300,
    "formula_label": "Giá bán +300 VND/kg: sản lượng × 1.000 × 300",
-   "source": "Giả định handover: sản lượng GL1/2 316.000 t/năm"
+   "source": "Giả định của chuyên viên: sản lượng GL1/2 316.000 t/năm"
   }
  ],
  "peers": [

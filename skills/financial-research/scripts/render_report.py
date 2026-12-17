@@ -128,10 +128,12 @@ class Builder:
     def kv(self, pairs, note=None):
         rows = []
         for lab, name in pairs:
-            c = self.m.ledger.claims.get(name)
-            if c is None:
+            c = None if isinstance(name, Raw) else self.m.ledger.claims.get(name)
+            if c is None and not isinstance(name, Raw):
                 self.missing.append(name)
                 rows.append([lab, Raw(NA), "", "", ""])
+            elif isinstance(name, Raw):
+                rows.append([lab, name, "", "", ""])
             else:
                 rows.append([lab, name, c.unit, c.period, KIND_VI.get(c.kind, c.kind)])
         self.table(["Chỉ tiêu", "Giá trị", "Đơn vị", "Kỳ", "Loại"], rows,
@@ -201,8 +203,8 @@ def render(model: ResearchModel, out_path, font_regular=None, font_bold=None) ->
         f"{inp['reference_session']} · Tiền tệ {inp.get('currency', 'VND')} · Kỳ hạn {inp.get('horizon', 'n/a')}", "small")
     b.P("1. Tóm tắt", "h2")
     summ = [("Giá tham chiếu", "price.ref"), ("Số phiên đã hoàn tất trong dữ liệu", "price.sessions")]
-    summ += [(f"Giá trị P/E – {r[0]} (tương đương trước quyền)", r[4]) for r in m.tables.get("pe", {}).get("rows", [])]
-    summ += [(f"Chênh lệch – {r[0]}", r[5]) for r in m.tables.get("pe", {}).get("rows", [])]
+    summ += [(f"Giá trị P/E – {r[0]} (tương đương trước quyền)", r[5]) for r in m.tables.get("pe", {}).get("rows", [])]
+    summ += [(f"Chênh lệch – {r[0]}", r[6]) for r in m.tables.get("pe", {}).get("rows", [])]
     b.kv(summ, note="Các trường hợp định giá là giả định độc lập, không phải xác suất hay khuyến nghị đầu tư; "
                     "không phải lợi nhuận đảm bảo.")
     if inp.get("thesis"):
@@ -218,7 +220,7 @@ def render(model: ResearchModel, out_path, font_regular=None, font_bold=None) ->
     b.P("MCP là tầng dữ liệu; số liệu BCTC sơ cấp do chuyên viên cung cấp kèm nguồn; mọi phép tính được "
         "thực hiện bằng engine Python tất định (Decimal) và lưu trong sổ kiểm toán (Phụ lục). "
         "Giá trị null từ MCP được giữ nguyên và liệt kê ở mục hạn chế.")
-    for w in m.warnings:
+    for w in dict.fromkeys(m.warnings):
         b.P("⚠ " + w, "small")
 
     # 3. Business & industry (analyst inputs only)
@@ -273,23 +275,38 @@ def render(model: ResearchModel, out_path, font_regular=None, font_bold=None) ->
     # 8. Valuation
     t = m.tables.get("pe")
     mode = t["mode"] if t else None
-    b.P("8. Độ nhạy theo hệ số P/E" if mode == "multiple_sensitivity" else "8. Định giá theo kịch bản", "h2")
+    titles = {"multiple_sensitivity": "8. Độ nhạy theo hệ số P/E",
+              "earnings_scenario": "8. Định giá theo kịch bản lợi nhuận",
+              "mixed": "8. Định giá theo kịch bản (kết hợp kịch bản lợi nhuận và độ nhạy P/E)"}
+    b.P(titles.get(mode, "8. Định giá"), "h2")
     if t:
         if mode == "multiple_sensitivity":
-            first = t["rows"][0][1]
-            b.P(f"Các mức P/E dưới đây dùng cùng một LNST chuẩn hóa {b.val(first)} tỷ đồng; đây là độ nhạy theo "
-                "bội số, không phải kịch bản lợi nhuận bear/bull.")
+            b.P(f"Các mức P/E dưới đây dùng cùng một LNST chuẩn hóa {b.val(t['rows'][0][2])} tỷ đồng; đây là độ nhạy "
+                "theo bội số, không phải kịch bản lợi nhuận thận trọng hay tích cực.")
+        elif mode == "mixed":
+            b.P("Bảng kết hợp hai loại dòng: dòng có cơ sở “LNST riêng của kịch bản” là kịch bản lợi nhuận; dòng có cơ sở "
+                "“LNST cơ sở” chỉ thay đổi hệ số P/E trên cùng LNST dự phóng cơ sở. Không so sánh trực tiếp hai loại "
+                "như các kịch bản cùng bản chất.")
         b.table(t["header"], t["rows"], note=inp["valuation"]["pe"].get("note", ""))
     for key, lab in (("ev_ebitda", "EV/EBITDA"), ("dcf", "DCF FCFF")):
         k = f"val.{key}"
         if f"{k}.post" not in L:
             continue
-        b.P(f"Kiểm tra chéo – {lab}: cầu nối EV → vốn chủ", "p")
-        rows = [("EBITDA", f"{k}.ebitda"), ("Bội số EV/EBITDA", f"{k}.mult")] if key == "ev_ebitda" else \
-               [("PV dòng tiền giai đoạn dự phóng", f"{k}.pv_explicit"), ("PV giá trị cuối kỳ", f"{k}.pv_terminal"),
-                ("Tỷ trọng giá trị cuối kỳ", f"{k}.tv_share")]
+        cfg = inp["valuation"][key]
+        b.P(f"Kiểm tra chéo – {lab}: cầu nối từ giá trị doanh nghiệp sang giá trị cổ phiếu", "p")
+        rows = [("Ngày định giá", Raw(str(cfg["valuation_date"])))]
+        if key == "ev_ebitda":
+            rows += [("EBITDA", f"{k}.ebitda"), ("Bội số EV/EBITDA", f"{k}.mult")]
+        else:
+            rows += [("WACC", f"{k}.wacc"), ("Tăng trưởng dài hạn g", f"{k}.g")]
+            if f"{k}.roic" in L:
+                rows.append(("ROIC dài hạn", f"{k}.roic"))
+            rows += [("PV dòng tiền giai đoạn dự phóng", f"{k}.pv_explicit"), ("PV giá trị cuối kỳ", f"{k}.pv_terminal"),
+                     ("Tỷ trọng giá trị cuối kỳ", f"{k}.tv_share")]
         rows += [("Giá trị doanh nghiệp (EV)", f"{k}.ev"), ("Trừ: nợ ròng", f"{k}.net_debt"),
-                 ("Trừ: lợi ích CĐ không kiểm soát", f"{k}.minorities"), ("Giá trị vốn chủ", f"{k}.equity"),
+                 ("Trừ: lợi ích cổ đông không kiểm soát", f"{k}.minorities"),
+                 ("Giá trị vốn chủ thuộc cổ đông công ty mẹ", f"{k}.equity"),
+                 ("Số cổ phiếu (mẫu số)", f"{k}.shares"),
                  ("Giá trị/cp sau sự kiện", f"{k}.post"), ("Tương đương trước quyền", f"{k}.incl"),
                  ("Chênh lệch so với giá", f"{k}.upside")]
         b.kv(rows)
@@ -342,6 +359,13 @@ def render(model: ResearchModel, out_path, font_regular=None, font_bold=None) ->
     b.P("Phụ lục A. Nguồn", "h2")
     for s in dict.fromkeys(m.sources):
         b.P(s, "small")
+    if m.source_errors:
+        b.P("Phụ lục C. Lỗi nguồn dữ liệu (mã gốc)", "h2")
+        import json as _json
+        for e in m.source_errors:
+            raw = {k: e.get(k) for k in ("tool", "symbol", "arguments", "error", "error_codes", "error_sources",
+                                         "error_type", "source", "warning") if e.get(k) not in (None, "", [], {})}
+            b.P(_json.dumps(raw, ensure_ascii=False), "small")
     b.P("Phụ lục B. Sổ kiểm toán số liệu", "h2")
     b.table(["Mã claim", "Giá trị", "Đơn vị", "Kỳ", "Loại", "Công thức"],
             [[Raw(n), n, c.unit, c.period, KIND_VI.get(c.kind, c.kind), c.formula] for n, c in L.items()],

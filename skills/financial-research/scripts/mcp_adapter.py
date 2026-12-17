@@ -12,7 +12,8 @@ from decimal import Decimal
 from typing import Any, Optional
 from .audit import D
 
-SUPPORTED_CATALOG = "0.5.1"
+SUPPORTED_CATALOGS = {"0.5.1", "0.6.0"}   # 0.6.0: live-verified by ChatGPT on 2026-12-17 (DHC run)
+SUPPORTED_CATALOG = "0.6.0"
 FUNDAMENTAL_FIELDS = ("eps", "roe", "bvps", "net_income", "net_revenue_raw", "gross_profit_raw",
                       "total_assets_raw", "equity_raw", "operating_cf_raw")
 
@@ -29,40 +30,82 @@ class MCPNoData(MCPError): kind = "NO_DATA"
 class MCPInvalidArgument(MCPError): kind = "INVALID_ARGUMENT"
 class MCPUnauthorized(MCPError): kind = "UNAUTHORIZED"
 class MCPSchemaError(MCPError): kind = "SCHEMA"
+class MCPConflictingError(MCPError):
+    """Text block and structuredContent report different error codes. Both are kept; none is chosen."""
+    kind = "CONFLICTING_ERRORS"
 class SyntheticDataError(MCPError): kind = "SYNTHETIC"
 
 _ERRORS = {"NO_DATA": MCPNoData, "INVALID_ARGUMENT": MCPInvalidArgument, "UNAUTHORIZED": MCPUnauthorized}
 
 
-def decode(payload: Any) -> dict:
-    """Accept a dict, a JSON string, or an MCP result {content:[{type:text,text:...}], structuredContent?}."""
+def _error_code(d) -> Optional[str]:
+    if not isinstance(d, dict):
+        return None
+    for k in ("error", "error_code", "code"):
+        if d.get(k):
+            return str(d[k]).upper()
+    return None
+
+
+def decode(payload: Any, context: Optional[dict] = None) -> dict:
+    """Accept a dict, a JSON string, or an MCP result {content:[{type:text}], structuredContent?, isError?}.
+
+    Errors may appear in the text JSON, in structuredContent, or only as isError. Codes from every
+    source are collected; if they disagree a MCPConflictingError carries all of them. The detail
+    always includes the original payloads and any request context (tool, symbol, arguments)."""
+    ctx = {k: v for k, v in (context or {}).items() if v is not None}
     if isinstance(payload, str):
         payload = json.loads(payload)
-    is_envelope = isinstance(payload, dict) and ("content" in payload or "structuredContent" in payload) \
-        and "symbol" not in payload and "index" not in payload and "error" not in payload
-    if is_envelope:
-        sc = payload.get("structuredContent")
-        texts = [c.get("text", "") for c in payload.get("content") or [] if isinstance(c, dict) and c.get("type") == "text"]
-        if isinstance(sc, dict) and sc:
-            inner = sc
-        elif texts:
-            try:
-                inner = json.loads(texts[0])
-            except json.JSONDecodeError:
-                if payload.get("isError"):
-                    raise MCPError({"error": "TOOL_ERROR", "text": texts[0]})
-                raise MCPSchemaError({"reason": "text content is not JSON", "text": texts[0][:200]})
-        else:
-            raise MCPSchemaError({"reason": "envelope without structuredContent or text"})
-        if payload.get("isError") and isinstance(inner, dict) and "error" not in inner:
-            inner = dict(inner, error="TOOL_ERROR")
-        payload = inner
     if not isinstance(payload, dict):
-        raise MCPSchemaError({"reason": f"unexpected payload type {type(payload).__name__}"})
-    err = payload.get("error")
-    if err:
-        raise _ERRORS.get(str(err).upper(), MCPError)(payload)
-    return payload
+        raise MCPSchemaError(dict(ctx, reason=f"unexpected payload type {type(payload).__name__}"))
+    is_envelope = ("content" in payload or "structuredContent" in payload or "isError" in payload) \
+        and "symbol" not in payload and "index" not in payload and "error" not in payload and "rows" not in payload
+    if not is_envelope:
+        code = _error_code(payload)
+        if code:
+            det = dict(ctx)
+            det.update(payload)
+            det.update(error=code, error_codes=[code])
+            raise _ERRORS.get(code, MCPError)(det)
+        return payload
+
+    sc = payload.get("structuredContent")
+    texts = [c.get("text", "") for c in payload.get("content") or [] if isinstance(c, dict) and c.get("type") == "text"]
+    text_obj, text_raw = None, None
+    if texts:
+        try:
+            text_obj = json.loads(texts[0])
+        except json.JSONDecodeError:
+            text_raw = texts[0]
+    codes = {}
+    if _error_code(text_obj):
+        codes["text"] = _error_code(text_obj)
+    if _error_code(sc):
+        codes["structuredContent"] = _error_code(sc)
+    if codes or payload.get("isError"):
+        detail = dict(ctx)
+        for src in (text_obj, sc):          # keep descriptive fields (source, warning, ...) without overwriting
+            if isinstance(src, dict):
+                for k, v in src.items():
+                    detail.setdefault(k, v)
+        detail.update({"error_codes": sorted(set(codes.values())) or ["TOOL_ERROR"], "error_sources": codes,
+                       "is_error_flag": bool(payload.get("isError")),
+                       "text_payload": text_obj if text_obj is not None else text_raw,
+                       "structured_payload": sc})
+        uniq = set(codes.values())
+        if len(uniq) > 1:
+            detail["error"] = "CONFLICTING_ERRORS"
+            raise MCPConflictingError(detail)
+        code = uniq.pop() if uniq else "TOOL_ERROR"
+        detail["error"] = code
+        raise _ERRORS.get(code, MCPError)(detail)
+    if isinstance(sc, dict) and sc:
+        return sc
+    if text_obj is not None:
+        return text_obj
+    if text_raw is not None:
+        raise MCPSchemaError(dict(ctx, reason="text content is not JSON", text=text_raw[:200]))
+    raise MCPSchemaError(dict(ctx, reason="envelope without structuredContent or text"))
 
 
 def _require(d: dict, keys, tool):
@@ -204,7 +247,7 @@ def parse_index_valuation(payload, *, allow_synthetic=False) -> MultipleSeries:
 def parse_status(payload) -> dict:
     d = decode(payload)
     _require(d, ("version", "catalog_revision", "tool_count", "mode"), "pilot_status")
-    d["compatible"] = str(d["catalog_revision"]) == SUPPORTED_CATALOG
+    d["compatible"] = str(d["catalog_revision"]) in SUPPORTED_CATALOGS
     return d
 
 
@@ -242,11 +285,19 @@ def classify_items(items) -> dict:
     Errors are kept with their type and original detail."""
     out = {"prices": [], "fundamentals": [], "valuation": [], "index": [], "errors": []}
     for raw_item in items:
+        ctx = None
+        if isinstance(raw_item, dict) and "result" in raw_item and ("tool" in raw_item or "arguments" in raw_item):
+            # recorded call: {"tool": ..., "arguments": {...}, "result": <MCP result>}
+            args = raw_item.get("arguments") or {}
+            ctx = {"tool": raw_item.get("tool"), "arguments": args,
+                   "symbol": args.get("symbol") or args.get("index") or args.get("symbols")}
+            raw_item = raw_item["result"]
         try:
-            item = decode(raw_item)
+            item = decode(raw_item, ctx)
         except MCPError as e:
             det = dict(e.detail) if isinstance(e.detail, dict) else {"detail": e.detail}
             det.setdefault("error", e.kind)
+            det.setdefault("error_codes", [det["error"]])
             det["error_type"] = type(e).__name__
             out["errors"].append(det)
             continue

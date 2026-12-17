@@ -40,7 +40,7 @@ def test_mixed_bundle_and_typed_errors(tmp_path):
     assert len(b["prices"]) == len(b["fundamentals"]) == len(b["valuation"]) == len(b["index"]) == 1
     errs = {e["error"]: e for e in b["errors"]}
     assert errs["UNAUTHORIZED"]["error_type"] == "MCPUnauthorized" and errs["UNAUTHORIZED"]["warning"] == "reauth"
-    assert errs["TOOL_ERROR"]["text"] == "upstream timeout"
+    assert errs["TOOL_ERROR"]["text_payload"] == "upstream timeout"
     assert b["prices"][0]["source"] == "SYNTHETIC fixture"        # provenance preserved
 
 

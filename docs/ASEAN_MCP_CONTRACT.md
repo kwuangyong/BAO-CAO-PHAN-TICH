@@ -118,3 +118,32 @@ Minimum flow:
 Missing data for comprehensive research: full cash-flow/BS/P&L line items, shares/outstanding and actions, industry data/capacity, historical traded volume/OHLCV, robust point-in-time availability, bank field definitions. Existing tools are sufficient for partial equity research with corroborating reports, not a complete automated financial-model feed or reliable quant backtest. Never bypass authentication or send internal raw data into public repositories.
 
 See FINANCIAL_RESEARCH_HANDOFF.md for the DHC regression benchmark and scope.
+
+
+## Addendum — catalog 0.6.0 (2026-12-17, round-2 review)
+
+**Status.** ChatGPT verified catalog revision **0.6.0** live: ALGO connected, and a DHC report was generated end to end (8 pages, 105 claims, 19 completed sessions, reconciliation differences 0.000579% / 0.000207%). The adapter accepts `{"0.5.1", "0.6.0"}` (`mcp_adapter.SUPPORTED_CATALOGS`). Any other revision must be re-verified before use.
+
+**Not yet verified.** A field-by-field schema diff between 0.5.1 and 0.6.0 has not been supplied. The four tools used by the DHC run (`get_stock_price`, `get_fundamentals`, `get_valuation_history`, `get_index_valuation`) parsed without change. Bank tools remain unverified.
+
+**Observed in 0.6.0: conflicting error envelope** (live GVT query):
+```json
+{"content":[{"type":"text","text":"{\"error\":\"NO_DATA\"}"}],
+ "structuredContent":{"error_code":"INVALID_ARGUMENT"},"isError":true}
+```
+The text block and `structuredContent` can carry **different** codes. Clients must read both sources and must not pick one. The adapter raises `MCPConflictingError` with `error_codes`, `error_sources`, both original payloads and the request context.
+
+**Default windows.** With no start/end date, `get_fundamentals` Q returned only Q4/2025–Q3/2026. That is enough for current YTD and TTM, but not for prior-year comparisons. Request explicit date windows (see §6).
+
+## 6. Date windows required by calculations
+
+For a latest quarter ending `T` (e.g. 2026-09-30), using `research.required_windows(T)`:
+
+| Calculation | Earliest `period_end` needed | Example for T = 2026-09-30 |
+|---|---|---|
+| Current YTD (9M2026) | 31 March of T's year | 2026-03-31 |
+| TTM (4 consecutive quarters) | T − 3 quarters | 2025-12-31 |
+| Quarter YoY (Q3/2026 vs Q3/2025) | T − 4 quarters | 2025-09-30 |
+| YTD vs prior-year YTD (9M2026 vs 9M2025) | 31 March of the previous year | 2025-03-31 |
+
+Recommended call: `get_fundamentals(symbol, frequency="Q", start_date="<1 Jan of previous year>", end_date="<research date>", data_mode=...)`. This is at most about 21 months, well within the 730-day limit. Each calculation runs independently: a missing prior year blocks only the comparison, never the current YTD or TTM.
