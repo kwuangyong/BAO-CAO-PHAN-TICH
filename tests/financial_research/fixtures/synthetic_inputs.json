@@ -1,0 +1,17 @@
+{"ticker": "SYNRT", "company_name": "Công ty Bán lẻ Tổng hợp (SYNTHETIC)", "exchange": "TEST",
+ "research_date": "2026-06-30", "reference_session": "2026-06-29", "currency": "VND", "horizon": "12 tháng",
+ "company_disclosures": [
+  {"field": "cfo", "label": "CFO 3T2026", "value": 60, "unit": "bn_vnd", "period": "3M2026", "period_type": "ytd", "published_on": "2026-04-28", "source": "SYNTHETIC statement"},
+  {"field": "capex_cash", "label": "Capex 3T2026", "value": 20, "unit": "bn_vnd", "period": "3M2026", "period_type": "ytd", "published_on": "2026-04-28", "source": "SYNTHETIC statement"}],
+ "shares": {"pre_action": 200000000, "as_of": "2026-06-29", "source": "SYNTHETIC registry"},
+ "corporate_actions": [],
+ "forecast": {"source": "independent_assumption (synthetic)", "years": {"2026": {"revenue": 3900, "net_income": 210, "gross_margin": "0.24"}, "2027": {"revenue": 4300, "net_income": 240, "gross_margin": "0.245"}}},
+ "valuation": {
+  "pe": {"weights": {"2026": "0.5", "2027": "0.5"}, "scenarios": [
+    {"name": "Bear", "multiple": "9", "net_income": {"2026": 180, "2027": 190}},
+    {"name": "Base", "multiple": "12"},
+    {"name": "Bull", "multiple": "14", "net_income": {"2026": 230, "2027": 280}}]},
+  "ev_ebitda": {"inputs_complete": true, "ebitda_bn": 400, "multiple": "7", "net_debt_bn": 300, "source": "SYNTHETIC assumption"},
+  "dcf": {"inputs_complete": true, "fcff_bn": [150, 170, 190], "wacc": "0.12", "g": "0.03", "net_debt_bn": 300, "nopat_next_bn": 260, "terminal_roic": "0.15", "valuation_date": "2026-12-31", "source": "SYNTHETIC assumption"}},
+ "sensitivities": [{"type": "asp", "volume_t": 1000, "shock_vnd_per_kg": 500, "formula_label": "Giá bán +500 VND/kg", "source": "SYNTHETIC"}],
+ "peers": ["PEERX"]}

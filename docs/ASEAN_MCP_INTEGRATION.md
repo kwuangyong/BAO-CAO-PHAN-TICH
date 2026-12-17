@@ -1,59 +1,50 @@
-# ASEAN MCP — Integration Contract for the Skills Repository
+# ASEAN MCP ↔ financial-research: integration status
 
-Status: **DRAFT, built from observation only.** Date: 2026-12-17.
+Reference contract: [`ASEAN_MCP_CONTRACT.md`](ASEAN_MCP_CONTRACT.md) (black-box observation, catalog 0.5.1, 2026-12-17 14:04 ICT).
+Implementation: `skills/financial-research/scripts/mcp_adapter.py`. No change to the MCP server was required.
 
-## 0. Sources consulted and what was missing
+## 1. How the adapter maps the contract
 
-| Source | Result |
-|---|---|
-| ASEAN MCP server source / architecture docs | **Not found.** None of the GitHub repos this session can reach contains the MCP server, its tool definitions or its manifest. |
-| `kappyphm/quantik-server`, `kappyphm/quantik-super-system` (public) | No MCP tool implementation. One ops note (`deploy/production/PROVIDER-2026-10-18.md`) says that "MAS/ASEAN probes have mixed freshness/OHLC results; not yet integrated or certified". That project is QuanTik, which the handover keeps separate, so nothing from it is adopted here. |
-| `docs/handover/FINANCIAL_RESEARCH_HANDOFF.md` §1 | The only contract evidence available: ChatGPT's runtime observation (catalog 0.5.1, 2026-12-17 11:07 ICT). |
+| Contract item | Adapter behaviour | Test |
+|---|---|---|
+| Text block carrying JSON; `structuredContent` sometimes empty | `decode()` accepts dict, JSON string or `{content:[{type:text}]}`. It prefers a non-empty `structuredContent`. | `test_decode_text_block_and_structured` |
+| `error=NO_DATA / INVALID_ARGUMENT / UNAUTHORIZED` | Each code raises its own exception (`MCPNoData` etc.) with the original payload kept. An error is never turned into a zero row. | `test_errors_are_typed_not_zero_rows` |
+| `synthetic=true`, `pilot_sample_quote` | Rejected as evidence (`SyntheticDataError`). Tests have to pass `allow_synthetic` explicitly, and the report then carries a SYNTHETIC banner. | `test_synthetic_refused`, `test_synthetic_needs_explicit_flag` |
+| `get_stock_price` rows include intraday/incomplete sessions | Rows after `reference_session`, and rows with null closes, are excluded and counted. | `test_price_excludes_incomplete_session_and_nulls` |
+| `get_fundamentals` nulls, `cfo_status`, `field_mapping: null`, `pit_eligible` | Nulls stay `None`. A null mapping or a non-`AVAILABLE` `cfo_status` is recorded as a gap. `require_pit=True` refuses `pit_eligible=false`. | `test_fundamentals_nulls_preserved_and_pit_guard` |
+| `get_valuation_history`, `get_index_valuation` | Uses the latest point on or before the reference session. `missing_latest` and an empty `historical_statistics` are recorded as gaps. | DHC and synthetic report tests |
+| `pilot_status.catalog_revision` | `compatible` is true only when the revision is `0.5.1`. Any other revision means the schemas must be re-verified first. | `test_status_compat` |
+| Bank tools (fields unverified) | `parse_bank_tool` returns only the raw payload and provenance, flagged `verified_fields=False`. There is no field-level parsing. | `test_bank_tools_marked_unverified` |
 
-**Action needed:** share the MCP repo, or export its `tools/list` JSON. Every schema below must then be checked against the real definitions. No credentials, endpoints, tenant IDs or tokens are recorded in this document.
+## 2. Findings from the DHC snapshot (2026-12-17)
 
-## 1. Tool catalog (observed, catalog revision 0.5.1)
+- **EPS is TTM.** For Q3/2026, the EPS field `5,637.94` equals (sum of NI Q4/2025–Q3/2026 = 599.03 bn) ÷ 106,249,620 pre-bonus shares, within 0.01%. It also matches price ÷ source P/E (34,400 / 6.102 = 5,637.5). This answers handover open question 1 for this data point; it should still be confirmed with the MCP owner for other tickers.
+- **Quarterly sums reconcile with the audited statements.** MCP 9M2026 revenue and net income differ from the company's Q3 BCTC by only 0.0006% and 0.0002%.
+- **CFO**: the quarterly series is `PARTIAL` (only Q2/2026 present: 150.2 bn). The annual series is `AVAILABLE`. The report takes 9M CFO from the BCTC, not from MCP.
+- **Peer GVT** returned `NO_DATA`. It is reported as a gap and not filled.
 
-| Tool | Inputs (observed) | Limits | Skill use |
+## 3. Where the current MCP is not compatible with full research
+
+| # | Issue | Impact | Current workaround |
 |---|---|---|---|
-| `pilot_status` | — | — | Health and catalog revision. Call first and record the revision in the report metadata. |
-| `pilot_subscription` | — | — | Entitlement and quota. Dynamic, so never hardcode it. Read it before running large batches. |
-| `get_stock_price` | `symbol`, `sessions` | sessions ≤ 20 | Reference close. Drop any intraday row for the current session. |
-| `get_fundamentals` | `symbol`, `frequency` Q/Y, `start_date`, `end_date`, `data_mode` | window ≤ 730 days | P&L/BS/CF fields. EPS definition (TTM or not) is unconfirmed. |
-| `get_valuation_history` | `symbol`, `start`, `end` | ≤ 90 days | Source P/E and P/B for cross-checks only. |
-| `get_index_valuation` | `index`, `start`, `end`, `lookback_years` ∈ {0,1,3,5} | VNINDEX verified only | Market multiple context. |
-| `get_bank_metrics` | `symbols` (≤10), `start`, `end`, `data_mode` | 730 days | Bank P/B–ROE path. |
-| `get_bank_peer_comparison` | `symbols` (≤10), `period_end`, `data_mode` | — | Same-quarter peer table. |
-| `get_bank_sector_metrics` | `period_end`, `data_mode` | — | Sector aggregate and coverage. |
-| `pilot_sample_quote` | `DEMO_A` \| `DEMO_B` | — | **Synthetic. Never market evidence.** The normalizer rejects `SYNTHETIC` data for actual results. |
+| 1 | No share count / outstanding shares field | Per-share valuation cannot run from MCP alone | Analyst supplies `shares` with its source (e.g. VSDC) |
+| 2 | No corporate-action feed; no price-adjustment flag | Bonus or dividend events cannot be applied automatically, and prices may be unadjusted | Analyst supplies `corporate_actions`; prices are treated as unadjusted |
+| 3 | `gross_profit_raw` and `equity_raw` have no upstream mapping | No gross margin or BS equity from MCP | Taken from the BCTC via `company_disclosures` |
+| 4 | Quarterly CFO is partial; no capex, cash, debt or short-term investment fields | No FCF or net cash from MCP | Taken from the BCTC |
+| 5 | `publication_date` is null and `pit_eligible=false` in snapshot mode | No point-in-time history; no automatic look-ahead check on MCP rows | The look-ahead check applies to analyst disclosures; MCP rows are disclosed as LATEST_SNAPSHOT |
+| 6 | No OHLC or volume; at most 20 sessions; 90-day multiples | No liquidity analysis, no long price charts | Report shows the 19–20 session window |
+| 7 | `get_index_valuation` `historical_statistics` was empty, and `eps`/`roe` were null | No multi-year market P/E band | Reported as a gap |
+| 8 | Bank output fields unverified | Bank valuation path is not wired to MCP | `justified_pb` engine exists; it needs a verified bank payload |
+| 9 | No segment, capacity or industry data | Business and industry section depends on analyst input | Shown as analyst input, not MCP data |
+| 10 | Response is a text block rather than a typed `structuredContent` | Clients must decode and validate JSON themselves | `decode()` handles both |
 
-Not present in the catalog: Report Factory, Quant Backtest. The skill must not assume either exists.
+## 4. Data fields to add to MCP (priority order)
 
-## 2. Data conventions the skills must follow
-
-- **`data_mode`**: `STRICT_PUBLICATION` is the default. `LATEST_SNAPSHOT` is allowed for current research only, and the report must disclose it. Never substitute it silently where point-in-time data is required. Implemented in `scripts/normalize.py` (`DATA_MODES`, look-ahead check on `published_on`).
-- **Units**: store all values in VND (scale 1) internally. Record the source unit (`vnd`/`mn_vnd`/`bn_vnd`) when ingesting.
-- **Periods**: tag every value `quarter | ytd | annual | point`. Do not mix types in one ratio. CFO may be cumulative (YTD).
-- **Scope**: consolidated vs separate. Request the scope explicitly; a mismatch is an error, not a fallback.
-- **Nulls**: a missing field stays `None` and is logged as a gap. Never zero-fill it (examples: gross profit, equity, peer data such as GVT).
-- **Provenance**: record the tool name, retrieved_at (ICT), catalog revision, data_mode and the request window for every observation.
-- **Price**: use completed sessions only. Record the reference session date.
-- **Corporate actions**: distinguish ex, record, payment and completion dates. MCP prices are not confirmed adjusted, so treat them as unadjusted until verified.
-
-## 3. Failure modes the skill must surface
-
-| Condition | Behaviour |
-|---|---|
-| 401/403 or unentitled | Stop with a blocker message. Do not fall back to sample tools. |
-| Offline | Use user-approved offline data only, labelled `OFFLINE_FIXTURE`. |
-| Empty result (e.g. GVT) | Record a gap and omit the peer. Never fill it in. |
-| Window over the limit | Split the request into chunks within the documented limits. |
-| Catalog revision ≠ 0.5.1 | Re-verify the schemas before proceeding. |
-
-## 4. Open questions for the MCP owner
-
-1. Is EPS in `get_fundamentals` TTM, quarterly or YTD? Basic or diluted?
-2. Is CFO per-period or cumulative? Which field names are returned?
-3. Are prices adjusted for corporate actions?
-4. Which indices besides VNINDEX are supported?
-5. Is there an authorized compute tool for hosts that cannot run Python?
+1. `shares_outstanding` (with date) and a `corporate_actions` endpoint: ex date, record date, payment date, bonus ratio, cash per share.
+2. Full statement lines for P&L, balance sheet and cash flow: gross profit, EBIT, D&A/EBITDA, interest, equity, cash, ST investments, ST/LT debt, minorities, CFO per period, capex.
+3. A definitions block: EPS basis (TTM, basic or diluted), ROE denominator, unit scale, consolidated vs parent scope.
+4. Publication dates populated, so that `STRICT_PUBLICATION` / PIT works.
+5. OHLCV with an adjustment flag, and a longer history window.
+6. Populated `historical_statistics` for indices, and confirmation of VN30, HNX and UPCOM.
+7. Verified bank field schema: NIM, NPL, LLR, CASA, CAR — each with its definition.
+8. Typed `structuredContent` mirroring the text JSON.

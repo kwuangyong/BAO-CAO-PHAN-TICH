@@ -32,7 +32,7 @@ def test_dhc_commodity_sensitivity():
     assert F.commodity_gp_sensitivity(316_000, D("1.2"), 10, 25_980) == D("-98516160000.0")
     assert F.asp_gp_sensitivity(316_000, 300) == D(94_800_000_000)
 
-@pytest.mark.skip(reason="Needs the prototype's bear/bull earnings and DCF cash flows (private fixture not provided)")
+@pytest.mark.skip(reason="Handover bear/bull, EV/EBITDA and DCF need scenario earnings and FCFF from the private prototype (not supplied)")
 def test_dhc_bear_bull_dcf_evebitda(): ...
 
 def test_failure_modes():
