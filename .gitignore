@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+# Private evidence and outputs: never commit to this public repo
+tests/financial_research/fixtures/private/
+tmp/
+output/
+*.pdf
