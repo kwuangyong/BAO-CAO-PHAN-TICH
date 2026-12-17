@@ -31,3 +31,23 @@ def commodity_gp_sensitivity(volume_t, input_coeff, shock_usd_per_t, fx) -> Deci
 
 def asp_gp_sensitivity(volume_t, shock_vnd_per_kg) -> Decimal:
     return D(volume_t) * 1000 * D(shock_vnd_per_kg)
+
+
+def driver_pnl(revenue, gross_margin, sga_pct, net_fin_pct, tax_rate, minority_share):
+    """Rebuild a simple P&L from ratio drivers (all ratios as decimals). Returns dict in revenue units.
+    PBT = GP - SG&A + net financial result; consolidated NI = PBT x (1 - tax); parent NI = NI x (1 - minority)."""
+    rev = D(revenue)
+    gp = rev * D(gross_margin)
+    sga = rev * D(sga_pct)
+    fin = rev * D(net_fin_pct)
+    pbt = gp - sga + fin
+    ni = pbt * (1 - D(tax_rate))
+    parent = ni * (1 - D(minority_share))
+    return {"revenue": rev, "gross_profit": gp, "sga": sga, "net_fin": fin, "pbt": pbt,
+            "ni_consolidated": ni, "ni_parent": parent}
+
+
+def cagr(first, last, years) -> Decimal:
+    if D(first) <= 0 or years <= 0:
+        raise ValueError("CAGR needs a positive start value and years > 0")
+    return Decimal(float(D(last) / D(first)) ** (1 / years) - 1)

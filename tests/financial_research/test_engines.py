@@ -61,3 +61,23 @@ def test_generic_bank_synthetic():
     close(pb, D("1.625"))
     r = V.fcff_dcf([100, 110, 120], "0.12", "0.03", 50, 10)
     assert 0 < r.terminal_share < 1 and r.per_share > 0
+
+
+def test_driver_pnl_and_cagr():
+    p = F.driver_pnl(1000, "0.25", "0.15", "0.01", "0.2", "0.1")
+    assert p["pbt"] == D("110.00") and p["ni_consolidated"] == D("88.000") and p["ni_parent"] == D("79.2000")
+    assert abs(F.cagr(100, 200, 5) - D("0.148698")) < D("0.000001")
+    with pytest.raises(ValueError):
+        F.cagr(-1, 2, 3)
+
+
+def test_broker_checker_flags_inconsistency():
+    from scripts.broker_check import BrokerChecker
+    c = BrokerChecker({"eps": {"value": 1000, "page": 2}, "pe": {"value": "7.5", "page": 2},
+                       "tp": {"value": 7500, "page": 2}, "tp_bad": {"value": 7700, "page": 3},
+                       "px": {"value": 6000, "page": 2}, "up": {"value": 25, "page": 2}})
+    assert c.target_from_eps_pe("tp", "eps", "pe").ok
+    assert not c.target_from_eps_pe("tp_bad", "eps", "pe").ok
+    assert c.upside("up", "tp", "px").ok
+    s = c.summary()
+    assert s["flags"] == 1 and "tp_bad@p3" in s["flagged"][0].locator
