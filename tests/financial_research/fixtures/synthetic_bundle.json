@@ -1,0 +1,20 @@
+{"_label": "SYNTHETIC test fixture — invented numbers in the ASEAN MCP v0.5.1 output shape. Not market data.",
+ "data": [
+  {"symbol": "SYNRT", "source": "SYNTHETIC fixture", "synthetic": true, "as_of": "2026-06-30", "retrieved_at_utc": "2026-06-30T03:00:00+00:00",
+   "rows": [{"trade_date": "2026-06-30", "close_vnd": 52000}, {"trade_date": "2026-06-29", "close_vnd": 50000}, {"trade_date": "2026-06-26", "close_vnd": 49500}, {"trade_date": "2026-06-25", "close_vnd": 51000}], "unit_note": "VND"},
+  {"symbol": "SYNRT", "source": "SYNTHETIC fixture", "synthetic": true, "as_of": "2026-03-31", "retrieved_at_utc": "2026-06-30T03:00:01+00:00",
+   "data_mode": "LATEST_SNAPSHOT", "frequency": "Q", "publication_verified": false, "pit_eligible": false, "cfo_status": "PARTIAL",
+   "field_mapping": {"eps": "EPS", "net_income": "NET_INC", "net_revenue_raw": "NET_REV", "gross_profit_raw": null, "equity_raw": null},
+   "rows": [
+    {"period_end": "2025-03-31", "publication_date": null, "eps": 1000, "roe": 0.10, "bvps": 10000, "net_income": 40000000000, "net_revenue_raw": 800000000000, "gross_profit_raw": null, "total_assets_raw": null, "equity_raw": null, "operating_cf_raw": null},
+    {"period_end": "2025-06-30", "publication_date": null, "eps": 1100, "roe": 0.11, "bvps": 10200, "net_income": -5000000000, "net_revenue_raw": 820000000000, "gross_profit_raw": null, "total_assets_raw": null, "equity_raw": null, "operating_cf_raw": null},
+    {"period_end": "2025-09-30", "publication_date": null, "eps": null, "roe": null, "bvps": null, "net_income": 45000000000, "net_revenue_raw": 850000000000, "gross_profit_raw": null, "total_assets_raw": null, "equity_raw": null, "operating_cf_raw": null},
+    {"period_end": "2025-12-31", "publication_date": null, "eps": 1200, "roe": 0.12, "bvps": 10500, "net_income": 50000000000, "net_revenue_raw": 900000000000, "gross_profit_raw": null, "total_assets_raw": null, "equity_raw": null, "operating_cf_raw": null},
+    {"period_end": "2026-03-31", "publication_date": null, "eps": 1300, "roe": 0.13, "bvps": 10800, "net_income": 52000000000, "net_revenue_raw": 950000000000, "gross_profit_raw": null, "total_assets_raw": null, "equity_raw": null, "operating_cf_raw": null}]},
+  {"symbol": "SYNRT", "source": "SYNTHETIC fixture", "synthetic": true, "as_of": "2026-06-30", "retrieved_at_utc": "2026-06-30T03:00:02+00:00",
+   "rows": [{"trade_date": "2026-06-30", "pe": 13.0, "pb": 2.1}, {"trade_date": "2026-06-29", "pe": 12.5, "pb": 2.0}]},
+  {"index": "VNINDEX", "source": "SYNTHETIC fixture", "synthetic": false, "as_of": "2026-06-30", "retrieved_at_utc": "2026-06-30T03:00:03+00:00",
+   "latest": {"trade_date": "2026-06-29", "pe": 11.0, "pb": 1.6, "eps": null, "roe": null},
+   "rows": [{"trade_date": "2026-06-29", "pe": 11.0, "pb": 1.6, "eps": null, "roe": null}], "missing_latest": ["eps", "roe"], "historical_statistics": {}, "method": "synthetic"}
+ ],
+ "peer": [{"error": "NO_DATA", "source": "SYNTHETIC fixture", "warning": "no data"}]}

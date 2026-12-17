@@ -1,0 +1,207 @@
+{
+ "ticker": "DHC",
+ "company_name": "CTCP Đông Hải Bến Tre (DOHACO)",
+ "exchange": "HOSE",
+ "research_date": "2026-12-17",
+ "reference_session": "2026-12-16",
+ "currency": "VND",
+ "horizon": "12 tháng",
+ "_note": "Analyst inputs only. Company disclosures from public primary statements; forecast/valuation are independent analyst benchmark assumptions, NOT company guidance. No ALGO data in this file.",
+ "company_disclosures": [
+  {
+   "field": "revenue_ytd",
+   "label": "Doanh thu thuần 9T2026",
+   "value": 3106.9,
+   "unit": "bn_vnd",
+   "period": "9M2026",
+   "period_type": "ytd",
+   "published_on": "2026-10-29",
+   "source": "BCTC hợp nhất Q3/2026 DHC (ký 29/10/2026), dohacobentre.com.vn"
+  },
+  {
+   "field": "ni_ytd",
+   "label": "LNST 9T2026",
+   "value": 464.24,
+   "unit": "bn_vnd",
+   "period": "9M2026",
+   "period_type": "ytd",
+   "published_on": "2026-10-29",
+   "source": "BCTC hợp nhất Q3/2026 DHC (ký 29/10/2026), dohacobentre.com.vn"
+  },
+  {
+   "field": "gross_profit_ytd",
+   "label": "Lợi nhuận gộp 9T2026",
+   "value": 714.15,
+   "unit": "bn_vnd",
+   "period": "9M2026",
+   "period_type": "ytd",
+   "published_on": "2026-10-29",
+   "source": "BCTC hợp nhất Q3/2026 DHC (ký 29/10/2026), dohacobentre.com.vn"
+  },
+  {
+   "field": "cfo",
+   "label": "Lưu chuyển tiền thuần HĐKD 9T2026",
+   "value": 578.44,
+   "unit": "bn_vnd",
+   "period": "9M2026",
+   "period_type": "ytd",
+   "published_on": "2026-10-29",
+   "source": "BCTC hợp nhất Q3/2026 DHC (ký 29/10/2026), dohacobentre.com.vn"
+  },
+  {
+   "field": "capex_cash",
+   "label": "Chi mua sắm TSCĐ (tiền) 9T2026",
+   "value": 475.43,
+   "unit": "bn_vnd",
+   "period": "9M2026",
+   "period_type": "ytd",
+   "published_on": "2026-10-29",
+   "source": "BCTC hợp nhất Q3/2026 DHC (ký 29/10/2026), dohacobentre.com.vn"
+  },
+  {
+   "field": "cash",
+   "label": "Tiền và tương đương tiền 30/9/2026",
+   "value": 452.98,
+   "unit": "bn_vnd",
+   "period": "2026-09-30",
+   "period_type": "point",
+   "published_on": "2026-10-29",
+   "source": "BCTC hợp nhất Q3/2026 DHC (ký 29/10/2026), dohacobentre.com.vn"
+  },
+  {
+   "field": "st_investments",
+   "label": "Đầu tư tài chính ngắn hạn 30/9/2026",
+   "value": 1020.98,
+   "unit": "bn_vnd",
+   "period": "2026-09-30",
+   "period_type": "point",
+   "published_on": "2026-10-29",
+   "source": "BCTC hợp nhất Q3/2026 DHC (ký 29/10/2026), dohacobentre.com.vn"
+  },
+  {
+   "field": "st_debt",
+   "label": "Vay ngắn hạn 30/9/2026",
+   "value": 1075.27,
+   "unit": "bn_vnd",
+   "period": "2026-09-30",
+   "period_type": "point",
+   "published_on": "2026-10-29",
+   "source": "BCTC hợp nhất Q3/2026 DHC (ký 29/10/2026), dohacobentre.com.vn"
+  },
+  {
+   "field": "equity",
+   "label": "Vốn chủ sở hữu 30/9/2026",
+   "value": 2566.71,
+   "unit": "bn_vnd",
+   "period": "2026-09-30",
+   "period_type": "point",
+   "published_on": "2026-10-29",
+   "source": "BCTC hợp nhất Q3/2026 DHC (ký 29/10/2026), dohacobentre.com.vn"
+  }
+ ],
+ "shares": {
+  "pre_action": 106249620,
+  "as_of": "2026-12-16",
+  "source": "VSDC thông báo 16/12/2026, vsdc.vn/vi/ad/204056"
+ },
+ "corporate_actions": [
+  {
+   "record_date": "2026-12-25",
+   "ex_date": null,
+   "payment_date": "2027-01-22",
+   "bonus_ratio": "0.10",
+   "cash_per_share": 1000,
+   "source": "VSDC thông báo 16/12/2026, vsdc.vn/vi/ad/204056"
+  }
+ ],
+ "forecast": {
+  "source": "Giả định độc lập của chuyên viên",
+  "note": "Giả định độc lập, không phải kế hoạch của công ty. LNST làm tròn.",
+  "years": {
+   "2026": {
+    "revenue": 4150,
+    "net_income": 581,
+    "gross_margin": "0.22"
+   },
+   "2027": {
+    "revenue": 4700,
+    "net_income": 466,
+    "gross_margin": "0.19"
+   },
+   "2028": {
+    "revenue": 6900,
+    "net_income": 670,
+    "gross_margin": "0.185"
+   }
+  },
+  "kind": "assumption"
+ },
+ "valuation": {
+  "pe": {
+   "weights": {
+    "2027": "0.7",
+    "2028": "0.3"
+   },
+   "note": "LNST chuẩn hóa = 70% LNST 2027F + 30% LNST 2028F; số cổ phiếu sau đợt thưởng.",
+   "scenarios": [
+    {
+     "name": "P/E 6,5x trên LN cơ sở",
+     "multiple": "6.5",
+     "earnings_basis": "base"
+    },
+    {
+     "name": "Cơ sở (P/E 9x)",
+     "multiple": "9",
+     "earnings_basis": "base"
+    },
+    {
+     "name": "P/E 10x trên LN cơ sở",
+     "multiple": "10",
+     "earnings_basis": "base"
+    }
+   ]
+  },
+  "ev_ebitda": {
+   "inputs_complete": false,
+   "blocked_reason": "chưa có EBITDA dự phóng, bội số EV/EBITDA và cầu nối sang vốn chủ đã được xác nhận"
+  },
+  "dcf": {
+   "inputs_complete": false,
+   "blocked_reason": "chưa có dòng tiền FCFF từng năm và NOPAT năm cuối đã được xác nhận (mới có WACC 13,5%, g 2,5%, ROIC dài hạn 14%, nợ ròng 100 tỷ)"
+  }
+ },
+ "sensitivities": [
+  {
+   "type": "input_cost",
+   "volume_t": 316000,
+   "coefficient": "1.2",
+   "shock_usd_per_t": 10,
+   "fx": 25980,
+   "formula_label": "OCC +10 USD/t: −sản lượng × hệ số × 10 × tỷ giá",
+   "source": "Giả định của chuyên viên: sản lượng GL1/2 316.000 t/năm, hệ số 1,2, tỷ giá 25.980"
+  },
+  {
+   "type": "asp",
+   "volume_t": 316000,
+   "shock_vnd_per_kg": 300,
+   "formula_label": "Giá bán +300 VND/kg: sản lượng × 1.000 × 300",
+   "source": "Giả định của chuyên viên: sản lượng GL1/2 316.000 t/năm"
+  }
+ ],
+ "peers": [
+  "HHP",
+  "GVT"
+ ],
+ "broker_evidence": [],
+ "business": [
+  "Thông tin ngành chi tiết (cơ cấu phân khúc, công suất, giá OCC) chưa được trích xuất có kiểm chứng vào bộ đầu vào; báo cáo chỉ dùng các giả định công suất GL1/2 nêu ở mục độ nhạy và Quyết định 2082/QĐ-TTg (02/11/2026) làm bối cảnh chính sách."
+ ],
+ "risks": [
+  "Giá OCC nhập khẩu và tỷ giá (xem độ nhạy).",
+  "Biên LN gộp giả định giảm từ 22,0% (2026F) xuống 19,0% (2027F)."
+ ],
+ "catalysts": [
+  "Ngày đăng ký 25/12/2026 cho thưởng 10% và cổ tức 1.000 VND/cp (thanh toán 22/01/2027).",
+  "BCTC Q4/2026: đối chiếu với giả định LNST 2026F 581 tỷ."
+ ]
+}
