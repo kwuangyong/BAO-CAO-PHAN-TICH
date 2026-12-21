@@ -149,5 +149,173 @@
     "tags": "lọc dầu, kiểm nghiệm, xăng dầu, mẫu dầu, phòng thí nghiệm",
     "note": "Không định danh chất hoặc chất lượng qua màu.",
     "file": "png/OG05.png"
+  },
+  {
+    "id": "EVF-A1",
+    "title": "Tháp điện lúc hoàng hôn",
+    "codes": "EVF",
+    "tags": "A1, bìa, ảnh bìa, đường dây cao thế, truyền tải, hoàng hôn",
+    "note": "Minh họa AI. EVF là bên tài trợ. Không gán quyền sở hữu công trình cho EVF.",
+    "file": "png/EVF-A1.png",
+    "dimensions": [
+      1672,
+      941
+    ]
+  },
+  {
+    "id": "EVF-A2",
+    "title": "Tòa nhà tài chính phản chiếu lưới điện",
+    "codes": "EVF",
+    "tags": "A2, luận điểm, luận điểm đầu tư, văn phòng tài chính, tòa nhà kính",
+    "note": "Minh họa AI. EVF là bên tài trợ. Không gán quyền sở hữu công trình cho EVF.",
+    "file": "png/EVF-A2.png",
+    "dimensions": [
+      1672,
+      941
+    ]
+  },
+  {
+    "id": "EVF-A3",
+    "title": "Mạng lưới điện ban đêm",
+    "codes": "EVF",
+    "tags": "A3, dòng vốn, quy mô, lưới điện ban đêm",
+    "note": "Minh họa AI. EVF là bên tài trợ. Không gán quyền sở hữu công trình cho EVF.",
+    "file": "png/EVF-A3.png",
+    "dimensions": [
+      1672,
+      941
+    ]
+  },
+  {
+    "id": "EVF-B1",
+    "title": "Bàn ngân quỹ",
+    "codes": "EVF",
+    "tags": "B1, huy động vốn, nguồn vốn, ngân quỹ",
+    "note": "Minh họa AI. EVF là bên tài trợ. Không gán quyền sở hữu công trình cho EVF.",
+    "file": "png/EVF-B1.png",
+    "dimensions": [
+      1448,
+      1086
+    ]
+  },
+  {
+    "id": "EVF-B2",
+    "title": "Thẩm định mô hình thủy điện",
+    "codes": "EVF",
+    "tags": "B2, thẩm định, thẩm định dự án, thẩm định dự án điện",
+    "note": "Minh họa AI. EVF là bên tài trợ. Không gán quyền sở hữu công trình cho EVF.",
+    "file": "png/EVF-B2.png",
+    "dimensions": [
+      1448,
+      1086
+    ]
+  },
+  {
+    "id": "EVF-B3",
+    "title": "Công trường đập thủy điện",
+    "codes": "EVF",
+    "tags": "B3, thi công, giải ngân, đang xây dựng, công trường, xây dở",
+    "note": "Minh họa AI. EVF là bên tài trợ. Không gán quyền sở hữu công trình cho EVF. Đang thi công.",
+    "file": "png/EVF-B3.png",
+    "dimensions": [
+      1448,
+      1086
+    ]
+  },
+  {
+    "id": "EVF-B4",
+    "title": "Đập thủy điện đã vận hành",
+    "codes": "EVF",
+    "tags": "B4, vận hành, trả nợ, đã vận hành, dòng tiền trả nợ",
+    "note": "Minh họa AI. EVF là bên tài trợ. Không gán quyền sở hữu công trình cho EVF. Đã vận hành. Ảnh không xác nhận việc trả nợ.",
+    "file": "png/EVF-B4.png",
+    "dimensions": [
+      1448,
+      1086
+    ]
+  },
+  {
+    "id": "EVF-C1",
+    "title": "Hồ chứa nhìn từ trên cao",
+    "codes": "EVF",
+    "tags": "C1, thủy điện, dự án thủy điện, hồ chứa",
+    "note": "Minh họa AI. EVF là bên tài trợ. Không gán quyền sở hữu công trình cho EVF. Đối chiếu BCTC trước khi đưa phân khúc vào dư nợ.",
+    "file": "png/EVF-C1.png",
+    "dimensions": [
+      1448,
+      1086
+    ]
+  },
+  {
+    "id": "EVF-C2",
+    "title": "Nhiệt điện than ven biển",
+    "codes": "EVF",
+    "tags": "C2, nhiệt điện, nhiệt điện than",
+    "note": "Minh họa AI. EVF là bên tài trợ. Không gán quyền sở hữu công trình cho EVF. Đối chiếu BCTC trước khi đưa phân khúc vào dư nợ.",
+    "file": "png/EVF-C2.png",
+    "dimensions": [
+      1448,
+      1086
+    ]
+  },
+  {
+    "id": "EVF-C3",
+    "title": "Cánh đồng pin mặt trời",
+    "codes": "EVF",
+    "tags": "C3, điện mặt trời, năng lượng mặt trời",
+    "note": "Minh họa AI. EVF là bên tài trợ. Không gán quyền sở hữu công trình cho EVF. Đối chiếu BCTC trước khi đưa phân khúc vào dư nợ.",
+    "file": "png/EVF-C3.png",
+    "dimensions": [
+      1448,
+      1086
+    ]
+  },
+  {
+    "id": "EVF-C4",
+    "title": "Điện gió ven biển",
+    "codes": "EVF",
+    "tags": "C4, điện gió, điện gió ven biển",
+    "note": "Minh họa AI. EVF là bên tài trợ. Không gán quyền sở hữu công trình cho EVF. Đối chiếu BCTC trước khi đưa phân khúc vào dư nợ.",
+    "file": "png/EVF-C4.png",
+    "dimensions": [
+      1448,
+      1086
+    ]
+  },
+  {
+    "id": "EVF-C5",
+    "title": "Sân trạm biến áp",
+    "codes": "EVF",
+    "tags": "C5, trạm biến áp, lưới điện, truyền tải điện, 220kv",
+    "note": "Minh họa AI. EVF là bên tài trợ. Không gán quyền sở hữu công trình cho EVF. Đối chiếu BCTC trước khi đưa phân khúc vào dư nợ.",
+    "file": "png/EVF-C5.png",
+    "dimensions": [
+      1448,
+      1086
+    ]
+  },
+  {
+    "id": "EVF-D1",
+    "title": "Hồ chứa cạn mùa khô",
+    "codes": "EVF",
+    "tags": "D1, thủy văn, rủi ro thủy văn, chất lượng tài sản, hồ cạn, mùa khô, hạn hán",
+    "note": "Minh họa AI. EVF là bên tài trợ. Không gán quyền sở hữu công trình cho EVF.",
+    "file": "png/EVF-D1.png",
+    "dimensions": [
+      1672,
+      941
+    ]
+  },
+  {
+    "id": "EVF-D2",
+    "title": "Khu công nghiệp lúc chạng vạng",
+    "codes": "EVF",
+    "tags": "D2, nhu cầu điện, phụ tải, khu công nghiệp, tăng trưởng tín dụng",
+    "note": "Minh họa AI. EVF là bên tài trợ. Không gán quyền sở hữu công trình cho EVF.",
+    "file": "png/EVF-D2.png",
+    "dimensions": [
+      1672,
+      941
+    ]
   }
 ]

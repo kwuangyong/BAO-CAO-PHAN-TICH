@@ -6,7 +6,7 @@ mẫu tự động từ dữ liệu công khai ở `examples/`, để người �
 trông ra sao khi chạy thật. Không có báo cáo riêng, mô hình riêng hay dữ liệu
 nội bộ của bất kỳ tổ chức nào ở đây.
 
-## [Kho 01 · 17 ảnh và 12 icon](skills/equity-research-infographic/assets/Kho-01/README.md)
+## [Kho 01 · 31 ảnh và 12 icon](skills/equity-research-infographic/assets/Kho-01/README.md)
 
 Muse tra ảnh và icon trước khi tạo mới. Sao chép nguyên thư mục skill để mang theo kho. Thử từ gốc repo bằng `python3 skills/equity-research-infographic/assets/Kho-01/search.py --ticker VSH "thủy văn"`.
 

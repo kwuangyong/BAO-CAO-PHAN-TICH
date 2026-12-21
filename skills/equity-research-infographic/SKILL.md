@@ -27,6 +27,8 @@ thất bại theo chuẩn này, dù từng trang riêng lẻ trông sạch.
 
 ## Muse phải tra kho trước khi tạo ảnh hoặc icon
 
+**Với EVF**, tra `python3 assets/Kho-01/search.py --ticker EVF --kind image --limit 14` rồi chọn theo câu hỏi trang. A1–A3 dành cho bìa và điểm nhấn, B1–B4 cho dòng vốn từ huy động tới trả nợ, C1–C5 cho phân khúc, D1–D2 cho thủy văn và nhu cầu điện. EVF là bên tài trợ. Không mô tả công trình là tài sản của EVF. Không gắn logo EVF lên công trình. Chỉ dùng phân khúc đã xác minh trong BCTC khi trình bày dư nợ. B3 đang thi công, B4 đã vận hành.
+
 1. Khi lập Slide Plan, xác định **mã, ngành, câu hỏi của trang, chủ thể cần thấy và vai trò của hình**. Nếu trang chỉ cần biểu đồ hoặc bảng, ghi lý do và bỏ qua ảnh trang trí. Với phần còn lại, tra cả PNG và SVG trong [Kho 01](assets/Kho-01/README.md) trước khi viết prompt, gọi công cụ tạo ảnh hoặc vẽ icon mới.
 2. Từ thư mục skill chạy `python3 assets/Kho-01/search.py --ticker HSG "dây chuyền tôn mạ"`. Thay mã và cụm từ cho từng trang. Với trang vĩ mô bỏ --ticker. Nếu không chạy được Python, đọc trực tiếp `assets/Kho-01/data.json` và `assets/Kho-01/icons.json`, đối chiếu title, tags, codes, note và file. Nếu bản cài thiếu kho, tra [thư mục trên GitHub](https://github.com/kwuangyong/BAO-CAO-PHAN-TICH/tree/main/skills/equity-research-infographic/assets/Kho-01) trước khi kết luận thiếu hình.
 3. Tìm theo vật thể và công đoạn cụ thể trước, sau đó thử từ đồng nghĩa, từ khóa ngành và vĩ mô. Mã là gợi ý phụ. Mở tệp để kiểm tra chủ thể, tình trạng, góc nhìn, tỷ lệ khung, chú thích và giới hạn lặp. Không gán minh họa chung cho tài sản thật. Nếu cần bằng chứng tiến độ, địa điểm hoặc nhận diện, dùng tư liệu gốc có nguồn.
