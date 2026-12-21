@@ -461,6 +461,10 @@ dùng khi bắt đầu.
 ## Phần đầu bắt buộc có hai trang riêng: tóm tắt và luận điểm đầu tư
 
 1. **Tóm tắt nội dung/khuyến nghị** là tổng hợp nắm trong 30 giây: quan điểm, KPI, định giá, quá trình hoặc trạng thái doanh nghiệp.
-2. **Luận điểm đầu tư** là lập luận ngay sau đó: vì sao cổ phiếu đáng quan tâm hoặc chưa, 3–4 trụ luận điểm mỗi trụ có bằng chứng số và cơ chế, điều thị trường đang định giá sai hoặc chưa phản ánh, catalyst và mốc kiểm chứng, cùng điều kiện làm luận điểm sai.
+2. **Luận điểm đầu tư** là lập luận ngay sau đó: vì sao cổ phiếu đáng quan tâm hoặc chưa, 3–4 trụ luận điểm mỗi trụ có bằng chứng số và cơ chế, điều thị trường đang định giá sai hoặc chưa phản ánh, catalyst viết như động lực sắp tới.
 
 Trang luận điểm không lặp KPI của tóm tắt dưới dạng khác. Khi pipeline không có khuyến nghị của chuyên gia, luận điểm phải nói rõ giới hạn mô hình và đi kèm điều kiện kiểm chứng/sai thay vì tự đưa mua/bán. Thiếu dữ liệu có nguồn cho luận điểm thì ghi lý do bỏ trang, không bịa lập luận từ KPI.
+
+### Giọng văn luận điểm: tích cực dứt khoát, rủi ro tách riêng
+
+Mặc định trang luận điểm viết theo hướng tích cực dứt khoát: khẳng định rõ vì sao là cơ hội, mỗi trụ là câu khẳng định có bằng chứng số và cơ chế, không nước đôi ("có thể nhưng...", "cần theo dõi thêm"). Rủi ro, yếu tố bất lợi và điều kiện làm luận điểm sai nằm ở phần rủi ro riêng, không pha vào luận điểm. Ranh giới trung thực không đổi: số không bịa, giả định ở trang định giá, giới hạn mô hình ở trang định giá/công bố — giới hạn không bị giấu khỏi báo cáo, chúng chỉ không nằm trong trang luận điểm. Khi người dùng chỉ định quan điểm khác cho một mã cụ thể (ví dụ THEO DÕI), luận điểm theo quan điểm đó.
