@@ -31,7 +31,7 @@ Quy trình mà skill ép agent đi qua:
 3. **Mười ba loại slide A–M**, từ bìa và tóm tắt quyết định tới chuỗi giá trị,
    dự án, định giá và theo dõi rủi ro. Lịch sử bắt buộc timeline, cơ cấu bắt
    buộc org chart, mô hình kinh doanh bắt buộc sơ đồ quy trình; trang phân
-   tích chuẩn là phân tích ở trên với hai vùng bằng chứng bổ trợ ở dưới, chia
+   tích cần số thực tế có nguồn, cơ chế và hàm ý ở trên, tối thiểu 2 đồ thị độc lập ở dưới, chia
    50:50, 60:40 hay 70:30 theo trọng lượng thật.
 4. **Bìa hòa ảnh trực tiếp vào background** bằng gradient scrim, masking tan
    một phía và khớp màu/ánh sáng — không khung ảnh dán nền, không mép cắt cứng.
@@ -43,7 +43,7 @@ Quy trình mà skill ép agent đi qua:
    sang ngân hàng và chứng khoán mà không vẽ nhà máy cho ngành không có nhà máy.
 6. **Thiết kế V6** — [Hướng dẫn ảnh GPT, màu và bố cục](skills/equity-research-infographic/references/editorial-v6.md).
    Xem [bìa mới và trang dự phóng BSR](examples/bsr-bao-cao-tu-dong/v6/).
-   Nền trắng cho phân tích, màu nhấn cục bộ và hai đồ thị SVG có chữ chọn được.
+   Nền trắng, hạn chế badge, tô xanh và viền bao. Bảng và KPI không thay đồ thị.
 7. **Format chung linh hoạt cho mọi báo cáo sau.** Thang typography theo vai
    trò phán xét bằng px hiệu dụng khi xem toàn trang — thân chữ 38 và chú thích
    33 trên canvas 3840, tức 12,7 và 11 px ở 1280×720 — cộng tương phản theo bề

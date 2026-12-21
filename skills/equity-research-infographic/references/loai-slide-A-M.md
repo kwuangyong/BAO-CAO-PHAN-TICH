@@ -392,18 +392,9 @@ thu/chi phí/lợi nhuận. Biên sinh ra ở khâu nào phải nhìn thấy đ�
 
 ## H. Standard Analytical — trang phân tích chuẩn
 
-Mặc định của thân báo cáo, không phải luật cho mọi loại.
+Trên cùng là phân tích có số thực tế, so sánh, cơ chế và hàm ý kiểm chứng được. Phía dưới có **tối thiểu 2 đồ thị định lượng độc lập** theo mục “Điều kiện xuất bản trang phân tích” trong SKILL.md.
 
-**Cấu trúc:** header + tiêu đề luận điểm, **phân tích văn bản ở trên, hai biểu
-đồ hoặc vùng bằng chứng bổ trợ ở dưới**, nguồn cuối trang. Văn bản giải thích
-ý nghĩa của hai biểu đồ — cơ chế và hàm ý — chứ không liệt kê lại số trong
-chúng.
-
-- **Hai vùng bằng chứng trả lời hai mặt khác nhau của cùng câu hỏi:** mức độ +
-  nguyên nhân, quá khứ + dự phóng, doanh nghiệp + mặt bằng ngành, cơ sở + độ
-  nhạy, lợi nhuận kế toán + dòng tiền, kết quả + giả định. Cặp thật thường là
-  biểu đồ + bảng bóc tách, không chỉ hai biểu đồ. Nếu vùng thứ hai chỉ vẽ lại
-  vùng thứ nhất bằng dạng khác, bỏ nó và viết phân tích sâu hơn.
+- Ghép kết quả với động lực, doanh nghiệp với ngành hoặc lợi nhuận với dòng tiền. Bảng có thể bổ sung sau khi đủ đồ thị. Nếu hình thứ hai lặp lại hình đầu, tìm bằng chứng khác trước khi xuất.
 - Cặp kinh điển theo ngành: doanh thu + biên; sản lượng + giá bán; công suất +
   hiệu suất sử dụng; NIM + chi phí vốn; tăng trưởng tín dụng + nợ xấu; presales
   + bàn giao; crack spread + sản lượng chế biến.
@@ -411,17 +402,7 @@ chúng.
   nửa trang ngang với biểu đồ chính. Đây là quyết định phải làm từng trang,
   và là chỗ khuôn cứng sinh ra nếu bạn lười.
 - Đi đủ Claim–Evidence–Mechanism–Implication (mục 8 của SKILL.md).
-- **Bề mặt phân biệt lời bình với bằng chứng.** Chữ đầu trang ngồi trên nền
-  trang (kem hoặc màu ngành rất nhạt), mỗi vùng bằng chứng là một panel riêng,
-  và số neo có bề mặt của nó — cột đậm, dải, hoặc ảnh tràn mép. Trang H là
-  loại hay trôi về trắng nhất vì nó lặp lại nhiều nhất; nếu bản đồ bề mặt cho
-  thấy bốn trang H liên tiếp cùng nền và cùng tỷ lệ chia, đổi bề mặt và tỷ lệ
-  trước khi vẽ, không chờ contact sheet.
-
-**Khi nào phá mặc định:** một sơ đồ luồng/org chart/timeline lớn chiếm trọn
-trang; bảng tài chính toàn trang; waterfall hay football field cần toàn chiều
-rộng; ba mặt của cùng biến động xứng đáng ba hình nhỏ; trang chuyển chương.
-Phá có chủ đích và nói được vì sao.
+- Dùng nền trắng xuyên suốt, chữ trực tiếp và khoảng cách. Tránh badge, nền xanh và khung bao. Nếu waterfall cần toàn chiều rộng, đặt đồ thị kiểm chứng bên dưới hoặc đổi cách chia diện tích. Giữ cỡ chữ chuẩn.
 
 **Lỗi:** biểu đồ ở trên, chữ kết luận sáo rỗng ở dưới; khối kết luận đậm cuối
 mọi trang (tối đa một phần ba số trang); thanh tiêu đề đậm trên mọi panel làm

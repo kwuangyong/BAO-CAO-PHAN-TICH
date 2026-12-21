@@ -10,8 +10,14 @@ Ghi một câu kết luận có kỳ so sánh, một bằng chứng chính và �
 | Ai sở hữu và kiểm soát? | Sơ đồ tổ chức. Tỷ lệ trên đường nối, đơn vị ngoài hợp nhất tách nhóm | Phân biệt đường sở hữu với dòng hàng bằng kiểu nét |
 | Doanh nghiệp thay đổi thế nào? | Timeline, nhóm các giai đoạn, ảnh tại bước ngoặt | Ghi rõ tương lai bằng nét đứt và mốc kế hoạch |
 | Dòng vật chất tạo lợi nhuận thế nào? | Một hình toàn tuyến, 3–5 điểm đánh số, KPI sát công đoạn, kết luận về chi phí hoặc biên | Minh họa liền mạch như dây chuyền thay cho dãy ảnh cắt nhỏ |
-| Kết quả và động lực? | Hai câu phân tích phía trên, hai đồ thị phía dưới. Cùng kỳ, thang riêng theo đơn vị | Trắng, chữ đậm, dự phóng có gạch chéo và F |
-| Giá trị phụ thuộc biến nào? | Ma trận có ô cơ sở, thang màu và giới hạn mô hình sát hình | Thang tuần tự, tránh tô xanh đỏ cho xác suất chưa biết |
+| Kết quả và động lực? | Phân tích sâu phía trên, tối thiểu 2 đồ thị phía dưới. Cùng kỳ, thang riêng theo đơn vị | Trắng, chữ đậm, dự phóng có gạch chéo và F |
+| Giá trị phụ thuộc biến nào? | Heatmap có ô cơ sở và thang màu, kèm đồ thị cầu nối giá trị hoặc khoảng định giá | Thang tuần tự, tránh tô xanh đỏ cho xác suất chưa biết |
+
+## Kiểm chứng trước khi vẽ
+
+Áp dụng mục “Điều kiện xuất bản trang phân tích” trong SKILL.md. Từng trang ghi trong kế hoạch hai câu hỏi, dữ liệu thực tế và nguồn, phép so sánh, cơ chế, hệ quả và điều kiện khiến nhận định sai. Không dùng badge, nền xanh hay viền bao theo mặc định. Tách hai đồ thị bằng khoảng trống, nhấn trực tiếp điểm dữ liệu.
+
+Ví dụ biên tập giả định, không dùng làm dữ liệu báo cáo. Thay “doanh thu tăng trưởng tích cực” bằng “Doanh thu tăng 8% trong khi sản lượng tăng 12%. Với cùng phạm vi sản phẩm, doanh thu bình quân mỗi đơn vị giảm 3,6% (1,08 / 1,12 − 1). Cần tách tác động của giá và cơ cấu bán trước khi kết luận doanh nghiệp giảm giá. Theo dõi lãi gộp mỗi đơn vị kỳ tới để đánh giá sức ép lên lợi nhuận.” Vẽ sản lượng theo kỳ và doanh thu mỗi đơn vị theo cùng kỳ. Khi làm thật, lấy cả tử số và mẫu số từ nguồn đã kiểm tra.
 
 ## Ví dụ chọn ảnh và KPI
 

@@ -137,6 +137,14 @@ chung ở trên.
       trung tâm. Chữ không dưới chuẩn; chật thì đã cắt bước, cắt ý hoặc tách
       trang chứ không thu nhỏ.
 
+## Chặn xuất khi thiếu bằng chứng hoặc lạm dụng trang trí
+
+- [ ] Ghi theo trang loại, câu hỏi, số đồ thị và lý do nếu là trang thuần mô tả. Mọi trang phân tích có tối thiểu 2 đồ thị định lượng độc lập phía dưới phần phân tích. Từng hình trả lời câu hỏi khác nhau. Bảng, KPI, ảnh, đồ thị trùng và các chuỗi trên cùng vùng vẽ không được tính thêm.
+- [ ] Tái tính được chênh lệch từ số thực tế có nguồn, kỳ, đơn vị, phạm vi và mốc so sánh. Kiểm tra % với điểm phần trăm, tách thực hiện và dự phóng.
+- [ ] Có cơ chế được chứng minh hoặc giả thuyết ghi rõ, hệ quả cụ thể và dữ liệu để kiểm chứng. Câu thay được mã tùy ý hoặc chỉ đọc lại đồ thị phải viết lại.
+- [ ] Thử bỏ từng badge, mảng tô xanh và viền bao. Nếu ý nghĩa vẫn rõ, phải bỏ. Không coi tỷ lệ phủ màu là lý do thêm trang trí.
+- [ ] Nếu thiếu dữ liệu, ghi phần còn thiếu, bổ sung nguồn hoặc gộp trang trước khi xuất. Không hạ cỡ chữ hay tự tạo số.
+
 ## Cổng chặn chữ — lỗi chữ chặn xuất PDF
 
 Đây là cổng cứng, không phải cảnh báo. Pipeline phải ném lỗi và không xuất PDF

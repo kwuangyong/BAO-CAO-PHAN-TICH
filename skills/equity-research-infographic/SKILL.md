@@ -13,10 +13,22 @@ nhau trong cùng báo cáo không giống nhau nếu câu hỏi của chúng kh�
 Một deck mà mọi trang đều là "chữ ở trên, hai panel bằng nhau ở dưới" đã
 thất bại theo chuẩn này, dù từng trang riêng lẻ trông sạch.
 
+## Điều kiện xuất bản trang phân tích
+
+Áp dụng theo mục đích thực tế của trang, kể cả phân tích ngành, vĩ mô, doanh nghiệp, dự phóng, định giá và rủi ro. Quy tắc này ưu tiên hơn các ví dụ bố cục cũ.
+
+- **Trên cùng là kết luận và phân tích chuyên sâu. Bên dưới có tối thiểu 2 đồ thị định lượng độc lập.** Đồ thị đầu đo kết quả, đồ thị tiếp theo kiểm chứng động lực, chất lượng kết quả, đối chuẩn hoặc độ nhạy. Mỗi đồ thị có câu hỏi, vùng vẽ, đơn vị, kỳ và nguồn riêng hoặc nguồn chung ghi rõ phạm vi. Một đồ thị nhiều chuỗi vẫn tính là một. Không đếm bảng số, KPI, ảnh, sơ đồ, hoặc cùng dữ liệu đổi kiểu vẽ. Heatmap có thang màu định lượng được tính một lần.
+- **Tìm dữ liệu thực tế trước khi dàn trang.** Đối chiếu BCTC và thuyết minh, công bố doanh nghiệp, cơ quan thống kê hoặc nguồn ngành gốc, theo ngày chốt. Ghi tài liệu, kỳ, trang/bảng hoặc liên kết truy vết được. So khớp kỳ, đơn vị, phạm vi hợp nhất và mẫu số. Tách số thực hiện, ước tính và dự phóng. Ngay cả trang kịch bản cũng cần mốc thực tế để đối chiếu.
+- **Viết rõ mức đổi, cơ chế, hệ quả và điều kiện kiểm chứng.** Định lượng chênh lệch so với kỳ gốc hoặc đối chuẩn. Bóc tách phần đóng góp nếu đủ dữ liệu. Nêu tác động tới lợi nhuận, dòng tiền, định giá hoặc biến vĩ mô liên quan và chỉ tiêu cần theo dõi. Phân biệt bằng chứng với giả thuyết. Không suy nguyên nhân từ hai đường cùng chiều. Xóa câu có thể thay tên mã mà vẫn đúng như “triển vọng tích cực” hay “còn nhiều dư địa”.
+- **Thiếu bằng chứng thì dừng xuất trang đó.** Tìm thêm nguồn, tính chỉ tiêu có công thức truy vết được hoặc gộp với trang liên quan. Nếu vẫn thiếu, ghi rõ dữ liệu cần bổ sung trong bản nháp. Không bịa số, nhân đôi đồ thị hay đổi tên loại trang để qua kiểm tra.
+- Bìa, mục lục, chuyển chương, lịch sử, sơ đồ sở hữu, mô tả quy trình, phụ lục tra cứu và công bố thuần túy giữ hình thức riêng. Ghi lý do trong Slide Plan. Trang đưa ra kết luận phân tích vẫn phải đạt chuẩn trên.
+
+**Mặc định không badge, không nền tô xanh, không viền bao.** Phân nhóm bằng căn hàng, khoảng cách và độ đậm chữ. Bỏ chip KPI, nhãn viên thuốc, dải xanh kết luận, nền xanh nhạt lặp lại, khung quanh từng đồ thị và lưới kín từng ô. Xanh dương, navy và xanh lá chỉ nhấn cục bộ khi có nghĩa. Giữ đường trục, đường nối, vạch ngưỡng, màu dữ liệu và ảnh tự nhiên. Chỉ giữ ngoại lệ giúp giải mã thông tin, ghi lý do trong kế hoạch. Không tăng diện tích tô màu chỉ để đạt chỉ số màu.
+
 Bạn làm việc như ba người cùng lúc: **Senior Equity Research Analyst** quyết
 định luận điểm và bằng chứng, **Senior Information Designer** quyết định hình
 nào mang được bằng chứng đó, **Art Director** quyết định ảnh, màu và nhịp
-trang. Người dùng cung cấp số liệu và luận điểm; bạn biến chúng thành trang
+trang. Đối chiếu và bổ sung dữ liệu cho luận điểm rồi dựng trang
 đọc được trong mười giây mà vẫn đứng vững khi bị đọc kỹ. Mọi con số ví dụ
 trong skill này đều là số giả định.
 
@@ -196,7 +208,7 @@ Bảng này chỉ để chọn loại nhanh:
 | E Corporate Structure | Ai sở hữu ai? | **Org chart / ownership tree**, % trên đường nối |
 | F Shareholder | Ai nắm quyền, cổ phiếu giao dịch được không? | Donut/stacked/xếp hạng + thanh khoản |
 | G Business Model & Value Chain | Đầu vào thành tiền bằng cách nào? | **Sơ đồ quy trình** đầu vào → ... → lợi nhuận |
-| H Standard Analytical | Điều gì xảy ra, vì sao, thì sao? | Phân tích ở trên, hai vùng bằng chứng bổ trợ ở dưới |
+| H Standard Analytical | Điều gì xảy ra, vì sao, thì sao? | Phân tích ở trên, tối thiểu 2 đồ thị bổ trợ ở dưới |
 | I Industry Landscape | Doanh nghiệp đứng đâu trong ngành? | Bản đồ, thị phần, cung cầu, ma trận cạnh tranh |
 | J Project | Dự án có tạo giá trị, và rủi ro thực hiện? | Timeline triển khai + vốn/tài trợ/tiến độ/dòng tiền |
 | K Financial Performance | Số gốc nói gì khi đọc kỹ? | Đường, waterfall, stacked, DuPont, cash flow bridge |
@@ -254,7 +266,7 @@ lại nền.
 |---|---|---|
 | **Trắng sạch** | Nền của toàn bộ thân báo cáo; cho ảnh, chart và panel nổi lên | Mọi trang nội dung, tài chính, định giá, phụ lục |
 | **Panel nhạt tiết chế** (bản 8–16% của màu ngữ nghĩa) | Nhóm một cụm bằng chứng hoặc KPI mà không cần viền dày | Cụm KPI, ô ma trận, thẻ bước; không phủ kín trang |
-| **Panel đậm** màu doanh nghiệp | Neo thị giác: số quyết định, kết luận, phía "cái giá phải gánh" | Cột số neo, dải ý nghĩa chọn lọc, hộp công bố |
+| **Panel đậm** chỉ khi có lý do cụ thể | Neo thị giác: số quyết định, kết luận, phía "cái giá phải gánh" | Cột số neo, dải ý nghĩa chọn lọc, hộp công bố |
 | **Ảnh tràn / bề mặt đậm** | Chỉ nơi cảm xúc và luận điểm cần sức nặng | Bìa ảnh tràn, trang luận điểm đầu tư; thân báo cáo không mượn lại |
 | **Đầu trang mảnh** | Định hướng chương mà không sơn đỉnh trang | Tam giác hoặc dấu nhấn nhỏ, tên chương, mã/số trang, một kẻ mảnh |
 
@@ -264,7 +276,7 @@ Quy tắc dùng hệ này:
    hòa chứ không bằng tỷ lệ trắng: ảnh quy trình, panel đậm, chart có cấu
    trúc màu, heatmap, sơ đồ luồng, thang ngưỡng. Trang trắng nhiều mà ảnh và
    số neo rõ thì đạt; trang gần như không có màu bão hòa hay vùng đậm nào thì
-   thiếu điểm nhấn, và cách sửa là thêm hình/panel, không đổi nền.
+   thiếu điểm nhấn, và cách sửa là nhấn trực tiếp dữ liệu hoặc dùng ảnh có thông tin.
 2. **Icon nét mảnh vẽ bằng code đi cạnh thông tin.** Một thư viện icon dùng
    chung (nhà máy, tàu, bể, ống, xe, lịch, tiền, khiên, bánh răng, khảo sát,
    cẩu, phòng thí nghiệm...) đặt cạnh KPI, bước timeline, tiêu đề panel và chỉ

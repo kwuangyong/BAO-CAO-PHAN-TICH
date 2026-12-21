@@ -215,8 +215,8 @@ vừa, dừng ở bước đầu tiên giải quyết được:
 3. **Chia lại đất theo trọng lượng.** Bằng chứng yếu nhận ít đất hơn, chart ba
    cột nhường cho chart gánh luận điểm, ảnh vật thể neo thu về đúng vai trò neo.
    50:50 không phải quyền lợi của panel thứ hai.
-4. **Đổi dạng hình.** Bảng 4×3 thành thanh xếp hạng; hai chart cùng trục thời
-   gian gộp thành một hình giàu hơn; chuỗi đọc 5 bước còn 4 bước thật.
+4. **Đổi dạng hình.** Bảng 4×3 thành thanh xếp hạng; giữ tối thiểu 2 đồ thị độc lập
+   trên trang phân tích, căn chung kỳ nếu so sánh theo thời gian; chuỗi đọc 5 bước còn 4 bước thật.
 5. **Chia trang.** Bắt buộc khi sau bốn bước trên vẫn còn một trong các dấu
    hiệu: chữ phải xuống dưới sàn; số từ vượt ngân sách loại trang quá khoảng
    20%; timeline quá khoảng 8 mốc có chữ hoặc nhãn mốc bắt đầu chồng; bảng
@@ -361,10 +361,10 @@ cho khối có chữ trong.
   đánh số trên tranh và chú thích bên dưới. Tranh liền mạch thường nén khoảng cách
   thật, nên phải ghi rõ nó là sơ đồ nguyên lý chứ không phải bản đồ, và hạng mục
   chưa dựng xong không được vẽ như đã tồn tại.
-- **Bỏ bóng và thẻ lồng không mang thông tin.** Phân nhóm do khoảng cách, một
-  viền nhẹ và panel nhạt tiết chế đảm nhiệm. Thân báo cáo giữ nền trắng sạch:
+- **Bỏ bóng và thẻ lồng không mang thông tin.** Phân nhóm do khoảng cách, căn hàng
+  và phân cấp chữ đảm nhiệm. Thân báo cáo giữ nền trắng sạch:
   nền màu theo chương đã được thử thật và người dùng chê rối, nên màu chuyển
-  hẳn vào panel, chart, ảnh quy trình và icon nét mảnh. QA không còn đánh rớt
+  hẳn vào điểm dữ liệu, ảnh quy trình và icon nét mảnh. QA không còn đánh rớt
   theo tỷ lệ trắng mà bắt trang thiếu điểm nhấn thật, kèm đọc thật ở 1920 và
   1280. Bìa ảnh tràn và trang luận điểm là hai chỗ duy nhất được giữ bề mặt đậm.
 - **Cột dự phóng gạch chéo ở mọi biểu đồ**, kèm nhãn F và vạch đứt, để đọc được cả

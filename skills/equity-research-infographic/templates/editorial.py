@@ -35,13 +35,20 @@ def comparison(*, sector, section, title, summary, periods, forecast_start,
     label(72, 65, section, 23, accent, 700)
     add(f'<path d="M72 90H1848" stroke="{ink}" stroke-width="2"/>')
     label(72, 166, title, 49, ink, 700, serif=True)
-    if len(summary) > 2:
-        raise ValueError("Rút gọn phân tích còn tối đa hai dòng")
+    if (not isinstance(summary, (list, tuple)) or not 1 <= len(summary) <= 2
+            or any(not isinstance(line, str) or not line.strip() for line in summary)):
+        raise ValueError("Cần phân tích phía trên trong 1–2 dòng của mẫu này")
+    if not source or not source.strip():
+        raise ValueError("Thiếu nguồn dữ liệu")
+    if metrics[0][1] == metrics[1][1] and list(metrics[0][2]) == list(metrics[1][2]):
+        raise ValueError("Hai đồ thị trùng chuỗi và đơn vị, cần bằng chứng bổ sung")
+    if not any(v is not None for _, _, values in metrics for v in values[:forecast_start]):
+        raise ValueError("Cần mốc thực tế để đối chiếu dự phóng")
     for i, line in enumerate(summary):
         label(72, 227 + 40*i, line, 29, "#293E45")
     for j, (name, unit, values) in enumerate(metrics):
         valid = [v for v in values if v is not None]
-        if len(values) != len(periods) or not valid or not all(isfinite(v) for v in valid):
+        if len(values) != len(periods) or len(valid) < 2 or not all(isfinite(v) for v in valid):
             raise ValueError("Kiểm tra dữ liệu và số kỳ")
         left = 72 + 918*j
         label(left, 373, name, 34, ink, 700)
@@ -61,10 +68,9 @@ def comparison(*, sector, section, title, summary, periods, forecast_start,
             top = zero - value*scale
             color = "#A32C2C" if value < 0 else accent if future else ink
             fill = "url(#estimate)" if future else color
-            add(f'<rect x="{center-step*.29}" y="{min(top,zero)}" width="{step*.58}" height="{abs(value*scale)}" fill="{fill}" stroke="{color}" stroke-width="1"/>')
+            add(f'<rect x="{center-step*.29}" y="{min(top,zero)}" width="{step*.58}" height="{abs(value*scale)}" fill="{fill}"/>')
             label(center, top + (30 if value < 0 else -14), f"{value:,}".replace(",", " ").replace(".", ",").replace(" ", "."), 25, color, 700, "middle")
-    add(f'<rect x="72" y="913" width="1776" height="75" fill="{tint}"/><path d="M72 913v75" stroke="{accent}" stroke-width="9"/>')
-    label(100, 961, note, 26, ink, 700)
+    label(72, 961, note, 26, ink, 700)
     label(72, 1042, source, 20, "#425663")
     return "\n".join(out + ["</svg>"])
 
