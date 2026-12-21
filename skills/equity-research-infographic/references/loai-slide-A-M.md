@@ -84,6 +84,14 @@ Khi người dùng yêu cầu một trang quyết định đầy đủ hơn mứ
 chia tóm tắt thành hai trang thay vì thu nhỏ chữ. Lỗi thường gặp nhất là đối
 xử với trang tóm tắt như trang phân tích chi tiết, badge và thẻ nổi khắp nơi.
 
+Khi luận điểm xoay quanh một quá trình vật chất — mở rộng công suất, xây dự
+án, chuyển đổi mô hình — dùng **Mẫu 4, tóm tắt luận điểm dạng quá trình** trong
+`mau-truc-quan-anh-va-luan-diem.md`: cột trái là chuỗi nhân quả dọc ba hàng có
+minh họa đúng trạng thái thật (cũ → mới, công trường đang xây, hiệu quả đặt
+cạnh chi phí vốn), cột phải giữ bảng dự phóng rút gọn và kết quả từng phương
+pháp định giá kèm dòng lưu ý phạm vi. Luận điểm không có quá trình vật chất
+thì giữ ba hàng nhân quả nhưng thay ảnh bằng số neo, đừng ép ảnh trang trí.
+
 ## C. Company Overview — tổng quan doanh nghiệp
 
 **Câu hỏi:** doanh nghiệp kinh doanh gì, quy mô ra sao, đứng ở vị thế nào?
@@ -96,6 +104,13 @@ xử với trang tóm tắt như trang phân tích chi tiết, badge và thẻ n
 - Ba ý: kinh doanh gì, quy mô, vị thế. Mỗi ý một hai dòng có số.
 - Không văn bản dài kiểu giới thiệu công ty trên website. Lịch sử có trang
   riêng (D), cơ cấu có trang riêng (E); đừng nén cả hai vào chân trang này.
+- Khi tài sản nằm trong một cụm và vị trí cạnh nhau là một phần của luận
+  điểm, trang này (hoặc trang ngay sau nó) dùng **Mẫu 1, cụm tài sản
+  isometric + định lượng bên** trong `mau-truc-quan-anh-va-luan-diem.md`:
+  chấm đánh số tại hạng mục, thanh quy mô theo tỷ lệ ở cột bên, chuỗi đọc
+  "vì sao đặt cạnh nhau lại có giá trị" với bước cuối là mặt trái, rồi dải
+  "đọc cụm này thế nào". Tài sản rải nhiều địa điểm thì bản đồ mới là hình
+  đúng.
 
 ## D. History — lịch sử hình thành
 
@@ -137,6 +152,15 @@ hay thẻ xếp cạnh nhau thay thế.
 - Hàm ý ở chân trang: lợi ích cổ đông không kiểm soát nằm ở đâu, rủi ro bảo
   lãnh chéo, tầng nào gánh nợ.
 
+Khi luồng nội bộ chính là lý do cơ cấu tồn tại, hai câu hỏi được phép chung
+một trang theo **Mẫu 2, cơ cấu sở hữu kèm luồng vận hành hai tầng** trong
+`mau-truc-quan-anh-va-luan-diem.md`: org chart có ảnh cơ sở từng đơn vị ở tầng
+trên, luồng Đầu vào → Sản xuất → các kênh đầu ra → Hợp nhất với ảnh vật thể
+thật ở tầng dưới, dải ý nghĩa một câu hai vế ở cuối. Điều kiện cứng của mẫu
+này là hai loại mũi tên không bao giờ giống nhau, chú giải nằm ngay dưới tiêu
+đề, và hộp hợp nhất kèm lưu ý mẫu số phải có mặt. Org chart tự nó đã cần cả
+trang thì tách E và G như thường.
+
 **Lỗi:** gộp con và liên kết; org chart chỉ được nửa trang trong khi nửa còn
 lại là biểu đồ không thuộc câu hỏi sở hữu; hộp giống hệt nhau cho đơn vị
 chênh nhau mười lần về quy mô mà không ghi quy mô.
@@ -175,6 +199,11 @@ thu/chi phí/lợi nhuận. Biên sinh ra ở khâu nào phải nhìn thấy đ�
   là thẻ xếp cạnh nhau, chưa phải sơ đồ luồng. Một bản tổng quan thật từng bị
   chê đúng vì lý do này, và bản sơ đồ luồng thay thế trở thành chuẩn cho các
   trang sau.
+- Sơ đồ luồng một mình mới là lớp 1 của hợp đồng ba lớp. Thêm chuỗi đọc đánh
+  số khi cơ chế theo thứ tự không tự hiện trên sơ đồ, và dải ý nghĩa nói luồng
+  này chạm biên, dòng tiền hay rủi ro ra sao kèm mặt trái của nó — quy tắc ở
+  `mau-truc-quan-anh-va-luan-diem.md`. Tỷ trọng trên mọi kênh ghi rõ mẫu số
+  ngay tại chỗ.
 
 ## H. Standard Analytical — trang phân tích chuẩn
 
@@ -329,7 +358,10 @@ chứng chưa có mặt.
   tả, số trang lớn căn phải, đường kẻ mảnh; có thể kèm dải ảnh chất liệu ngành
   ở mép, hòa vào nền như bìa. Không lưới thẻ, không icon trong vòng tròn, không
   dấu gạch ngang cho hàng không số. Dựng từ tiêu đề thật sau khi thứ tự đã chốt,
-  và số trang phải khớp số in thật.
+  và số trang phải khớp số in thật. Báo cáo dài khoảng 35 trang trở lên, hoặc
+  nhiều mục con tới mức một cột phải thu nhỏ chữ, thì chuyển sang **Mẫu 5, mục
+  lục ba cột** trong `mau-truc-quan-anh-va-luan-diem.md`, với dải lộ trình lập
+  luận một câu ở cuối trang.
 - **Trang phân chương:** số chương khổng lồ, tên chương serif, một ảnh tràn
   nửa trang hoặc toàn trang có scrim, gần như không chữ khác. Báo cáo trên 40
   trang nên có; nó là chỗ nghỉ mắt hợp pháp.
@@ -338,7 +370,12 @@ chứng chưa có mặt.
   chứng năng lực của doanh nghiệp dịch vụ, tương đương trang công suất nhà máy
   ở doanh nghiệp sản xuất.
 - **SWOT mở rộng:** một trang tổng 2×2 rồi mỗi góc một trang có biểu đồ chứng
-  minh, thay vì bốn thẻ chữ. Hợp khi SWOT là xương sống luận điểm.
+  minh, thay vì bốn thẻ chữ. Hợp khi SWOT là xương sống luận điểm. Trang tổng
+  đó dùng **Mẫu 3, SWOT 2×2 quanh chủ thể trung tâm** trong
+  `mau-truc-quan-anh-va-luan-diem.md`: mỗi ô ba luận điểm gắn tác động kinh tế,
+  ảnh chất liệu nhỏ từng ô, chủ thể của luận điểm ở giao điểm bốn ô, và dải
+  "đọc bốn ô này cùng nhau" nói tương tác giữa các ô. Không đủ bằng chứng cho
+  cả bốn ô thì không bịa cho đủ 2×2 — chuyển sang trang vị thế bằng biểu đồ.
 - **Cập nhật quý:** kết quả lũy kế so cùng kỳ, cầu nối lợi nhuận, mức hoàn
   thành dự phóng năm, điều gì đổi trong luận điểm.
 - **Trang ngành trong outlook:** hai cột phân tích, bảng doanh nghiệp tiêu biểu

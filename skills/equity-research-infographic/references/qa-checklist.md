@@ -5,7 +5,7 @@ Chưa đạt thì tự chỉnh và render lại; không bàn giao trang chưa đ
 thích. Câu hỏi nào trả lời "không" cũng phải sửa được bằng một hành động cụ thể
 — nếu bạn không nói được sửa thế nào, bạn chưa hiểu lỗi.
 
-## Mười một câu hỏi QA cho mỗi slide
+## Mười hai câu hỏi QA cho mỗi slide
 
 1. **Đúng loại trực quan hóa chưa?** Hình có đi theo cấu trúc dữ liệu không:
    org chart cho cơ cấu, timeline cho lịch sử, sơ đồ luồng cho mô hình kinh
@@ -38,6 +38,12 @@ thích. Câu hỏi nào trả lời "không" cũng phải sửa được bằng 
 11. **Cải thiện được khả năng đọc mà không mất nội dung không?** Cắt chữ lặp
     lại số trong biểu đồ, bỏ kicker lặp, chuyển chú giải thành nhãn trực tiếp,
     chia lại diện tích theo trọng lượng bằng chứng.
+12. **Trang hình dẫn đã đủ ba lớp chưa?** Trang về tài sản, cấu trúc, quy trình
+    hay vị thế cần ảnh mang thông tin, chuỗi đọc đánh số và dải "đọc thế nào /
+    ý nghĩa" theo `mau-truc-quan-anh-va-luan-diem.md`. Kiểm bằng ba bài thử:
+    che ảnh đi có mất thông tin thật không; đọc riêng chuỗi có thành lập luận
+    không; dải cuối có nói điều hình chưa nói không. Trang biểu đồ mà chữ đầu
+    trang đã nói đủ cơ chế thì không ép thêm lớp.
 
 ## Financial QA — kiểm riêng, bằng code khi có thể
 
@@ -76,6 +82,41 @@ thích. Câu hỏi nào trả lời "không" cũng phải sửa được bằng 
       trọng nhất của trang chứ không phải vật sáng nhất tình cờ.
 - [ ] Dấu tiếng Việt đúng ở mọi font và mọi cỡ; dấu câu không thừa khoảng trắng;
       số không bị ngắt dòng giữa chừng.
+
+## QA riêng cho trang ảnh + chuỗi đọc + dải ý nghĩa
+
+Áp dụng cho họ trang trong `mau-truc-quan-anh-va-luan-diem.md`, ngoài phần
+chung ở trên.
+
+- [ ] Chấm đánh số nằm **trên ảnh tại đúng hạng mục** và khớp dải chú thích
+      dưới ảnh; đọc được ở khổ 1920 và thumbnail. Tối đa khoảng sáu hạng mục,
+      phần còn lại xuống thẻ chữ.
+- [ ] Ảnh tạo có tuyên bố minh họa nguyên lý trong dòng nguồn, và dòng phụ
+      dưới tiêu đề nhắc ngắn khi ảnh chiếm phần lớn trang. Không số nào suy
+      ra từ ảnh; không chữ giả còn sót trên thân nhà, thùng hàng hay máy móc.
+- [ ] Trạng thái trong ảnh khớp trạng thái thật: đang xây thì có cần cẩu và kết
+      cấu dở dang, và phần định lượng gạch chéo hạng mục tương lai. Định lượng
+      đứng cạnh ảnh, cùng đơn vị trong cùng một thang thanh.
+- [ ] Chuỗi đọc 3–5 bước, thứ tự có nghĩa (đảo hai bước là hỏng), mỗi bước một
+      cơ chế cụ thể kèm số khi có số thật. Bước cuối là mặt trái sinh ra từ
+      cùng cơ chế, hoặc điều kiện kiểm chứng có lý do rõ.
+- [ ] Dải ý nghĩa 2–3 ý, mỗi ý chạm một dòng tài chính gọi tên được, ít nhất
+      một ý là giới hạn của lợi thế. Không ý nào lặp biểu đồ, không nhãn
+      "Insight"/"Key Takeaway", và người đọc kỹ phải có thể không đồng ý với
+      từng ý — không ai không đồng ý được thì ý đó không chứa thông tin.
+- [ ] Tỷ trọng trên luồng và kênh đầu ra ghi rõ mẫu số ngay tại chỗ; hộp hợp
+      nhất và lưu ý mẫu số có mặt khi luồng nội bộ đáng kể. Hai loại mũi tên
+      (sở hữu và luồng) khác hẳn nhau, chú giải ngay dưới tiêu đề.
+- [ ] SWOT đủ bằng chứng thật cho cả bốn ô, mỗi luận điểm gắn một tác động kinh
+      tế, không chấm điểm bịa. Thiếu bằng chứng thì đã chuyển sang dạng khác
+      thay vì bịa cho đủ 2×2. Dải cuối đọc tương tác giữa các ô, không tóm tắt
+      lại từng ô.
+- [ ] Ngành không có nhà máy thì asset là dòng vốn, khách hàng hoặc cấu trúc
+      sản phẩm với cùng logic chú thích + chuỗi đọc + dải ý nghĩa, không phải
+      isometric công nghiệp hay tòa nhà văn phòng chung chung.
+- [ ] Badge chỉ còn chấm số, nhãn sở hữu trên đường nối và nhãn neo dưới ảnh
+      trung tâm. Chữ không dưới chuẩn; chật thì đã cắt bước, cắt ý hoặc tách
+      trang chứ không thu nhỏ.
 
 ## QA cả deck bằng contact sheet
 

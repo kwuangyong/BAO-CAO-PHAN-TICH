@@ -30,6 +30,7 @@ cục của nó sang ngành khác.
 |---|---|
 | Bắt đầu bất kỳ báo cáo nào | File này, rồi `references/sector-profiles.md` để xây Sector Profile |
 | Lên Slide Plan, hoặc bí hình cho một trang | `references/loai-slide-A-M.md` — 13 loại slide và các loại phụ |
+| Trang về tài sản, cấu trúc, quy trình, vị thế; hoặc người dùng xin "vừa có hình, có quy trình đọc, có giải thích logic ảnh hưởng" | `references/mau-truc-quan-anh-va-luan-diem.md` — hợp đồng ba lớp và năm mẫu dùng lại được |
 | Làm bìa, hoặc đặt bất kỳ ảnh nào | `references/visual-brief-va-bia.md` — kỹ thuật hòa ảnh vào nền, Visual Brief |
 | Trước khi xuất mỗi slide và cả deck | `references/qa-checklist.md` — Design QA + Financial QA |
 | Người dùng giao brief, hoặc bạn cần brief chuẩn | `references/brief-mau.md` |
@@ -151,6 +152,15 @@ Trả lời thật, ghi vào comment đầu script của trang đó nếu cần:
 
 Câu 5 quyết định hình, câu 7 quyết định bố cục. Nếu bạn chưa trả lời được câu
 5 mà đã chia trang thành hai cột bằng nhau, bạn đang làm ngược.
+
+Khi câu 5 trả lời là không gian, phân cấp, luồng hay vị thế, trang thường
+thuộc họ **ảnh mang thông tin** trong
+`references/mau-truc-quan-anh-va-luan-diem.md`. Lúc đó Slide Plan phải ghi
+thêm ba thứ cho trang đó trước khi vẽ: asset lớp 1 là gì và Visual Brief của
+nó (hạng mục nào được đánh số, trạng thái thật của từng hạng mục), chuỗi đọc
+có mấy bước và bước mặt trái là gì, dải ý nghĩa chạm dòng tài chính nào. Thiếu
+một trong ba thì trang chưa sẵn sàng để vẽ, vì ảnh tạo xong mới nghĩ chú thích
+là làm ngược giống hệt bìa.
 
 **Cấm mặc định:** hai cột bằng nhau, hai biểu đồ cột, khung giống hệt nhau cho
 mọi trang. 50:50 là một lựa chọn phải có lý do (hai bằng chứng ngang trọng
@@ -325,6 +335,31 @@ thêm thông tin.** Văn bản nói cơ chế và hàm ý; biểu đồ giữ s�
 tiết đối chiếu. Chủ động thêm thắt vượt brief một chút — hình phụ mang thông
 tin, một ý "đọc số này thế nào cho đúng", cái bẫy mẫu số — nhưng phần thêm
 thắt nằm ở hình ảnh và lập luận, không nằm ở số liệu mới.
+
+### Hợp đồng ba lớp cho trang hình dẫn
+
+Trang về tài sản, cấu trúc, quy trình và vị thế là nơi bốn nhịp trên hay bị
+cắt còn hai: một hình lớn đẹp và vài chú thích. Chuẩn cho họ trang này là ba
+lớp nhìn thấy được, chi tiết và năm mẫu nằm ở
+`references/mau-truc-quan-anh-va-luan-diem.md`:
+
+1. **Ảnh mang thông tin** — isometric cụm tài sản có chấm đánh số tại hạng
+   mục, ảnh vật thể thật từng nút chuỗi giá trị, ảnh từng đơn vị trong org
+   chart, chất liệu nhỏ từng ô ma trận, minh họa quá trình cũ → mới cạnh KPI.
+   Định lượng đứng cạnh ảnh bằng thanh và số do code vẽ, không bao giờ suy ra
+   từ hình. Ảnh tạo là minh họa nguyên lý, không phải mặt bằng đo đạc hay bằng
+   chứng tiến độ, và dòng nguồn phải nói rõ.
+2. **Chuỗi đọc đánh số** — ba tới năm bước có mũi tên dẫn mắt, mỗi bước một
+   tiêu đề ngắn và một hai dòng cơ chế. Thứ tự phải có nghĩa, và bước cuối
+   thường là mặt trái sinh ra từ chính cơ chế vừa khen.
+3. **Dải "đọc thế nào / ý nghĩa"** — hai tới ba ý nhân quả, mỗi ý chạm một
+   dòng tài chính gọi tên được và ít nhất một ý là giới hạn của lợi thế. Dải
+   lặp lại biểu đồ hay khen chung chung thì viết lại hoặc cắt.
+
+Biểu đồ vẫn thắng khi nó là bằng chứng đúng nhất, và chuỗi đọc hay dải ý nghĩa
+chỉ thêm khi chúng mang thông tin thật. Ngân hàng, chứng khoán và dịch vụ giữ
+nguyên ba lớp nhưng đổi asset sang sơ đồ dòng vốn, khách hàng và cấu trúc sản
+phẩm; không vẽ nhà máy isometric cho ngành không có nhà máy.
 
 ## 9. Kỹ thuật vẽ không đổi theo ngành
 

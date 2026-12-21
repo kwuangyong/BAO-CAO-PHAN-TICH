@@ -145,6 +145,28 @@ Prompt tạo ảnh luôn kèm "no text, no numbers, no logos, no watermark". Ả
 vẽ chữ tiếng Việt luôn sai dấu và vẽ biểu đồ luôn sai tỷ lệ, nên toàn bộ chữ,
 số, bảng, biểu đồ, bản đồ và quốc kỳ đều do code vẽ từ dữ liệu kiểm chứng.
 
+### Trường bổ sung khi ảnh sẽ mang chú thích
+
+Ảnh trong họ trang tài sản/cấu trúc/quy trình không đứng một mình: chấm đánh
+số, mũi tên và KPI sẽ bám vào bố cục của nó, nên brief phải chốt bố cục đó
+trước. Chi tiết từng loại nằm ở `mau-truc-quan-anh-va-luan-diem.md`; phần
+chung là:
+
+- **Danh sách hạng mục theo thứ tự đánh số**, thường là thứ tự dòng chảy, kèm
+  vị trí tương đối và trạng thái thật của từng hạng mục. Ảnh trả về thiếu một
+  hạng mục trong danh sách, hoặc vẽ hạng mục đang xây như đã hoàn thành, là
+  ảnh phải tạo lại.
+- **Chỗ chừa cho chú thích:** khoảng trống quanh từng hạng mục để đặt chấm số,
+  các khối tách nhau rõ thay vì dính thành một khối, và không chi tiết quan
+  trọng nào nằm đúng chỗ chấm sẽ đứng.
+- **Tính nhất quán của cả bộ ảnh:** chuỗi giá trị và org chart dùng cùng góc
+  máy, hướng sáng và nhiệt độ màu cho mọi nút; minh họa cũ → mới dùng cùng góc
+  máy và đường chân trời cho cả hai cảnh. Brief từng ảnh riêng lẻ mà không có
+  trường này sẽ cho ra một bộ ảnh trông như cắt từ nhiều tài liệu.
+- **Điều ảnh không được ngụ ý:** tỷ lệ quy mô chính xác, khoảng cách thật, số
+  dây chuyền, tỷ lệ hoàn thành. Số chính xác nằm ở thanh và chữ do code vẽ
+  cạnh ảnh.
+
 ## Loại asset và khi nào dùng
 
 | Asset | Trang hợp |
@@ -165,7 +187,10 @@ số, bảng, biểu đồ, bản đồ và quốc kỳ đều do code vẽ từ
   Ảnh AI lấp chỗ không có ảnh thật, không thay ảnh thật vì trông bóng hơn.
 - **Ảnh AI không phải bằng chứng.** Phân biệt thật với minh họa bằng một dòng
   nhãn mỗi trang. Phối cảnh dự án ghi là phối cảnh. Nhà máy đang xây vẽ đang
-  xây, có cần cẩu và kết cấu dở dang.
+  xây, có cần cẩu và kết cấu dở dang. Isometric cụm tài sản là minh họa nguyên
+  lý chứ không phải mặt bằng đo đạc hay bằng chứng tiến độ: dòng nguồn nói rõ
+  vị trí và tỷ lệ hạng mục không phải vị trí thực tế, và không số nào trên
+  trang được suy ra từ ảnh.
 - **Không lặp ảnh vô lý.** Một ảnh xuất hiện lần thứ hai phải mang thông tin
   mới (cắt khác, chú thích kỹ thuật, so sánh trước–sau). Lặp để lấp chỗ thì bỏ.
 - **Ảnh phải còn xuất hiện sau phần giới thiệu.** Deck mà ảnh biến mất sau

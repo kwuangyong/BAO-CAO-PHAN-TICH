@@ -1,8 +1,10 @@
-# RESEARCH-ANALYSIS
+# BAO-CAO-PHAN-TICH
 
 Skill và phương pháp làm báo cáo phân tích tài chính, đúc kết từ công việc
-thật. Repo này chứa **cách làm**, không chứa số liệu mô hình, file báo cáo hay
-dữ liệu của bất kỳ doanh nghiệp nào.
+thật. Skill chứa **cách làm** thuần phương pháp; ngoại lệ duy nhất là một bản
+mẫu tự động từ dữ liệu công khai ở `examples/`, để người đọc thấy phương pháp
+trông ra sao khi chạy thật. Không có báo cáo riêng, mô hình riêng hay dữ liệu
+nội bộ của bất kỳ tổ chức nào ở đây.
 
 ## Skill
 
@@ -34,7 +36,12 @@ Quy trình mà skill ép agent đi qua:
 4. **Bìa hòa ảnh trực tiếp vào background** bằng gradient scrim, masking tan
    một phía và khớp màu/ánh sáng — không khung ảnh dán nền, không mép cắt cứng.
    Code cho cả bốn kỹ thuật, kèm kiểm tra mép bằng số, nằm trong template.
-5. **Design QA + Financial QA từng slide, rồi QA cả deck bằng contact sheet**,
+5. **Trang tài sản, cấu trúc, quy trình và vị thế đi đủ ba lớp** — ảnh mang
+   thông tin (isometric đánh số tại hạng mục, vật thể thật từng nút, ảnh từng
+   đơn vị), chuỗi đọc đánh số có bước mặt trái ở cuối, và dải "đọc thế nào /
+   ý nghĩa" chạm dòng tài chính cụ thể. Năm mẫu dùng lại được, kèm cách chuyển
+   sang ngân hàng và chứng khoán mà không vẽ nhà máy cho ngành không có nhà máy.
+6. **Design QA + Financial QA từng slide, rồi QA cả deck bằng contact sheet**,
    vì khuôn lặp lại ba mươi trang là lỗi không nhìn thấy được khi xem từng
    trang.
 
@@ -49,18 +56,27 @@ skills/equity-research-infographic/
   SKILL.md                            triết lý, kỷ luật số, quy trình, màu, lưới, storytelling
   references/sector-profiles.md       6 ngành x 10 trường + mẫu trống
   references/loai-slide-A-M.md        13 loại slide và các loại phụ
+  references/mau-truc-quan-anh-va-luan-diem.md  ảnh + chuỗi đọc + dải ý nghĩa, 5 mẫu
   references/visual-brief-va-bia.md   kỹ thuật hòa bìa, Visual Brief, kỷ luật ảnh
-  references/qa-checklist.md          11 câu hỏi QA, Financial QA, QA cả deck
+  references/qa-checklist.md          12 câu hỏi QA, Financial QA, QA cả deck
   references/brief-mau.md             mẫu brief báo cáo / từng trang / ảnh
   templates/report_common.py          design system dùng chung, gồm hàm bìa
 ```
 
+## Bản mẫu
+
+- [`examples/bsr-bao-cao-tu-dong/`](examples/bsr-bao-cao-tu-dong/) — báo cáo
+  tự động từ một mã cổ phiếu (BSR, dữ liệu công khai tới 21/12/2026), bản v3
+  trực quan: bảy trang tiêu biểu hiển thị trực tiếp, mô hình CSV giữ công thức,
+  và ghi chú nguồn kèm giới hạn. Đây là bản trình diễn hệ thống thiết kế,
+  không phải khuyến nghị đầu tư và không mang thương hiệu của tổ chức nào.
+
 ## Dùng với Claude Code
 
 ```bash
-git clone https://github.com/kwuangyong/RESEARCH-ANALYSIS.git
+git clone https://github.com/kwuangyong/BAO-CAO-PHAN-TICH.git
 mkdir -p ~/.claude/skills
-cp -R RESEARCH-ANALYSIS/skills/equity-research-infographic ~/.claude/skills/
+cp -R BAO-CAO-PHAN-TICH/skills/equity-research-infographic ~/.claude/skills/
 ```
 
 Hoặc để trong dự án: copy thư mục skill vào `.claude/skills/` của repo báo cáo.
