@@ -65,6 +65,27 @@ def num(v, dec=2):
     return s.replace(",", "\0").replace(".", ",").replace("\0", ".")
 
 
+def smoothstep(t):
+    """Đường cong chữ S 0..1. Dùng cho mọi dải chuyển ảnh: tuyến tính tạo
+    hai vệt gãy sáng ở hai đầu dải mà mắt bắt được ngay."""
+    t = min(1.0, max(0.0, t))
+    return t * t * (3 - 2 * t)
+
+
+def sample_dark_color(img, side="left", frac=0.25):
+    """Màu nền lấy từ chính ảnh: trung bình của nhóm điểm tối nhất ở phía
+    sẽ tan. Nền cùng họ màu với ảnh thì dải chuyển chỉ phải làm tối đi,
+    không phải bắc cầu giữa hai màu xa nhau. Kéo kết quả về màu chủ đạo
+    của báo cáo trước khi dùng nếu nó lệch nhận diện."""
+    im = img.convert("RGB")
+    w, h = im.size
+    box = (0, 0, int(w * frac), h) if side == "left" else (int(w * (1 - frac)), 0, w, h)
+    px = list(im.crop(box).resize((80, 80)).getdata())
+    px.sort(key=lambda c: sum(c))
+    dark = px[:max(1, len(px) // 8)]
+    return tuple(sum(c[i] for c in dark) // len(dark) for i in range(3))
+
+
 def scale(value, axis_max, plot_w):
     """Mọi tọa độ biểu đồ đi qua đây. Thanh bắt đầu từ 0; không cắt thanh
     tại ngưỡng để giấu phần vượt — vượt trục thì nới trục."""
@@ -211,6 +232,90 @@ class Page:
             s.d.text((ex, ty), str(yr), font=F(44, 700), fill=PRIMARY)
             s.para(ex, ty + 58, title, F(31, 700), 460, INK, 40)
             s.para(ex, ty + 142, why, F(27, 400), 460, MUTED, 36)
+
+    # --- Bìa: hòa ảnh vào background -----------------------------------
+    # Cấm: khung ảnh dán nền, mép cắt cứng, bo góc ảnh bìa. Xem
+    # references/visual-brief-va-bia.md cho cách chọn kỹ thuật.
+    def cover_full_bleed(s, img, scrim_color=None, side="left",
+                         strength=0.92, clear_from=0.62, foot=0.55):
+        """Ảnh kín cả trang + gradient scrim đậm dần về phía đặt chữ.
+
+        clear_from: từ tỷ lệ này trở đi (tính từ phía chữ) ảnh gần như
+        nguyên vẹn. foot: độ đậm scrim thêm ở chân trang, 0 để tắt.
+        scrim_color mặc định lấy từ vùng tối của chính ảnh."""
+        im = ImageOps.fit(img.convert("RGB"), (W, H), Image.LANCZOS)
+        col = scrim_color or sample_dark_color(im, side)
+        s.img.paste(im, (0, 0))
+        ov = Image.new("RGBA", (W, H), col + (0,))
+        alpha = Image.new("L", (W, H), 0)
+        ad = ImageDraw.Draw(alpha)
+        for x in range(W):
+            t = x / W if side == "left" else 1 - x / W
+            a = strength * (1 - smoothstep(t / clear_from)) if t < clear_from else 0.0
+            ad.line((x, 0, x, H), fill=int(255 * a))
+        if foot:
+            for y in range(H):
+                t = y / H
+                if t > 0.62:
+                    a = int(255 * foot * smoothstep((t - 0.62) / 0.38))
+                    row = alpha.crop((0, y, W, y + 1))
+                    alpha.paste(Image.eval(row, lambda v, a=a: max(v, a)), (0, y))
+        ov.putalpha(alpha)
+        s.img.paste(Image.alpha_composite(s.img.convert("RGBA"), ov).convert("RGB"), (0, 0))
+        s.d = ImageDraw.Draw(s.img, "RGBA")
+        return col
+
+    def cover_side_fade(s, img, bg=None, fade_start=0.38, fade_end=0.62,
+                        side="right"):
+        """Masking tan một phía: nền phẳng một phần trang, ảnh tan dần vào
+        nền qua dải chuyển mềm. Dải chuyển nên rộng 15-25% chiều ngang;
+        hẹp hơn 5% đọc thành mép mờ, vẫn là mép.
+
+        side='right' nghĩa là ảnh ở phải, chữ ở trái. fade_start/fade_end
+        là tỷ lệ chiều ngang nơi ảnh bắt đầu lộ và rõ hẳn."""
+        im = ImageOps.fit(img.convert("RGB"), (W, H), Image.LANCZOS)
+        col = bg or sample_dark_color(im, "left" if side == "right" else "right")
+        s.img.paste(Image.new("RGB", (W, H), col), (0, 0))
+        mask = Image.new("L", (W, H), 0)
+        md = ImageDraw.Draw(mask)
+        for x in range(W):
+            t = x / W if side == "right" else 1 - x / W
+            a = smoothstep((t - fade_start) / max(1e-6, fade_end - fade_start))
+            md.line((x, 0, x, H), fill=int(255 * a))
+        s.img.paste(im, (0, 0), mask)
+        s.d = ImageDraw.Draw(s.img, "RGBA")
+        return col
+
+    def text_zone_contrast(s, box):
+        """Độ sáng (0-255) lớn nhất và trung bình dưới vùng chữ. Chữ sáng
+        cần điểm SÁNG NHẤT đủ tối, không phải trung bình đủ tối."""
+        x, y, w, h = box
+        g = s.img.crop((x, y, x + w, y + h)).convert("L").resize((160, 90))
+        px = list(g.getdata())
+        px.sort()
+        return {"p95": px[int(len(px) * 0.95)], "max": px[-1],
+                "mean": sum(px) // len(px)}
+
+    def seam_report(s, rows=(0.25, 0.5, 0.75), step=8, zone=(0.2, 0.8)):
+        """Bước nhảy màu lớn nhất giữa hai cột kề nhau trên vài hàng ngang.
+        Trong vùng chuyển của bìa, màu phải đi một chiều và từ từ; một
+        bước nhảy lớn bất thường là mép cứng, kể cả khi mắt chưa thấy.
+        zone giới hạn vào vùng chuyển, vì chi tiết thật trong ảnh (mép
+        máy, cửa sổ) cũng tạo bước nhảy lớn mà không phải lỗi."""
+        out = []
+        for r in rows:
+            y = int(H * r)
+            prev, worst = None, (0, 0)
+            for x in range(int(W * zone[0]), int(W * zone[1]), step):
+                c = s.img.getpixel((x, y))[:3]
+                if prev is not None:
+                    d = max(abs(c[i] - prev[i]) for i in range(3))
+                    if d > worst[0]:
+                        worst = (d, x)
+                prev = c
+            out.append({"row": r, "max_jump": worst[0], "at_x": worst[1],
+                        "at_frac": round(worst[1] / W, 3)})
+        return out
 
     def source(s, text):
         s.d.text((M, H - 52), text, font=F(25, 400), fill=(130, 144, 138))

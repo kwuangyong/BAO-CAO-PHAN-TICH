@@ -1,0 +1,359 @@
+# Mười ba loại slide (A–M) và các loại phụ
+
+Chọn loại bằng câu hỏi của trang và cấu trúc dữ liệu của nó, không bằng vị
+trí của trang trong mục lục. Một chương tài chính có thể chứa một trang K,
+một trang H và một trang J; đó là điều tốt.
+
+Trước khi vào từng loại, bảng tra nhanh từ cấu trúc dữ liệu sang hình:
+
+| Cấu trúc dữ liệu | Hình đúng |
+|---|---|
+| Phân cấp, sở hữu | Organization chart |
+| Thời gian, mốc sự kiện | Timeline có trục thật |
+| Thời gian, đại lượng | Đường xu hướng; cột khi từng kỳ là một quyết định riêng |
+| Luồng, quy trình | Sơ đồ luồng có mũi tên |
+| So sánh | Thanh xếp hạng, bảng xếp hạng |
+| Cơ cấu | Donut (ít lát), thanh chồng — ghi rõ phạm vi tỷ lệ |
+| Quan hệ hai biến | Scatter |
+| Không gian | Bản đồ |
+| Phân rã thay đổi | Waterfall nổi / cầu nối |
+| Khoảng giá trị | Football field, thang kịch bản |
+| Độ nhạy hai biến | Ma trận nhiệt, đánh dấu ô cơ sở |
+| Ngưỡng | Đường cắt nhau + mốc hòa vốn |
+| Điều kiện, quyết định | Trigger card, cây quyết định |
+
+---
+
+## A. Cover — bìa
+
+**Câu hỏi:** đây là báo cáo về ai, và cảm giác đầu tiên là gì?
+
+**Luật cứng: ảnh bìa hòa trực tiếp vào background.** Ảnh tan vào nền bằng
+gradient, ánh sáng, màu hoặc masking; người đọc không tìm thấy mép ảnh ở đâu
+cả. Kỹ thuật cụ thể (full-bleed + scrim, masking tan một phía, khớp màu và
+ánh sáng, vùng chữ an toàn, kiểm tra mép) nằm ở `visual-brief-va-bia.md`, và
+code nằm ở `templates/report_common.py`. Đọc phần đó trước khi làm bất kỳ bìa
+nào.
+
+- **Ảnh đại diện ngành và doanh nghiệp này**, không phải ngành nói chung.
+  Nhà máy giấy có cuộn kraft, nhà máy điện có đập hoặc tuabin, bất động sản
+  có dự án và vị trí thật, ngân hàng có không gian giao dịch hoặc kiến trúc
+  đô thị trừu tượng. Không dùng ảnh công nghiệp chung chung cho ngành không
+  có nhà máy — bìa ngân hàng có ống khói là bìa sai ngành, dù ảnh đẹp.
+- **Bất đối xứng có chiều sâu:** tiền cảnh lớn, trung cảnh, hậu cảnh lùi xa;
+  chủ thể lệch khỏi tâm để chừa vùng chữ. Ảnh phẳng, chụp thẳng, chủ thể ở
+  giữa thì không có chỗ nào đặt chữ mà không đè lên nó.
+- **Phân cấp chữ rõ và ít:** logo đơn vị phát hành, loại tài liệu, tên doanh
+  nghiệp lớn nhất trang, mã và sàn, khuyến nghị hoặc một câu luận điểm, ngày
+  phát hành. Hết. Khuyến nghị phải đọc được từ xa — nó là thông tin duy nhất
+  người đọc mang theo từ bìa, nên đừng thu nó thành chú thích.
+- **Hạn chế tối đa chữ.** Không bảng, không đoạn dài, không cụm KPI, không
+  vùng giá kèm giải thích. Một dải neo duy nhất chấp nhận được khi người dùng
+  muốn; bốn cụm KPI thì không. Bìa không phải trang tóm tắt.
+- Mã cổ phiếu đặt bằng typography, không cần viên pill sáng nhất trang tranh
+  chú ý với tên doanh nghiệp.
+- Thoáng có chủ đích khác thoáng do hết nội dung. Nếu nửa trang là nền phẳng
+  trống, cho ảnh chiếm thêm đất và tan xa hơn, hoặc hạ cụm tiêu đề xuống để
+  cân trang. Đừng lấp bằng số.
+
+**Lỗi cấm:** khung ảnh dán lên nền phẳng; mép cắt cứng thẳng đứng; bo góc ảnh
+bìa; ảnh một nửa, nền một nửa với đường ranh giới nhìn thấy được; chữ đè lên
+vùng ảnh sáng tối lẫn lộn; thiếu ngày phát hành; lỗi dấu câu — trên bìa ít chữ,
+một khoảng trắng thừa trước dấu chấm lộ hơn bất kỳ trang nào khác.
+
+## B. Executive Summary — tóm tắt quyết định
+
+**Câu hỏi:** quyết định là gì, dựa trên vài số nào, điều kiện nào làm nó đổi?
+**Chuẩn: nắm cốt lõi trong 30 giây.** Nếu người đọc phải đọc hết đoạn văn mới
+biết khuyến nghị, trang này đã hỏng dù nội dung đầy đủ.
+
+- **Quan điểm ngay đầu trang**, bằng typography lớn, không giấu trong đoạn.
+- **KPI và định giá nổi bật:** vài số neo thật lớn, một thang giá hoặc thang
+  kịch bản nhìn một cái là thấy vị trí giá hiện tại. Số neo chọn theo Sector
+  Profile, không phải bộ KPI chung.
+- **Luận điểm** ba tới bốn ý, mỗi ý một dòng kết luận kèm một con số chứng
+  minh. Không diễn giải phụ — người đọc gặp lại nó ở các trang sau.
+- **Catalyst, rủi ro và điều kiện kiểm chứng** có mặt ngay ở đây, ngắn. Tóm
+  tắt chỉ có mặt tốt là tờ rơi.
+- **Biểu đồ giá** khi nó nói điều gì (giá đang ở đâu so với vùng giá trị, thanh
+  khoản có đủ không); bỏ khi nó chỉ là trang trí theo thói quen.
+- Thông tin cơ bản (sàn, vốn hóa, thanh khoản, room) là cột phụ nhỏ, không
+  phải nhân vật chính.
+
+Khi người dùng yêu cầu một trang quyết định đầy đủ hơn mức 30 giây cho phép,
+chia tóm tắt thành hai trang thay vì thu nhỏ chữ. Lỗi thường gặp nhất là đối
+xử với trang tóm tắt như trang phân tích chi tiết, badge và thẻ nổi khắp nơi.
+
+## C. Company Overview — tổng quan doanh nghiệp
+
+**Câu hỏi:** doanh nghiệp kinh doanh gì, quy mô ra sao, đứng ở vị thế nào?
+
+- Ảnh hoạt động thật hoặc minh họa đúng cơ sở, đủ lớn để là nhân vật chính
+  cùng với KPI — không phải khối chữ nhật nhỏ đóng khung ở góc.
+- KPI **đặc trưng ngành** từ Sector Profile: công suất với nhà sản xuất, tổng
+  tài sản và mạng lưới với ngân hàng, quỹ đất với bất động sản, thị phần môi
+  giới với công ty chứng khoán.
+- Ba ý: kinh doanh gì, quy mô, vị thế. Mỗi ý một hai dòng có số.
+- Không văn bản dài kiểu giới thiệu công ty trên website. Lịch sử có trang
+  riêng (D), cơ cấu có trang riêng (E); đừng nén cả hai vào chân trang này.
+
+## D. History — lịch sử hình thành
+
+**Hình bắt buộc ưu tiên: timeline.** Không chỉ bullet, không bảng năm–sự kiện
+nếu timeline làm được.
+
+- Trục thời gian có trình tự thật; khoảng cách theo năm khi có thể. Doanh
+  nghiệp hơn 30 năm với mốc dồn về cuối thì được nén trục, nhưng ghi năm rõ
+  trên từng mốc và đừng để khoảng cách gợi ý sai về thời gian.
+- Chỉ giữ mốc **ảnh hưởng quy mô, năng lực hoặc mô hình kinh doanh**: thành
+  lập, nhà máy/dự án đổi quy mô, niêm yết, M&A, đổi mô hình, khủng hoảng đã
+  qua. Mỗi mốc gồm năm + sự kiện + ý nghĩa của mốc. Mốc không nói được nó đổi
+  điều gì thì cắt.
+- **Ảnh tại mốc quan trọng** — cơ sở theo giai đoạn, sản phẩm thời kỳ, dự án
+  khi khởi công. Ảnh tư liệu thật thắng ảnh tạo.
+- Ngang, dọc hay phân tầng tùy số sự kiện: dưới tám mốc thì ngang một trục;
+  nhiều hơn thì phân tầng theo giai đoạn chiến lược, mỗi tầng một tên giai
+  đoạn ("xây nền", "mở rộng công suất", "tích hợp chuỗi").
+
+**Lỗi:** timeline không trục, mốc cách đều bất kể năm; bịa mốc hay thành tích
+chưa kiểm chứng bằng tài liệu chính thức; ép ba mươi năm vào dải chân của
+trang khác với chữ không đọc nổi.
+
+## E. Corporate Structure — cơ cấu doanh nghiệp
+
+**Hình bắt buộc ưu tiên: org chart / ownership tree.** Không dùng biểu đồ cột
+hay thẻ xếp cạnh nhau thay thế.
+
+- Công ty mẹ trên cùng; công ty con, liên kết và khoản đầu tư theo cấp thật.
+- **Tỷ lệ sở hữu ghi trên đường nối**, không giấu trong hộp. Đường nối không
+  có tỷ lệ là đường nối chưa xong.
+- Trực tiếp khác gián tiếp; công ty con (nét liền) khác liên kết (nét đứt) —
+  phân biệt bằng nét, không chỉ bằng màu.
+- **Phân biệt sở hữu với luồng hàng/tiền.** Org chart trả lời "ai sở hữu ai";
+  luồng nội bộ thuộc về trang G. Nếu cần cả hai trên một trang, dùng hai loại
+  mũi tên khác hẳn nhau và ghi chú rõ, hoặc tách trang.
+- Mỗi nút có vai trò một dòng và, khi nút là cơ sở sản xuất thật, một ảnh nhỏ
+  của cơ sở đó. Nút không hoạt động thì nói thẳng.
+- Hàm ý ở chân trang: lợi ích cổ đông không kiểm soát nằm ở đâu, rủi ro bảo
+  lãnh chéo, tầng nào gánh nợ.
+
+**Lỗi:** gộp con và liên kết; org chart chỉ được nửa trang trong khi nửa còn
+lại là biểu đồ không thuộc câu hỏi sở hữu; hộp giống hệt nhau cho đơn vị
+chênh nhau mười lần về quy mô mà không ghi quy mô.
+
+## F. Shareholder — cơ cấu cổ đông
+
+**Câu hỏi:** ai nắm quyền, và cổ phiếu có giao dịch được không?
+
+- Donut, thanh chồng hoặc xếp hạng ngang tùy số cổ đông; donut chỉ khi ít lát
+  và lát nào cũng đáng kể.
+- Chỉ rõ cổ đông kiểm soát, nhóm liên quan, nước ngoài và room còn lại, free
+  float thật (khác phần không phải cổ đông lớn).
+- Sơ đồ sở hữu khi cấu trúc phức tạp — cổ đông qua nhiều tầng, sở hữu chéo.
+- **Hàm ý quản trị và thanh khoản là nửa còn lại của trang:** mức tập trung
+  quyền, lịch sử pha loãng/cổ tức, khối lượng giao dịch và chi phí tác động
+  khi mua vị thế có ý nghĩa. Donut một mình không trả lời câu hỏi của trang.
+- Ghi ngày chốt danh sách; cơ cấu cổ đông không có ngày là số không dùng được.
+
+## G. Business Model & Value Chain — mô hình kinh doanh
+
+**Hình bắt buộc ưu tiên: sơ đồ quy trình.**
+Đầu vào → sản xuất/dịch vụ → sản phẩm → kênh phân phối → khách hàng → doanh
+thu/chi phí/lợi nhuận. Biên sinh ra ở khâu nào phải nhìn thấy được trên sơ đồ.
+
+- **Sản xuất:** ảnh nguyên liệu, nhà máy, máy móc, sản phẩm, logistics ở từng
+  nút; công suất và tỷ trọng trên nút; mũi tên phân biệt màu luồng nội bộ với
+  bán ra ngoài; biên từng khâu ở chân hoặc trên nút.
+- **Ngân hàng, chứng khoán, dịch vụ:** trực quan hóa dòng vốn, khách hàng, cấu
+  trúc sản phẩm và cơ chế doanh thu thay vì nhà máy. Ngân hàng là huy động →
+  phân bổ vốn → tín dụng/dịch vụ → thu nhập lãi và phí, với chi phí vốn và dự
+  phòng là hai van rò rỉ. Doanh nghiệp dịch vụ theo dự án thì luồng là vòng
+  đời dự án: chuẩn bị → thiết kế → giám sát → vận hành.
+- Cái bẫy mẫu số của ngành (tỷ lệ tự chủ tính trên nhu cầu khác tỷ lệ chuyển
+  nội bộ tính trên sản lượng) giải thích ngay trên trang, ở cột bên.
+- **Bài kiểm tra:** bỏ một khối đi mà các khối còn lại không mất nghĩa thì đó
+  là thẻ xếp cạnh nhau, chưa phải sơ đồ luồng. Một bản tổng quan thật từng bị
+  chê đúng vì lý do này, và bản sơ đồ luồng thay thế trở thành chuẩn cho các
+  trang sau.
+
+## H. Standard Analytical — trang phân tích chuẩn
+
+Mặc định của thân báo cáo, không phải luật cho mọi loại.
+
+**Cấu trúc:** header + tiêu đề luận điểm, **phân tích văn bản ở trên, hai biểu
+đồ hoặc vùng bằng chứng bổ trợ ở dưới**, nguồn cuối trang. Văn bản giải thích
+ý nghĩa của hai biểu đồ — cơ chế và hàm ý — chứ không liệt kê lại số trong
+chúng.
+
+- **Hai vùng bằng chứng trả lời hai mặt khác nhau của cùng câu hỏi:** mức độ +
+  nguyên nhân, quá khứ + dự phóng, doanh nghiệp + mặt bằng ngành, cơ sở + độ
+  nhạy, lợi nhuận kế toán + dòng tiền, kết quả + giả định. Cặp thật thường là
+  biểu đồ + bảng bóc tách, không chỉ hai biểu đồ. Nếu vùng thứ hai chỉ vẽ lại
+  vùng thứ nhất bằng dạng khác, bỏ nó và viết phân tích sâu hơn.
+- Cặp kinh điển theo ngành: doanh thu + biên; sản lượng + giá bán; công suất +
+  hiệu suất sử dụng; NIM + chi phí vốn; tăng trưởng tín dụng + nợ xấu; presales
+  + bàn giao; crack spread + sản lượng chế biến.
+- **Tỷ lệ 50:50, 60:40 hay 70:30 tùy trọng lượng.** Bảng năm dòng không được
+  nửa trang ngang với biểu đồ chính. Đây là quyết định phải làm từng trang,
+  và là chỗ khuôn cứng sinh ra nếu bạn lười.
+- Đi đủ Claim–Evidence–Mechanism–Implication (mục 8 của SKILL.md).
+
+**Khi nào phá mặc định:** một sơ đồ luồng/org chart/timeline lớn chiếm trọn
+trang; bảng tài chính toàn trang; waterfall hay football field cần toàn chiều
+rộng; ba mặt của cùng biến động xứng đáng ba hình nhỏ; trang chuyển chương.
+Phá có chủ đích và nói được vì sao.
+
+**Lỗi:** biểu đồ ở trên, chữ kết luận sáo rỗng ở dưới; khối kết luận đậm cuối
+mọi trang (tối đa một phần ba số trang); thanh tiêu đề đậm trên mọi panel làm
+mọi bằng chứng trông quan trọng ngang nhau; câu diễn giải nói lại đúng điều
+biểu đồ đã cho thấy.
+
+## I. Industry Landscape — bức tranh ngành
+
+**Câu hỏi:** sóng lớn nào đang nâng hoặc dìm doanh nghiệp, và nó đứng đâu
+trong sóng đó? Trang ngành không kết luận về vị trí của doanh nghiệp là trang
+ngành thừa.
+
+- Hình chọn theo dữ liệu: bản đồ phân bố và thương mại, thị phần, cân đối cung
+  cầu, chuỗi giá trị ngành, xếp hạng công suất/quy mô, ma trận cạnh tranh,
+  tăng trưởng thị trường theo phân khúc, scatter quy mô × hiệu quả.
+- So sánh quốc gia thì cờ vẽ bằng code; chuỗi thời gian dài đánh dấu chu kỳ;
+  chính sách có ngày hiệu lực.
+- Phân biệt rõ dữ liệu lịch sử với dự phóng ngành, và ghi nguồn từng bộ số —
+  trang ngành là nơi hai nguồn kim ngạch hay bị trộn nhất.
+
+**Lỗi:** bịa thị phần để có donut; so công suất thiết kế của mình với sản
+lượng của đối thủ; gán chênh lệch cung cầu ngành thành đơn hàng của doanh
+nghiệp; SWOT sáu thẻ giống hệt nhau không bằng chứng số; hai trục khác tỷ lệ
+trên cùng hình.
+
+## J. Project — dự án
+
+**Câu hỏi:** dự án có tạo giá trị không, và điều gì làm nó trễ hoặc đội vốn?
+
+Trang dự án đầy đủ có: timeline triển khai với mốc pháp lý–khởi công–lắp đặt–
+chạy thử–vận hành; tổng vốn và cấu trúc tài trợ; công suất hoặc quy mô; tiến
+độ giải ngân so với kế hoạch; đường tăng tải sau vận hành; dòng tiền kỳ vọng;
+hiệu quả (IRR, thời gian hoàn vốn, lợi nhuận tăng thêm ở công suất ổn định);
+rủi ro thực hiện và hệ quả của chậm một năm.
+
+- **Ảnh dự án là bắt buộc khi có dự án vật chất**, đúng trạng thái thật: đang
+  xây thì có cần cẩu và kết cấu dở dang. Kèm sơ đồ công suất trước/sau, thanh
+  tiến độ và biểu đồ tài chính của dự án.
+- Tiến độ giải ngân khác tỷ lệ hoàn thành vật chất; chi phí xây dựng dở dang
+  không phải phần trăm hoàn thành. Nói rõ đang dùng thước nào.
+- Kịch bản chậm tiến độ định lượng được thì định lượng: chậm mười hai tháng
+  đẩy doanh thu và lãi vay vốn hóa đi đâu.
+- Dự án lớn xứng đáng hai ba trang (vật chất và tiến độ; tài trợ và dòng tiền;
+  hiệu quả và rủi ro) thay vì một trang danh sách mốc.
+
+**Lỗi:** hai danh sách mốc trong panel, không ảnh, không thanh tiến độ — dạng
+trang dự án yếu nhất và phổ biến nhất.
+
+## K. Financial Performance — kết quả tài chính
+
+**Câu hỏi:** số gốc nói gì khi đọc kỹ? Hình chọn theo câu hỏi con, không biểu
+đồ cột máy móc cho mọi thứ:
+
+| Câu hỏi con | Hình |
+|---|---|
+| Xu hướng và chu kỳ | Đường, đánh dấu đỉnh/đáy chu kỳ |
+| So kỳ, tăng trưởng | Cột so kỳ kèm % trên cột |
+| Lợi nhuận đổi vì đâu | Waterfall nổi / cầu nối lợi nhuận |
+| Cơ cấu doanh thu, chi phí | Thanh chồng hoặc vùng chồng |
+| Biên qua các kỳ | Đường biên, dải biên lịch sử |
+| ROE đến từ đâu | DuPont: biên × vòng quay × đòn bẩy |
+| Tiền đi đâu | Cash flow bridge: CFO → CAPEX → nợ → cổ tức |
+| Bảng số gốc | Bảng là nhân vật chính, nhấn dòng quan trọng |
+
+- Bảng toàn trang là lựa chọn hợp lệ: đậm và nền nhạt cho dòng/cột quan trọng,
+  dự phóng phân biệt bằng nền và nét, đơn vị rõ, số âm nhất quán một kiểu. Kèm
+  biểu đồ nhỏ chỉ khi nó chỉ ra điều bảng khó thấy.
+- Cập nhật quý sống bằng so sánh cùng kỳ và mức hoàn thành dự phóng năm, không
+  phải chuỗi mười năm.
+
+**Lỗi:** cầu nối vẽ thành cột cùng nền; thu nhỏ chữ để nhồi cột; trộn đơn vị;
+làm tròn mất dấu vết đối chiếu mô hình; cột cho xu hướng mười năm khi đường cho
+thấy chu kỳ rõ hơn.
+
+## L. Valuation — định giá
+
+**Câu hỏi:** giá trị nằm đâu, giả định nào gánh kết quả, thị trường đang ngầm
+định gì?
+
+- **Football field** là hình mở đầu tự nhiên khi có nhiều phương pháp: mỗi
+  phương pháp một khoảng, đường giá hiện tại nét đứt cắt qua. Khoảng phải là
+  khoảng thật của phương pháp đó, không phải khoảng trang trí quanh một điểm.
+- DCF bridge (hiện hữu + dự án − nợ ròng ± tài sản tài chính), sensitivity
+  heatmap tô nhiệt thật với ô cơ sở đánh dấu rõ, scenario matrix, dải bội số
+  lịch sử có trung bình, bảng peer, cầu EPS × P/E, reverse DCF hoặc implied
+  expectation.
+- **Phân biệt thực tế / giả định / dự phóng / kết quả** bằng màu và nét, và ghi
+  rõ phần nào là gì. Nói thẳng phần giá trị đến từ sau kỳ dự phóng tường minh
+  nếu nó lớn.
+- Phương pháp theo Sector Profile: doanh nghiệp dịch vụ ít tài sản thường đi
+  bội số và EPS; ngân hàng đi P/B–ROE và mô hình lợi nhuận thặng dư; bất động
+  sản đi RNAV từng dự án. Đừng bê football field DCF sang chỉ vì báo cáo trước
+  có.
+
+**Lỗi:** bình quân kịch bản thành giá mục tiêu khi brief cấm; giấu WACC và tăng
+trưởng dài hạn; trục giá trị cắt làm khoảng trông hẹp hơn thật; EPS và giá trị
+mỗi cổ phiếu trên cùng thang cột; ma trận độ nhạy không tô nhiệt và không đánh
+dấu ô cơ sở.
+
+## M. Risk & Monitoring — rủi ro và theo dõi
+
+**Câu hỏi:** điều gì làm luận điểm sai, và tôi sẽ thấy nó ở đâu trước?
+
+- Hình: risk matrix (tác động × khả năng, định tính nếu không có xác suất
+  thật), dashboard theo dõi, trigger card, cây quyết định, monitoring
+  framework theo lịch công bố.
+- **Mỗi rủi ro có bốn trường khi định lượng được:** chỉ tiêu theo dõi, ngưỡng
+  cảnh báo, nguồn và tần suất kiểm tra, hàm ý cho luận điểm nếu ngưỡng bị chạm
+  (định giá lại, giảm vị thế, chờ bằng chứng). Ngưỡng lớn bằng typography;
+  trigger card không có nguồn theo dõi là thẻ trang trí.
+- Dải hành động theo giá đi cùng ngưỡng rủi ro: giá nào thì tăng nhịp, giá nào
+  thì dừng, và điều kiện nào buộc định giá lại bất kể giá.
+- Lịch mốc kiểm chứng trong mười hai tháng tới: kết quả quý, mốc dự án, chính
+  sách, đáo hạn nợ.
+
+**Lỗi:** bịa xác suất và thang điểm; rủi ro chung chung không gắn với dòng số
+nào trong mô hình; trang rủi ro bỏ trống một phần ba dưới trong khi lịch kiểm
+chứng chưa có mặt.
+
+---
+
+## Các loại phụ, chỉ thấy khi xem báo cáo thật
+
+- **Mục lục:** một cột dọc trang trọng — số chương, tên chương đậm, một dòng mô
+  tả, số trang lớn căn phải, đường kẻ mảnh; có thể kèm dải ảnh chất liệu ngành
+  ở mép, hòa vào nền như bìa. Không lưới thẻ, không icon trong vòng tròn, không
+  dấu gạch ngang cho hàng không số. Dựng từ tiêu đề thật sau khi thứ tự đã chốt,
+  và số trang phải khớp số in thật.
+- **Trang phân chương:** số chương khổng lồ, tên chương serif, một ảnh tràn
+  nửa trang hoặc toàn trang có scrim, gần như không chữ khác. Báo cáo trên 40
+  trang nên có; nó là chỗ nghỉ mắt hợp pháp.
+- **Danh mục dự án / backlog:** bảng dự án tiêu biểu theo lĩnh vực với quy mô,
+  vai trò của doanh nghiệp, tình trạng; kèm số đếm theo lĩnh vực. Đây là bằng
+  chứng năng lực của doanh nghiệp dịch vụ, tương đương trang công suất nhà máy
+  ở doanh nghiệp sản xuất.
+- **SWOT mở rộng:** một trang tổng 2×2 rồi mỗi góc một trang có biểu đồ chứng
+  minh, thay vì bốn thẻ chữ. Hợp khi SWOT là xương sống luận điểm.
+- **Cập nhật quý:** kết quả lũy kế so cùng kỳ, cầu nối lợi nhuận, mức hoàn
+  thành dự phóng năm, điều gì đổi trong luận điểm.
+- **Trang ngành trong outlook:** hai cột phân tích, bảng doanh nghiệp tiêu biểu
+  với động lực riêng từng mã, một biểu đồ ngành. Không khuyến nghị từng mã ở
+  đây nếu báo cáo không làm vậy.
+- **Kịch bản chỉ số thị trường:** ba mốc chỉ số kèm giả định lợi nhuận và bội
+  số của từng mốc, lịch mốc sự kiện trong năm.
+- **Phụ lục / công bố / liên hệ:** tối giản, chữ thuần, đúng chuẩn pháp lý.
+  Không trang trí, không dấu chứng nhận giả, thang khuyến nghị giữ đúng tính
+  định tính của bản gốc.
+
+## Nhịp của cả deck
+
+Xếp loại xong thì nhìn cả danh sách: có trang nghỉ nào không, ảnh còn xuất
+hiện sau phần giới thiệu không, bao nhiêu trang H liên tiếp dùng cùng tỷ lệ
+chia? Deck tốt thường xen một trang hình dẫn (G, I, J) sau mỗi bốn năm trang
+phân tích, và để dành hình lớn nhất cho luận điểm quan trọng nhất chứ không
+cho trang đầu tiên cần hình.

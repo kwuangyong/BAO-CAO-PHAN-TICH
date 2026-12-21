@@ -1,0 +1,177 @@
+# Ảnh, Visual Brief và kỹ thuật hòa bìa vào background
+
+## Luật bìa, nói thẳng trước
+
+**Ảnh bìa phải hòa trực tiếp vào background.** Người đọc nhìn thấy một khung
+hình duy nhất, không phải một nền phẳng cộng một tấm ảnh đặt lên trên. Ba
+dạng lỗi bị cấm tuyệt đối:
+
+1. **Khung ảnh dán lên nền** — ảnh chữ nhật có lề nền bao quanh, dù lề mỏng.
+2. **Mép cắt cứng** — đường thẳng đứng hoặc ngang nơi ảnh dừng đột ngột và nền
+   bắt đầu, kể cả khi đường đó nằm đúng lưới.
+3. **Bo góc ảnh bìa** — bo góc là ngôn ngữ của thẻ trong trang nội dung; trên
+   bìa nó khai ngay rằng ảnh là một vật được dán vào.
+
+Luật này áp dụng cho bìa, trang phân chương và mọi ảnh lớn chiếm mép trang.
+Ảnh nhỏ trong nút sơ đồ luồng hay trong cột nội dung thì được có khung, vì ở
+đó nó là một đối tượng trong sơ đồ, không phải nền của trang.
+
+## Bốn kỹ thuật hòa ảnh, chọn theo ảnh
+
+### 1. Full-bleed + gradient scrim (mặc định, dùng được nhiều nhất)
+
+Ảnh phủ kín cả trang, tràn qua mọi mép. Một lớp gradient tối (scrim) đậm dần
+về phía đặt chữ tạo vùng chữ an toàn, trong khi phía còn lại giữ nguyên ảnh.
+Ưu điểm: ảnh thở hết cỡ, không có mép nào để lộ, và trang có chiều sâu ngay
+cả ở vùng chữ vì ảnh vẫn còn đó dưới lớp tối.
+
+Điều kiện: ảnh phải có một phía tương đối yên — bầu trời, tường nhà xưởng,
+khoảng tối, vùng mờ tiền cảnh. Nếu chủ thể nằm giữa và chi tiết phủ kín khung,
+hãy tạo lại ảnh với Visual Brief ghi rõ vị trí đặt chữ, thay vì tăng scrim tới
+mức giết cả ảnh.
+
+Scrim đi theo hai trục khi cần: đậm về phía chữ và đậm thêm ở chân trang nơi
+có ngày tháng hoặc khuyến nghị. Màu scrim là màu nền của báo cáo ở bản rất đậm,
+không phải đen thuần — đen thuần làm ảnh trông như bị phủ nhựa.
+
+### 2. Masking tan một phía
+
+Nền phẳng giữ một phần trang, ảnh chiếm phần còn lại và **tan dần vào nền**
+qua một dải chuyển mềm. Đây là kỹ thuật của nhiều bìa công nghiệp tốt: cuộn
+sản phẩm và thân máy tối dần rồi mất hẳn vào xanh đậm, không có đường ranh
+giới nào cả.
+
+Ba thông số quyết định nó đạt hay không:
+
+- **Độ rộng dải chuyển:** tối thiểu 8–12% chiều ngang trang, thoải mái hơn là
+  15–25%. Dải hẹp hơn 5% đọc thành mép mờ, vẫn là mép.
+- **Đường cong chuyển:** dùng đường cong chữ S (smoothstep), không dùng tuyến
+  tính. Tuyến tính tạo hai vệt gãy sáng ở hai đầu dải mà mắt bắt được ngay.
+- **Điểm bắt đầu:** đừng để nền phẳng giữ tới đúng giữa trang rồi mới chuyển,
+  trừ khi cụm chữ thật sự cần nửa trang. Ảnh bị nén vào nửa còn lại và tiền
+  cảnh bị cắt cụt là lỗi cân trang phổ biến nhất của kỹ thuật này.
+
+### 3. Khớp màu và ánh sáng giữa ảnh và nền
+
+Kỹ thuật này không thay thế hai kỹ thuật trên; nó làm chúng không lộ.
+
+- **Lấy màu nền từ chính ảnh.** Lấy mẫu vùng tối nhất của ảnh ở phía sẽ tan,
+  rồi kéo nó về màu chủ đạo của báo cáo. Dải chuyển khi đó chỉ phải làm tối đi,
+  không phải bắc cầu giữa hai màu xa nhau. Nền sáng hơn ảnh thì gradient nào
+  cũng lộ.
+- **Màu nhấn cũng lấy từ ảnh.** Vàng của nhãn khớp màu sản phẩm dưới ánh sáng
+  ấm; xanh nhấn khớp thân máy. Chữ trông như thuộc về cùng khung hình.
+- **Chỉnh ảnh về cùng nhiệt độ màu** với palette trước khi ghép: cân bằng
+  trắng, hạ bão hòa vùng không phải chủ thể, và cho vùng tối của ảnh ngả về màu
+  chủ đạo thay vì đen trung tính.
+- **Ánh sáng tiếp nối:** một vệt sáng rất mờ hoặc kết cấu chất liệu ngành ở độ
+  mờ thấp kéo từ ảnh sang nền phẳng, để nền không chết. Mờ tới mức chỉ thấy khi
+  nhìn kỹ; thấy rõ là đã quá tay.
+
+### 4. Editorial split có vật trung gian
+
+Khi ảnh không tan được (ảnh kiến trúc sáng, phối cảnh dự án, ảnh sản phẩm nền
+trắng), đừng ép gradient. Cho một vật thật bắc cầu qua ranh giới: sản phẩm
+tiền cảnh cắt nền đặt chồng qua cả hai phía, đường chân trời hoặc đường ống kéo
+dài thành nét vẽ, bản đồ mờ tiếp nối từ ảnh vị trí. Ranh giới vẫn tồn tại về
+hình học nhưng mắt không đọc nó thành mép dán, vì có thứ đi xuyên qua.
+
+## Vùng chữ an toàn
+
+- Quyết định vùng chữ **trong Visual Brief, trước khi tạo ảnh**: "một phần ba
+  trái yên, tối, không chi tiết quan trọng; chủ thể lệch phải". Tạo ảnh xong
+  mới tìm chỗ đặt chữ là làm ngược.
+- Tương phản chữ trên ảnh kiểm bằng số, không bằng cảm giác: chữ sáng trên vùng
+  scrim cần nền hiệu dụng đủ tối ở mọi điểm dưới chữ, kể cả điểm sáng nhất.
+  Hàm `text_zone_contrast` trong template đo việc này.
+- Không đặt chữ đè lên mặt người, logo máy, hay chi tiết sáng tối lẫn lộn.
+  Không dùng bóng đổ chữ để cứu một vùng chữ tồi.
+- Cụm chữ bìa cân với ảnh: chủ thể nặng ở phải thì chữ ở trái và ngược lại;
+  đường chân trời của ảnh là một đường lưới tự nhiên để neo tiêu đề.
+
+## Kiểm tra mép trước khi xuất
+
+Bốn kiểm tra, mất hai phút, bắt gần hết lỗi bìa:
+
+1. **Crop vùng chuyển** ở khổ đầy đủ và xem riêng. Có đường thẳng nào không,
+   có vệt gãy sáng ở hai đầu dải chuyển không, chi tiết ảnh có bị cắt cụt giữa
+   chừng một vật quan trọng không?
+2. **Thu nhỏ về 480 px chiều ngang.** Ở khổ thumbnail, mép dán và khoảng trống
+   chết lộ rõ hơn ở khổ đầy đủ. Bìa cũng sẽ được xem ở khổ này trong email.
+3. **Lấy mẫu màu theo hàng ngang** qua vùng chuyển: màu phải đi một chiều từ
+   nền sang ảnh. Một bước nhảy đột ngột giữa hai cột kề nhau là mép cứng, dù
+   mắt chưa chắc đã thấy trên màn hình sáng.
+4. **Đếm khoảng trống chết:** có vùng nền phẳng nào lớn hơn khoảng một phần tư
+   trang mà không có chữ, ảnh hay ánh sáng tiếp nối không? Có thì phân bổ lại
+   diện tích, đừng thêm KPI.
+
+## Code sẵn trong template
+
+`templates/report_common.py` có sẵn:
+
+| Hàm | Việc |
+|---|---|
+| `cover_full_bleed(img, scrim_color, side, strength)` | Ảnh kín trang + scrim chữ S về phía chữ, thêm scrim chân trang tùy chọn |
+| `cover_side_fade(img, bg, fade_start, fade_end, side)` | Masking tan một phía vào nền phẳng, đường cong smoothstep |
+| `sample_dark_color(img, side)` | Lấy màu nền từ vùng tối của ảnh ở phía sẽ tan |
+| `text_zone_contrast(page, box)` | Độ sáng lớn nhất và trung bình dưới vùng chữ |
+| `seam_report(page, y)` | Bước nhảy màu lớn nhất theo hàng ngang — phát hiện mép cứng bằng số |
+
+Chạy `seam_report` và `text_zone_contrast` trong script bìa và in kết quả ra.
+Bìa đạt khi không có bước nhảy nào lớn bất thường trong vùng chuyển và vùng chữ
+đủ tối ở điểm sáng nhất.
+
+---
+
+## Visual Brief cho mọi ảnh lớn
+
+Viết brief trước khi tạo hoặc chọn ảnh. Mười trường:
+
+```markdown
+### Ảnh: [tên file dự kiến] — trang [số, loại slide]
+- Mục đích: ảnh này giải thích vấn đề tài chính nào?
+- Ngành: [từ Sector Profile]
+- Đối tượng: vật/cơ sở cụ thể, trạng thái thật (đang xây / đang chạy / hoàn thành)
+- Góc máy: thấp/ngang/flycam/isometric; chủ thể lệch phía nào
+- Phong cách: cinematic industrial / product / macro / conceptual...
+- Bảng màu: màu chủ đạo của báo cáo + chất liệu ngành
+- Ánh sáng: hướng sáng, giờ trong ngày, tương phản
+- Tỷ lệ: khổ cần dùng thật, kể cả phần sẽ tan vào nền
+- Vị trí đặt chữ: vùng yên ở đâu, rộng bao nhiêu
+- Liên hệ nội dung: số hoặc luận điểm nào trên trang mà ảnh này neo vào
+```
+
+Prompt tạo ảnh luôn kèm "no text, no numbers, no logos, no watermark". Ảnh AI
+vẽ chữ tiếng Việt luôn sai dấu và vẽ biểu đồ luôn sai tỷ lệ, nên toàn bộ chữ,
+số, bảng, biểu đồ, bản đồ và quốc kỳ đều do code vẽ từ dữ liệu kiểm chứng.
+
+## Loại asset và khi nào dùng
+
+| Asset | Trang hợp |
+|---|---|
+| Cinematic industrial photography | Bìa, phân chương, dự án |
+| Isometric factory / plant | Công suất, quy trình, mở rộng trước–sau |
+| Product photography | Sản phẩm, cơ cấu doanh thu, bìa tiêu dùng |
+| Raw material macro | Nguyên liệu, định mức, biên |
+| Infrastructure | Điện, cảng, khu công nghiệp, hạ tầng |
+| Logistics | Vốn lưu động, phân phối, xuất khẩu |
+| Process | Nút trong chuỗi giá trị |
+| Conceptual financial | Ngân hàng, chứng khoán, bảo hiểm — dòng vốn, không nhà máy |
+| Flycam / vị trí thật | Bất động sản, quỹ đất, nhà máy theo địa lý |
+
+## Kỷ luật ảnh
+
+- **Ảnh thật thắng ảnh AI** khi có: cơ sở thật, dự án thật, sản phẩm thật.
+  Ảnh AI lấp chỗ không có ảnh thật, không thay ảnh thật vì trông bóng hơn.
+- **Ảnh AI không phải bằng chứng.** Phân biệt thật với minh họa bằng một dòng
+  nhãn mỗi trang. Phối cảnh dự án ghi là phối cảnh. Nhà máy đang xây vẽ đang
+  xây, có cần cẩu và kết cấu dở dang.
+- **Không lặp ảnh vô lý.** Một ảnh xuất hiện lần thứ hai phải mang thông tin
+  mới (cắt khác, chú thích kỹ thuật, so sánh trước–sau). Lặp để lấp chỗ thì bỏ.
+- **Ảnh phải còn xuất hiện sau phần giới thiệu.** Deck mà ảnh biến mất sau
+  trang mười và phần còn lại là panel biểu đồ đã mất lớp editorial; trang dự
+  án, trang ngành và trang phân chương là chỗ ảnh quay lại tự nhiên nhất.
+- Người trong ảnh: công nhân và khách hàng thật làm trang có quy mô người, nhưng
+  không dùng ảnh người mẫu cười trước máy móc. Không mascot, không icon hoạt hình.
+- Kiểm tra ảnh tạo ở khổ đầy đủ: tay, chữ giả trên thùng hàng, đường ống nối vào
+  hư không, máy móc lai hai ngành. Lỗi này người trong ngành thấy ngay.
