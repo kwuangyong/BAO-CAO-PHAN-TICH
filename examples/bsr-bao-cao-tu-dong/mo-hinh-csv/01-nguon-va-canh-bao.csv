@@ -1,0 +1,50 @@
+BSR — Công ty cổ phần - Tổng Công ty Lọc hóa dầu Việt Nam
+"Mô hình cơ học từ dữ liệu thu thập tự động (doanh nghiệp chu kỳ). Ô vàng là ô nhập, ô xanh nhạt là dự phóng, mọi số dự phóng/định giá đều là công thức sống. Không có khuyến nghị mua/bán và không có giá mục tiêu duy nhất."
+
+Thông tin
+Mã,BSR
+Sàn,HOSE
+Ngành,Dầu khí
+Phân loại của mô hình,"doanh nghiệp chu kỳ — biên gộp năm dao động 15,0 điểm % giữa năm thấp nhất và cao nhất; độ lệch chuẩn biên gộp năm 4,5 điểm %; biên ròng năm dao động 13,7 điểm %; biên gộp quý dao động 25,3 điểm % trong tối đa 16 quý gần nhất; LNST năm đã đổi dấu trong giai đoạn quan sát"
+Thu thập lúc,2026-12-21T11:14:59+07:00
+Giá cuối,22.000 đồng/cp ngày 2026-12-18
+Đơn vị BCTC,tỷ đồng
+Phương pháp định giá,"DCF FCFF 5 năm theo kịch bản biên + P/E, P/B, EV/EBITDA (kể cả trên lợi nhuận giữa chu kỳ)"
+Vì sao chọn phương pháp này,"Doanh nghiệp thường, dòng tiền doanh nghiệp tách được khỏi tài trợ, nên DCF FCFF là khung chính và bội số là đối chiếu. FCFF = EBIT×(1−thuế) + khấu hao − capex − thay đổi vốn lưu động; nó không phải CFO, và không phải CFO trừ capex. GIỚI HẠN VỚI DOANH NGHIỆP CHU KỲ: mô hình nhận diện chu kỳ từ dữ liệu (biên gộp năm dao động 15,0 điểm % giữa năm thấp nhất và cao nhất; độ lệch chuẩn biên gộp năm 4,5 điểm %; biên ròng năm dao động 13,7 điểm %; biên gộp quý dao động 25,3 điểm % trong tối đa 16 quý gần nhất; LNST năm đã đổi dấu trong giai đoạn quan sát). Biến quyết định là biên EBIT (proxy của crack spread/GRM sau chi phí vận hành và lãi/lỗ tồn kho; mô hình không có dữ liệu GRM công bố nên không gọi nó là GRM), và mô hình không dự báo được nó — nó chỉ neo mức giữa chu kỳ rồi cho kịch bản chạy theo dải biên đã xảy ra. DCF ở đây vì thế là một phép dịch giả định biên thành giá trị, không phải một dự báo độc lập; giá trị cuối kỳ chiếm 71% giá trị doanh nghiệp ở kịch bản cơ sở, nên phần lớn con số nằm ở giả định sau năm 5. Đọc kèm P/B và EV/EBITDA giữa chu kỳ, và đừng đọc P/E của năm đỉnh hay năm đáy như một tín hiệu rẻ/đắt."
+
+Nguồn
+"• name: VNDIRECT dchart VN-Index · url: https://dchart-api.vndirect.com.vn/dchart/history?symbol=VNINDEX&resolution=D&from=1262304000&to=1797826499 · fetched_at: 2026-12-21T11:14:59+07:00 · covers: VN-Index 2017-08-24..2026-12-18, lịch phiên chuẩn"
+"• name: Yahoo Finance chart API · url: https://query1.finance.yahoo.com/v8/finance/chart/BSR.VN?period1=1262304000&period2=1797826499&interval=1d&events=div%2Csplit · fetched_at: 2026-12-21T11:14:59+07:00 · covers: OHLCV + adj_close + cổ tức/chia tách, giá VND"
+• name: VNDIRECT dchart · url: https://dchart-api.vndirect.com.vn/dchart/history?symbol=BSR&resolution=D&from=1262304000&to=1797826499 · fetched_at: 2026-12-21T11:14:59+07:00 · covers: OHLCV chưa điều chỉnh (dự phòng + giai đoạn trước HOSE)
+"• name: Vietcap IQ hồ sơ công ty · url: https://iq.vietcap.com.vn/api/iq-insight-service/v1/company/BSR · fetched_at: 2026-12-21T11:14:59+07:00 · covers: tên, ngành ICB, mô tả, ngày niêm yết, số cổ phiếu, free float"
+"• name: CafeF CompanyIntro · url: https://cafef.vn/du-lieu/Ajax/PageNew/CompanyIntro.ashx?Symbol=bsr · fetched_at: 2026-12-21T11:14:59+07:00 · covers: website, giới thiệu ngắn"
+"• name: Vietcap IQ cổ đông · url: https://iq.vietcap.com.vn/api/iq-insight-service/v1/company/BSR/shareholder · fetched_at: 2026-12-21T11:14:59+07:00 · covers: cổ đông lớn/lãnh đạo; pct theo ngày công bố từng dòng, có thể lệch số CP hiện tại"
+"• name: Vietcap IQ BCTC INCOME_STATEMENT · url: https://iq.vietcap.com.vn/api/iq-insight-service/v1/company/BSR/financial-statement?section=INCOME_STATEMENT · fetched_at: 2026-12-21T11:14:59+07:00 · covers: income: 8 kỳ năm + 33 quý (quý là quý đơn, không lũy kế — đã kiểm tra cfa1 khớp KQKD quý)"
+"• name: Vietcap IQ BCTC BALANCE_SHEET · url: https://iq.vietcap.com.vn/api/iq-insight-service/v1/company/BSR/financial-statement?section=BALANCE_SHEET · fetched_at: 2026-12-21T11:14:59+07:00 · covers: balance: 8 kỳ năm + 34 quý (quý là quý đơn, không lũy kế — đã kiểm tra cfa1 khớp KQKD quý)"
+"• name: Vietcap IQ BCTC CASH_FLOW · url: https://iq.vietcap.com.vn/api/iq-insight-service/v1/company/BSR/financial-statement?section=CASH_FLOW · fetched_at: 2026-12-21T11:14:59+07:00 · covers: cashflow: 8 kỳ năm + 33 quý (quý là quý đơn, không lũy kế — đã kiểm tra cfa1 khớp KQKD quý)"
+"• name: CafeF BCTC tóm tắt KQKD · url: https://apiweb.cafef.vn/api/v1/BCTC/GetReportSummary?symbol=BSR&pageIndex=1&pageSize=30&reportType=KQKD&TypeTime=1 · fetched_at: 2026-12-21T11:14:59+07:00 · covers: income năm, trường có nhãn tiếng Việt (đối chiếu + kỳ cũ)"
+"• name: CafeF BCTC tóm tắt CDKT · url: https://apiweb.cafef.vn/api/v1/BCTC/GetReportSummary?symbol=BSR&pageIndex=1&pageSize=30&reportType=CDKT&TypeTime=1 · fetched_at: 2026-12-21T11:14:59+07:00 · covers: balance năm, trường có nhãn tiếng Việt (đối chiếu + kỳ cũ)"
+"• name: CafeF cùng ngành · url: https://cafef.vn/du-lieu/Ajax/CungNganh/AjaxSameCategory.ashx?symbol=bsr&pageIndex=1 · fetched_at: 2026-12-21T11:14:59+07:00 · covers: mã cùng phân ngành CafeF (rộng, cần lọc tay theo chuỗi giá trị)"
+
+Đối chiếu chéo từ lớp thu thập
+"• item: income.revenue 2018 · source_a: Vietcap IQ · value_a: 111952.254 · source_b: CafeF · value_b: 56058.842 · diff_pct: 99.705 · note: lệch >0,1% — giữ Vietcap, rà BCTC gốc"
+"• item: income.cogs 2018 · source_a: Vietcap IQ · value_a: 106914.028 · source_b: CafeF · value_b: 55111.29 · diff_pct: 93.997 · note: lệch >0,1% — giữ Vietcap, rà BCTC gốc"
+"• item: income.gross_profit 2018 · source_a: Vietcap IQ · value_a: 5038.225 · source_b: CafeF · value_b: 947.553 · diff_pct: 431.709 · note: lệch >0,1% — giữ Vietcap, rà BCTC gốc"
+"• item: income.operating_profit 2018 · source_a: Vietcap IQ · value_a: 3771.248 · source_b: CafeF · value_b: 245.359 · diff_pct: 1437.033 · note: lệch >0,1% — giữ Vietcap, rà BCTC gốc"
+"• item: income.profit_before_tax 2018 · source_a: Vietcap IQ · value_a: 3786.276 · source_b: CafeF · value_b: 253.425 · diff_pct: 1394.042 · note: lệch >0,1% — giữ Vietcap, rà BCTC gốc"
+"• item: income.net_profit 2018 · source_a: Vietcap IQ · value_a: 3556.895 · source_b: CafeF · value_b: 226.139 · diff_pct: 1472.88 · note: lệch >0,1% — giữ Vietcap, rà BCTC gốc"
+"• item: BCTC năm Vietcap vs CafeF (trường trùng) · source_a: Vietcap IQ · source_b: CafeF · note: chỉ liệt kê riêng các trường lệch >0,1% ở trên; không có dòng lệch nghĩa là khớp"
+
+Cảnh báo — đọc trước khi trích bất kỳ con số nào
+• Trường thiếu một phần: LNST thuộc cổ đông công ty mẹ (thiếu 2/10 năm); Khấu hao (thiếu 2/10 năm); Chi phí lãi vay (thiếu 2/10 năm); EPS công bố (thiếu 3/10 năm); Vay ngắn hạn (thiếu 2/10 năm); Vay dài hạn (thiếu 2/10 năm); Phải trả người bán (thiếu 2/10 năm); Lợi ích cổ đông không kiểm soát (thiếu 2/10 năm); Dòng tiền hoạt động (CFO) (thiếu 2/10 năm); Dòng tiền đầu tư (CFI) (thiếu 2/10 năm); Dòng tiền tài chính (CFF) (thiếu 2/10 năm); Capex (chi mua TSCĐ) (thiếu 2/10 năm). Trung vị lịch sử chỉ dùng năm có dữ liệu.
+"• DOANH NGHIỆP CHU KỲ (nhận diện từ độ biến động biên: biên gộp năm dao động 15,0 điểm % giữa năm thấp nhất và cao nhất; độ lệch chuẩn biên gộp năm 4,5 điểm %; biên ròng năm dao động 13,7 điểm %; biên gộp quý dao động 25,3 điểm % trong tối đa 16 quý gần nhất; LNST năm đã đổi dấu trong giai đoạn quan sát). Biên dự phóng neo trung vị chu kỳ chứ không ngoại suy năm gần nhất, và kịch bản chạy theo phân vị biên đã xảy ra. Mô hình không dự báo được crack spread/GRM, giá hàng hóa hay lãi/lỗ tồn kho; nó chỉ dịch giả định biên thành giá trị. Đừng trích kịch bản cơ sở như một dự báo cho năm tới."
+"• WACC dùng thành phần mặc định (phi rủi ro 4%, beta 1,0, ERP 7,5%, chi phí nợ 8%), không phải số quan sát thị trường lúc chạy. Người phân tích cần chỉnh ở sheet Giả định."
+"• Dự phóng cơ học không biết dự án, bảo dưỡng lớn, hợp đồng hay thay đổi công suất cụ thể nào. Nếu có sự kiện như vậy trong dữ liệu định tính, người phân tích phải tự đưa vào giả định."
+"• Lớp thu thập báo thiếu: Giá trước 2025-01-06 lấy VNDIRECT chưa điều chỉnh (adj_close=null, thường là giai đoạn UPCOM/HNX); điểm nối với Yahoo có thể gãy do điều chỉnh cổ tức/chia tách"
+"• Lớp thu thập báo thiếu: Công ty con/liên kết và lịch sử hình thành: Vietcap/CafeF không có endpoint công khai (đã thử subsidiary/affiliate/officer/event -> 404) — cần BCTN/công bố, lớp nghiên cứu bổ sung"
+"• Lớp thu thập báo thiếu: Công bố/sự kiện gần đây: không có API công khai sống (VNDIRECT finfo đóng kết nối, CafeF Events 404, HOSE là SPA) — lớp nghiên cứu lấy từ công bố gốc"
+"• Lớp thu thập báo thiếu: Dòng tiền vay gross của API (cfa29/cfa30) không dùng được: quý suy diễn từ lũy kế ra số âm vô nghĩa, nên pipeline không ánh xạ; dư nợ lấy từ bảng cân đối (bsa56/bsa71, đã xác nhận bằng BCTC gốc BSR và kiểm tra chéo FPT), dòng tiền vay ròng cần BCTC gốc khi thật sự cần"
+"• Lớp thu thập báo thiếu: CafeF cùng ngành không trả mã nào khác (ngành hẹp/độc quyền niêm yết) — peers phải chọn tay, lưu ý đối thủ lớn chưa niêm yết sẽ không xuất hiện"
+"• Năm 2026 đã có 3 quý công bố (doanh thu 164.216 tỷ đồng, LNST mẹ 24.899 tỷ đồng), nên dự phóng bắt đầu từ 2027 chứ không dựng lại 2026 từ 2025. Doanh thu năm dự phóng đầu tiên được lũy kế tăng trưởng cơ học qua các năm ở giữa, tức là mức chuẩn hóa chứ không nối tiếp mặt bằng giá của năm dở dang; phần quý còn lại của năm dở dang không nằm trong DCF, trong khi tiền ròng và vốn chủ lấy ở bảng cân đối gần nhất nên đã chứa kết quả các quý đã công bố."
+"• TIỀN MẶT BỊ GIỚI HẠN: Khoản 2.735,630 tỷ đồng tại Ngân hàng Việt Nam Hiện Đại đang tạm dừng giao dịch; ban điều hành cho rằng sẽ giao dịch lại khi có quy định cụ thể của Ngân hàng Nhà nước. Mô hình tách khoản này khỏi tiền mặt tự do khi định giá — tiền chưa rút được thì không cộng vào giá trị cổ đông như tiền mặt. (Nguồn: Thuyết minh BCTC hợp nhất Q3/2026.) Nợ ròng trong định giá đã cộng ngược khoản này; tỷ lệ lịch sử giữ số sổ sách."
+"• KỲ BẤT THƯỜNG 2018: 2018 không phải một kỳ kế toán pháp lý duy nhất: kỳ chính 01/07–31/12/2018 sau cổ phần hóa cộng cột so sánh 01/01–30/06/2018 của công ty TNHH MTV. Vietcap cộng cả hai nửa (doanh thu 111.952 tỷ), CafeF lấy riêng nửa cuối (56.059 tỷ). Báo cáo dùng số cả năm khi phân tích kinh tế và ghi rõ phạm vi này."

@@ -1,0 +1,21 @@
+BSR — Dự phóng 3 năm (cơ học)
+"Biên neo mức giữa chu kỳ, không ngoại suy năm gần nhất. Số dự phóng (F), không phải số công bố và không phải hướng dẫn của công ty. Mọi ô là công thức trên sheet Giả định."
+
+"Chỉ tiêu (tỷ đồng, trừ khi ghi khác)",2025A,2027F,2028F,2029F
+Tăng trưởng doanh thu,,='Giả định'!$B$17,='Giả định'!$B$18,='Giả định'!$B$19
+Doanh thu thuần,141582.149,=B6*(1+C5)^2,=C6*(1+D5),=D6*(1+E5)
+Lợi nhuận gộp,6113.919,=C6*'Giả định'!$B$22,=D6*'Giả định'!$B$22,=E6*'Giả định'!$B$22
+EBIT,5974.362,=C6*'Giả định'!$B$23,=D6*'Giả định'!$B$23,=E6*'Giả định'!$B$23
+EBITDA,,=C8+C11,=D8+D11,=E8+E11
+LNST mẹ (theo biên ròng giả định),5213.612,=C6*'Giả định'!$B$24,=D6*'Giả định'!$B$24,=E6*'Giả định'!$B$24
+Khấu hao,2201.898,=C6*'Giả định'!$B$26,=D6*'Giả định'!$B$26,=E6*'Giả định'!$B$26
+Capex,856.513,=C6*'Giả định'!$B$27,=D6*'Giả định'!$B$27,=E6*'Giả định'!$B$27
+Thay đổi vốn lưu động (tăng là dòng ra),,='Giả định'!$B$28*(C6-C6/(1+C5)),='Giả định'!$B$28*(D6-C6),='Giả định'!$B$28*(E6-D6)
+FCFF,,=C8*(1-'Giả định'!$B$25)+C11-C12-C13,=D8*(1-'Giả định'!$B$25)+D11-D12-D13,=E8*(1-'Giả định'!$B$25)+E11-E12-E13
+"Vốn chủ cuối kỳ (xấp xỉ, sau cổ tức)",60513.086,='Giả định'!$B$9+C10*(1-'Giả định'!$B$29),=C15+D10*(1-'Giả định'!$B$29),=D15+E10*(1-'Giả định'!$B$29)
+EPS (đồng/cp),,"=IF(COUNT('Giả định'!$B$7)<1,"""",IFERROR(C10*1000000000/'Giả định'!$B$7,""""))","=IF(COUNT('Giả định'!$B$7)<1,"""",IFERROR(D10*1000000000/'Giả định'!$B$7,""""))","=IF(COUNT('Giả định'!$B$7)<1,"""",IFERROR(E10*1000000000/'Giả định'!$B$7,""""))"
+Giá trị sổ sách/cp (đồng/cp),,"=IF(COUNT('Giả định'!$B$7)<1,"""",IFERROR(C15*1000000000/'Giả định'!$B$7,""""))","=IF(COUNT('Giả định'!$B$7)<1,"""",IFERROR(D15*1000000000/'Giả định'!$B$7,""""))","=IF(COUNT('Giả định'!$B$7)<1,"""",IFERROR(E15*1000000000/'Giả định'!$B$7,""""))"
+
+"LNST dự phóng đi theo biên ròng giả định, còn FCFF đi từ EBIT sau thuế — hai đường này không được nối bằng lịch lãi vay chi tiết, vì dữ liệu thu thập hiếm khi tách đủ chi phí tài chính. Đừng cộng trừ chéo giữa chúng như một bảng cân đối đầy đủ."
+"Năm 2026 đã có 3 quý công bố (doanh thu 164.216 tỷ đồng, LNST mẹ 24.899 tỷ đồng), nên cột dự phóng đầu tiên là 2027F chứ không phải 2026F. Doanh thu 2027F lũy kế tăng trưởng cơ học từ 2025A qua năm ở giữa — mức chuẩn hóa, không nối tiếp mặt bằng giá của năm dở dang. Vốn chủ đầu kỳ lấy ở bảng cân đối gần nhất nên đã chứa các quý đã công bố, vì thế nó nhảy so với cột năm gốc."
+"Doanh nghiệp chu kỳ: ba năm này là ba năm ở biên giữa chu kỳ, không phải dự báo rằng chu kỳ sẽ đứng yên. Năm thật sẽ lệch xa khỏi đường này theo cả hai hướng; kịch bản ở sheet Định giá cho thấy biên độ đó đáng giá bao nhiêu."

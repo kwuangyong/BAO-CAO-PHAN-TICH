@@ -1,0 +1,86 @@
+BSR — Định giá theo kịch bản
+"Không gán xác suất, không bình quân thành giá mục tiêu, không khuyến nghị. Doanh nghiệp thường, dòng tiền doanh nghiệp tách được khỏi tài trợ, nên DCF FCFF là khung chính và bội số là đối chiếu. FCFF = EBIT×(1−thuế) + khấu hao − capex − thay đổi vốn lưu động; nó không phải CFO, và không phải CFO trừ capex. GIỚI HẠN VỚI DOANH NGHIỆP CHU KỲ: mô hình nhận diện chu kỳ từ dữ liệu (biên gộp năm dao động 15,0 điểm % giữa năm thấp nhất và cao nhất; độ lệch chuẩn biên gộp năm 4,5 điểm %; biên ròng năm dao động 13,7 điểm %; biên gộp quý dao động 25,3 điểm % trong tối đa 16 quý gần nhất; LNST năm đã đổi dấu trong giai đoạn quan sát). Biến quyết định là biên EBIT (proxy của crack spread/GRM sau chi phí vận hành và lãi/lỗ tồn kho; mô hình không có dữ liệu GRM công bố nên không gọi nó là GRM), và mô hình không dự báo được nó — nó chỉ neo mức giữa chu kỳ rồi cho kịch bản chạy theo dải biên đã xảy ra. DCF ở đây vì thế là một phép dịch giả định biên thành giá trị, không phải một dự báo độc lập; giá trị cuối kỳ chiếm 71% giá trị doanh nghiệp ở kịch bản cơ sở, nên phần lớn con số nằm ở giả định sau năm 5. Đọc kèm P/B và EV/EBITDA giữa chu kỳ, và đừng đọc P/E của năm đỉnh hay năm đáy như một tín hiệu rẻ/đắt."
+
+Bội số hiện tại (công thức trên thông số gốc)
+Vốn hóa (tỷ đồng),"=IF(COUNT('Giả định'!$B$6,'Giả định'!$B$7)<2,"""",IFERROR('Giả định'!$B$6*'Giả định'!$B$7/1000000000,""""))"
+P/E (LNST mẹ TTM),"=IF(COUNT('Giả định'!$B$10)<1,"""",IFERROR(IF('Giả định'!$B$10<=0,"""",B5/'Giả định'!$B$10),""""))",Trống khi LNST TTM không dương.
+P/B,"=IF(COUNT('Giả định'!$B$9)<1,"""",IFERROR(B5/'Giả định'!$B$9,""""))"
+P/S (doanh thu năm gần nhất),"=IF(COUNT('Giả định'!$B$8)<1,"""",IFERROR(B5/'Giả định'!$B$8,""""))"
+EV/EBITDA (năm gần nhất),"=IF(COUNT('Giả định'!$B$15)<1,"""",IFERROR(IF('Giả định'!$B$15<=0,"""",(B5+'Giả định'!$B$13+'Giả định'!$B$14)/'Giả định'!$B$15),""""))","EBITDA của một năm cụ thể, không phải giữa chu kỳ."
+EPS TTM (đồng/cp),"=IF(COUNT('Giả định'!$B$10,'Giả định'!$B$7)<2,"""",IFERROR('Giả định'!$B$10*1000000000/'Giả định'!$B$7,""""))"
+Giá trị sổ sách/cp (đồng/cp),"=IF(COUNT('Giả định'!$B$9,'Giả định'!$B$7)<2,"""",IFERROR('Giả định'!$B$9*1000000000/'Giả định'!$B$7,""""))"
+P/E trung vị cuối năm lịch sử,6.31,Số lịch sử tính sẵn; xem cảnh báo số cổ phiếu ở sheet Nguồn.
+P/B trung vị cuối năm lịch sử,1.1,Số lịch sử tính sẵn; xem cảnh báo số cổ phiếu ở sheet Nguồn.
+P/E trên LNST giữa chu kỳ (trung vị),24.98,Số lịch sử tính sẵn; xem cảnh báo số cổ phiếu ở sheet Nguồn.
+EV/EBITDA giữa chu kỳ (trung vị),9.29,Số lịch sử tính sẵn; xem cảnh báo số cổ phiếu ở sheet Nguồn.
+
+DCF — Thận trọng (biên vùng mỏng)
+Chỉ tiêu (tỷ đồng),2027F,2028F,2029F,2030F,2031F
+Tăng trưởng doanh thu,='Giả định'!$B$17+'Giả định'!$B$41,='Giả định'!$B$18+'Giả định'!$B$41,='Giả định'!$B$19+'Giả định'!$B$41,='Giả định'!$B$20+'Giả định'!$B$41,='Giả định'!$B$21+'Giả định'!$B$41
+Doanh thu thuần,='Giả định'!$B$8*(1+B19)^2,=B20*(1+C19),=C20*(1+D19),=D20*(1+E19),=E20*(1+F19)
+EBIT,=B20*('Giả định'!$B$23+'Giả định'!$B$40),=C20*('Giả định'!$B$23+'Giả định'!$B$40),=D20*('Giả định'!$B$23+'Giả định'!$B$40),=E20*('Giả định'!$B$23+'Giả định'!$B$40),=F20*('Giả định'!$B$23+'Giả định'!$B$40)
+NOPAT,=B21*(1-'Giả định'!$B$25),=C21*(1-'Giả định'!$B$25),=D21*(1-'Giả định'!$B$25),=E21*(1-'Giả định'!$B$25),=F21*(1-'Giả định'!$B$25)
+Cộng: khấu hao,=B20*'Giả định'!$B$26,=C20*'Giả định'!$B$26,=D20*'Giả định'!$B$26,=E20*'Giả định'!$B$26,=F20*'Giả định'!$B$26
+Trừ: capex,=B20*'Giả định'!$B$27,=C20*'Giả định'!$B$27,=D20*'Giả định'!$B$27,=E20*'Giả định'!$B$27,=F20*'Giả định'!$B$27
+Trừ: tăng vốn lưu động,='Giả định'!$B$28*(B20-B20/(1+B19)),='Giả định'!$B$28*(C20-B20),='Giả định'!$B$28*(D20-C20),='Giả định'!$B$28*(E20-D20),='Giả định'!$B$28*(F20-E20)
+FCFF,=B22+B23-B24-B25,=C22+C23-C24-C25,=D22+D23-D24-D25,=E22+E23-E24-E25,=F22+F23-F24-F25
+Hiện giá FCFF,=B26/(1+('Giả định'!$B$38+'Giả định'!$B$42))^1,=C26/(1+('Giả định'!$B$38+'Giả định'!$B$42))^2,=D26/(1+('Giả định'!$B$38+'Giả định'!$B$42))^3,=E26/(1+('Giả định'!$B$38+'Giả định'!$B$42))^4,=F26/(1+('Giả định'!$B$38+'Giả định'!$B$42))^5
+Hiện giá FCFF 5 năm,=SUM(B27:F27)
+Giá trị cuối kỳ,"=IFERROR(F26*(1+'Giả định'!$B$30)/(('Giả định'!$B$38+'Giả định'!$B$42)-'Giả định'!$B$30),"""")"
+Hiện giá giá trị cuối kỳ,"=IFERROR(B29/(1+('Giả định'!$B$38+'Giả định'!$B$42))^5,"""")"
+Giá trị doanh nghiệp (EV),=B28+B30
+"Trừ: nợ ròng (âm = tiền ròng, tức cộng vào)",='Giả định'!$B$13
+Trừ: lợi ích cổ đông không kiểm soát,='Giả định'!$B$14
+Giá trị vốn chủ mẹ,=B31-B32-B33
+Giá trị/cp (đồng),=B34*1000000000/'Giả định'!$B$7
+So giá hiện tại,"=IF(COUNT('Giả định'!$B$6)<1,"""",IFERROR(B35/'Giả định'!$B$6-1,""""))"
+Giá trị cuối kỳ / EV,"=IFERROR(B30/B31,"""")"
+
+
+DCF — Cơ sở (biên giữa chu kỳ)
+Chỉ tiêu (tỷ đồng),2027F,2028F,2029F,2030F,2031F
+Tăng trưởng doanh thu,='Giả định'!$B$17,='Giả định'!$B$18,='Giả định'!$B$19,='Giả định'!$B$20,='Giả định'!$B$21
+Doanh thu thuần,='Giả định'!$B$8*(1+B42)^2,=B43*(1+C42),=C43*(1+D42),=D43*(1+E42),=E43*(1+F42)
+EBIT,=B43*('Giả định'!$B$23),=C43*('Giả định'!$B$23),=D43*('Giả định'!$B$23),=E43*('Giả định'!$B$23),=F43*('Giả định'!$B$23)
+NOPAT,=B44*(1-'Giả định'!$B$25),=C44*(1-'Giả định'!$B$25),=D44*(1-'Giả định'!$B$25),=E44*(1-'Giả định'!$B$25),=F44*(1-'Giả định'!$B$25)
+Cộng: khấu hao,=B43*'Giả định'!$B$26,=C43*'Giả định'!$B$26,=D43*'Giả định'!$B$26,=E43*'Giả định'!$B$26,=F43*'Giả định'!$B$26
+Trừ: capex,=B43*'Giả định'!$B$27,=C43*'Giả định'!$B$27,=D43*'Giả định'!$B$27,=E43*'Giả định'!$B$27,=F43*'Giả định'!$B$27
+Trừ: tăng vốn lưu động,='Giả định'!$B$28*(B43-B43/(1+B42)),='Giả định'!$B$28*(C43-B43),='Giả định'!$B$28*(D43-C43),='Giả định'!$B$28*(E43-D43),='Giả định'!$B$28*(F43-E43)
+FCFF,=B45+B46-B47-B48,=C45+C46-C47-C48,=D45+D46-D47-D48,=E45+E46-E47-E48,=F45+F46-F47-F48
+Hiện giá FCFF,=B49/(1+('Giả định'!$B$38))^1,=C49/(1+('Giả định'!$B$38))^2,=D49/(1+('Giả định'!$B$38))^3,=E49/(1+('Giả định'!$B$38))^4,=F49/(1+('Giả định'!$B$38))^5
+Hiện giá FCFF 5 năm,=SUM(B50:F50)
+Giá trị cuối kỳ,"=IFERROR(F49*(1+'Giả định'!$B$30)/(('Giả định'!$B$38)-'Giả định'!$B$30),"""")"
+Hiện giá giá trị cuối kỳ,"=IFERROR(B52/(1+('Giả định'!$B$38))^5,"""")"
+Giá trị doanh nghiệp (EV),=B51+B53
+"Trừ: nợ ròng (âm = tiền ròng, tức cộng vào)",='Giả định'!$B$13
+Trừ: lợi ích cổ đông không kiểm soát,='Giả định'!$B$14
+Giá trị vốn chủ mẹ,=B54-B55-B56
+Giá trị/cp (đồng),=B57*1000000000/'Giả định'!$B$7
+So giá hiện tại,"=IF(COUNT('Giả định'!$B$6)<1,"""",IFERROR(B58/'Giả định'!$B$6-1,""""))"
+Giá trị cuối kỳ / EV,"=IFERROR(B53/B54,"""")"
+
+
+DCF — Tích cực (biên vùng thuận lợi)
+Chỉ tiêu (tỷ đồng),2027F,2028F,2029F,2030F,2031F
+Tăng trưởng doanh thu,='Giả định'!$B$17+'Giả định'!$B$44,='Giả định'!$B$18+'Giả định'!$B$44,='Giả định'!$B$19+'Giả định'!$B$44,='Giả định'!$B$20+'Giả định'!$B$44,='Giả định'!$B$21+'Giả định'!$B$44
+Doanh thu thuần,='Giả định'!$B$8*(1+B65)^2,=B66*(1+C65),=C66*(1+D65),=D66*(1+E65),=E66*(1+F65)
+EBIT,=B66*('Giả định'!$B$23+'Giả định'!$B$43),=C66*('Giả định'!$B$23+'Giả định'!$B$43),=D66*('Giả định'!$B$23+'Giả định'!$B$43),=E66*('Giả định'!$B$23+'Giả định'!$B$43),=F66*('Giả định'!$B$23+'Giả định'!$B$43)
+NOPAT,=B67*(1-'Giả định'!$B$25),=C67*(1-'Giả định'!$B$25),=D67*(1-'Giả định'!$B$25),=E67*(1-'Giả định'!$B$25),=F67*(1-'Giả định'!$B$25)
+Cộng: khấu hao,=B66*'Giả định'!$B$26,=C66*'Giả định'!$B$26,=D66*'Giả định'!$B$26,=E66*'Giả định'!$B$26,=F66*'Giả định'!$B$26
+Trừ: capex,=B66*'Giả định'!$B$27,=C66*'Giả định'!$B$27,=D66*'Giả định'!$B$27,=E66*'Giả định'!$B$27,=F66*'Giả định'!$B$27
+Trừ: tăng vốn lưu động,='Giả định'!$B$28*(B66-B66/(1+B65)),='Giả định'!$B$28*(C66-B66),='Giả định'!$B$28*(D66-C66),='Giả định'!$B$28*(E66-D66),='Giả định'!$B$28*(F66-E66)
+FCFF,=B68+B69-B70-B71,=C68+C69-C70-C71,=D68+D69-D70-D71,=E68+E69-E70-E71,=F68+F69-F70-F71
+Hiện giá FCFF,=B72/(1+('Giả định'!$B$38+'Giả định'!$B$45))^1,=C72/(1+('Giả định'!$B$38+'Giả định'!$B$45))^2,=D72/(1+('Giả định'!$B$38+'Giả định'!$B$45))^3,=E72/(1+('Giả định'!$B$38+'Giả định'!$B$45))^4,=F72/(1+('Giả định'!$B$38+'Giả định'!$B$45))^5
+Hiện giá FCFF 5 năm,=SUM(B73:F73)
+Giá trị cuối kỳ,"=IFERROR(F72*(1+'Giả định'!$B$30)/(('Giả định'!$B$38+'Giả định'!$B$45)-'Giả định'!$B$30),"""")"
+Hiện giá giá trị cuối kỳ,"=IFERROR(B75/(1+('Giả định'!$B$38+'Giả định'!$B$45))^5,"""")"
+Giá trị doanh nghiệp (EV),=B74+B76
+"Trừ: nợ ròng (âm = tiền ròng, tức cộng vào)",='Giả định'!$B$13
+Trừ: lợi ích cổ đông không kiểm soát,='Giả định'!$B$14
+Giá trị vốn chủ mẹ,=B77-B78-B79
+Giá trị/cp (đồng),=B80*1000000000/'Giả định'!$B$7
+So giá hiện tại,"=IF(COUNT('Giả định'!$B$6)<1,"""",IFERROR(B81/'Giả định'!$B$6-1,""""))"
+Giá trị cuối kỳ / EV,"=IFERROR(B76/B77,"""")"
+
+
+"Năm 4–5 chỉ để DCF có đường nhạt dần về tăng trưởng dài hạn; dự phóng công bố trong báo cáo là 3 năm. Ba kịch bản khác nhau ở biên, tăng trưởng và WACC cùng lúc, nên chênh lệch giữa chúng là biên độ điều kiện, không phải khoảng tin cậy thống kê."
