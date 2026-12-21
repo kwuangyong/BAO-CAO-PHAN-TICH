@@ -11,7 +11,7 @@ Giới hạn đã biết phải đọc kèm mọi con số định giá: DCF ch�
 ## Bản mẫu chứng minh điều gì
 
 1. **Pipeline tự thu thập.** Từ một mã, hệ thống lấy hồ sơ, báo cáo tài chính năm và quý, cổ đông, giá và VN-Index, đối chiếu chéo hai nguồn rồi dựng mô hình có công thức sống với ba kịch bản định giá. Lớp đối chiếu báo cáo tài chính gốc đã bắt được một lỗi ánh xạ nợ vay thật trong đợt chạy này, và lỗi đó được ghi lại trong ghi chú nguồn thay vì giấu đi. Phần nghiên cứu định tính (dự án, lịch sử, công ty con) là một file có nguồn làm riêng, không phải số bịa ra khi API thiếu.
-2. **Thiết kế thích ứng theo nội dung.** Sector Profile của ngành lọc hóa dầu chọn KPI, palette và trang nên có; mỗi loại trang dùng một bố cục riêng — bìa tràn trang, tóm tắt dạng quá trình, hệ thống nhà máy đánh số, chuỗi giá trị có ảnh vật thể, org chart kèm luồng vận hành, timeline, SWOT quanh chủ thể trung tâm, trang phân tích với hai vùng bằng chứng theo trọng số, football field, heatmap độ nhạy, dashboard rủi ro có ngưỡng. Bản v4 có 30 trang; 20/25 trang nội dung có hình mang thông tin và chuỗi khô dài nhất là 3 trang, so với 16 trang ở v3.
+2. **Thiết kế thích ứng theo nội dung.** Sector Profile của ngành lọc hóa dầu chọn KPI, palette và trang nên có; mỗi loại trang dùng một bố cục riêng — bìa tràn trang, tóm tắt dạng quá trình, hệ thống nhà máy đánh số, chuỗi giá trị có ảnh vật thể, org chart kèm luồng vận hành, timeline, SWOT quanh chủ thể trung tâm, trang phân tích với hai vùng bằng chứng theo trọng số, football field, heatmap độ nhạy, dashboard rủi ro có ngưỡng. Bản v4 cuối có 31 trang, thêm trang Luận điểm đầu tư riêng ngay sau tóm tắt; 21/26 trang nội dung có hình mang thông tin và chuỗi khô dài nhất là 3 trang, so với 16 trang ở v3.
 3. **Ba lớp trên trang tài sản và cấu trúc.** Ảnh mang thông tin ở trên, chuỗi đọc đánh số ở giữa, dải "đọc thế nào / ý nghĩa" chạm dòng tài chính cụ thể ở cuối. Đây là mẫu được đúc kết trong [`skills/equity-research-infographic/references/mau-truc-quan-anh-va-luan-diem.md`](../../skills/equity-research-infographic/references/mau-truc-quan-anh-va-luan-diem.md), và các trang 03, 05, 06, 07, 11 dưới đây là lần áp dụng đầu tiên của nó.
 4. **Bìa hòa vào background.** Ảnh nhà máy hiện dần ra khỏi chính màu nền bằng mặt nạ alpha, tông màu được kéo về màu chủ đạo và độ sáng vùng chữ được đo để tự tăng scrim khi cần. Không mép cắt cứng, không khung ảnh dán lên nền.
 5. **QA tự động kèm giới hạn thật.** Máy kiểm tràn chữ, chồng chữ, thiếu nguồn, layout lặp và tính nhất quán của mô hình; phần máy không kiểm được, như chất lượng lập luận hay số có khớp BCTC gốc, được ghi rõ thay vì giả vờ đã kiểm. Số liệu v4 không đổi so với bản trước vì v3 render lại từ đúng dữ liệu đã kiểm chứng, không dựng lại mô hình.
@@ -23,7 +23,8 @@ Repo này chỉ giữ file văn bản, nên PDF và PNG không nằm ở đây �
 | Trang | Chứng minh điều gì |
 |---|---|
 | [01 — Bìa](trang-mau/01-bia.svg) | Ảnh ngành hòa trực tiếp vào background, ít chữ |
-| [03 — Tóm tắt một trang](trang-mau/03-tom-tat.svg) | Luận điểm dạng quá trình: nhà máy hiện hữu, tiền mặt, dự án nâng cấp, kèm giới hạn DCF nói thẳng trên trang |
+| [03 — Tóm tắt](trang-mau/03-tom-tat.svg) | Tổng hợp trong 30 giây: quá trình ba trạng thái, KPI, ba kịch bản |
+| [04 — Luận điểm đầu tư](trang-mau/04-luan-diem-dau-tu.svg) | Lập luận riêng: bốn trụ có cơ chế, khoảng giá trị chưa trừ capex, catalyst và điều kiện sai |
 | [05 — Hệ thống nhà máy](trang-mau/05-he-thong-nha-may.svg) | Luồng hơn 10 km đường ống giữa hai vịnh, nhãn km trên từng tuyến |
 | [09 — Dự án](trang-mau/09-du-an.svg) | Mặt bằng đã san lấp đúng trạng thái, bảo dưỡng tổng thể |
 | [14 — Biên và crack](trang-mau/14-bien-crack.svg) | Vật thể sản phẩm mang crack từng mặt hàng |
