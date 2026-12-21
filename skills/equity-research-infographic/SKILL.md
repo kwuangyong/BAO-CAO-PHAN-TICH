@@ -7,6 +7,8 @@ description: Làm và sửa báo cáo phân tích cổ phiếu/ngành/vĩ mô d�
 
 > **Content determines design. Design does not determine content.**
 
+Khi tạo hình, icon hoặc bộ ảnh cho từng mã, đọc [Hướng dẫn hình đa ngành](references/visuals-by-business.md). Chọn cảnh theo mô hình kinh doanh và câu hỏi của trang. Nếu brief chỉ cần ảnh, giao từng tài sản rời.
+
 Skill này không phải một bộ template. Nó là một cách ra quyết định thiết kế,
 để hai báo cáo khác ngành trông khác nhau một cách có lý do, và hai slide kề
 nhau trong cùng báo cáo không giống nhau nếu câu hỏi của chúng khác nhau.
