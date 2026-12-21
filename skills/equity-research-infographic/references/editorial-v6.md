@@ -31,7 +31,7 @@ Ví dụ biên tập giả định, không dùng làm dữ liệu báo cáo. Tha
 
 ## Đặt ảnh bằng GPT
 
-Khi có công cụ tạo ảnh GPT, tạo riêng từng ảnh theo brief sau. Nếu thiếu công cụ, giữ brief và dùng ảnh đã có quyền sử dụng hoặc sơ đồ vector. Không gửi tài liệu nội bộ vào dịch vụ ngoài.
+Tra [Kho 01](../assets/Kho-01/README.md) cho từng chủ thể và icon theo SKILL.md. Chỉ dùng brief sau cho phần thiếu đã ghi rõ lý do sau hai lượt tra. Nếu thiếu công cụ, giữ brief và dùng ảnh đã có quyền sử dụng hoặc sơ đồ vector. Không gửi tài liệu nội bộ vào dịch vụ ngoài.
 
 1. Ghi mục đích, chủ thể, giai đoạn, tỷ lệ, góc máy, vùng trống và ánh sáng. Bìa chừa 45% bên trái. Minh họa quy trình cần nền trắng, góc nhìn nhất quán, chừa chỗ đặt số.
 2. Ví dụ cho trang quy trình BSR. “Wide technical editorial illustration, white background. One continuous left-to-right generic refinery process, offshore tanker, crude tanks, distillation towers, product storage and loading jetty. Consistent isometric view, navy steel and restrained copper accents. Separate silhouettes and space below for labels. No letters, labels, arrows, digits, logos or fabricated maps.”

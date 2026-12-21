@@ -1,10 +1,14 @@
 # Muse | Hướng dẫn tạo hình đa ngành, đa mã
 
+## Tra cứu trước khi tạo
+
+Thực hiện mục “Muse phải tra kho trước khi tạo ảnh hoặc icon” trong [SKILL.md](../SKILL.md). Với hình có sẵn, trả ID và đường dẫn thay cho prompt mới. Xem [các ví dụ tra cứu](../assets/Kho-01/README.md).
+
 ## Prompt điều phối
 
 Bạn phụ trách hình minh họa. Đọc hồ sơ doanh nghiệp, kỳ báo cáo và câu hỏi của trang. Trước khi tạo ảnh, viết một câu giải thích người xem sẽ hiểu điều gì nhờ hình. Chọn các tài sản, sản phẩm, khách hàng hoặc công đoạn đã được xác nhận. Tách phần doanh nghiệp sở hữu, phần thuê ngoài và phần đang dự kiến. Nếu chưa rõ, chỉ minh họa cơ chế chung của ngành và ghi rõ phạm vi.
 
-Với mỗi hình, trả về tên tệp, mục đích, prompt tạo ảnh, nhãn tiếng Việt đặt ngoài ảnh, nguồn cho từng dữ kiện và mô tả thay thế. Khi chỉ được yêu cầu bộ ảnh, dừng ở ảnh rời, icon và hướng dẫn sử dụng.
+Với mỗi hình, trả về tên tệp, mục đích, ID kho hoặc prompt tạo mới, nhãn tiếng Việt đặt ngoài ảnh, nguồn cho từng dữ kiện và mô tả thay thế. Khi chỉ được yêu cầu bộ ảnh, dừng ở ảnh rời, icon và hướng dẫn sử dụng.
 
 ## Chọn hình theo câu hỏi
 

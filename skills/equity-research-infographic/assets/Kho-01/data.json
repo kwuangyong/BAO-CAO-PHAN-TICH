@@ -1,0 +1,153 @@
+[
+  {
+    "id": "ST01",
+    "title": "Luyện thép và cán nóng",
+    "codes": "HPG",
+    "tags": "quặng sắt, than cốc, lò cao, HRC, thép, luyện kim",
+    "note": "Sơ lược toàn tuyến, đã lược bớt các bước luyện và đúc.",
+    "file": "png/ST01.png",
+    "prompt": "Generate one panoramic 3:1 landscape editorial illustration for a premium Vietnamese sector research library, photorealistic scale model diorama, shallow elevated perspective, soft contact shadows on a seamless pure WHITE field, feathered ground edges, realistic textures, neutral daylight, steel teal and warm ochre accents. Objects fully contained in frame with 6 percent white margin around entire scene. No skyline background, logos, text, letters, labels, arrows, numbers, captions, panels or icons. Integrated steel production in one coherent continuous left-to-right flow: piles of red-brown iron ore and black coke with conveyor on the left, a tall industrial blast furnace with stoves pipes and casting house in the center, then glowing orange steel slab on long hot strip rolling mill leading toward three dark steel hot rolled coils on the right."
+  },
+  {
+    "id": "ST02",
+    "title": "Cuộn tôn trong kho",
+    "codes": "HSG NKG",
+    "tags": "tồn kho, tôn mạ, tôn màu, thép, mạ kẽm",
+    "note": "Không suy ra cơ cấu hàng tồn từ số cuộn.",
+    "file": "png/ST02.png",
+    "prompt": "Create one stunning editorial 16:9 documentary photograph, industrial Vietnam, clean natural daylight, subtle blue and warm amber contrast, fine tactile detail. No text, no letters, no brand, no watermarks, no charts. Tight three quarter side view looking along an orderly row of heavy galvanized sheet steel coils properly cradled on wooden chocks inside a modern steel service warehouse. Circular dark cores visible, sharp silver zinc texture, thin banding, one painted teal coil, a distant overhead crane in soft focus. No molten steel."
+  },
+  {
+    "id": "EL01",
+    "title": "Thủy điện miền núi",
+    "codes": "VSH REE",
+    "tags": "hồ chứa, thủy văn, đường ống, phát điện, thủy điện, nước về hồ",
+    "note": "Đường ống nổi là ví dụ chung, không mô tả chính xác đường hầm của một dự án.",
+    "file": "png/EL01.png",
+    "prompt": "Generate one panoramic 3:1 landscape editorial illustration for a premium Vietnamese sector research library, photorealistic scale model diorama, shallow elevated perspective, soft contact shadows on a seamless pure WHITE field, feathered ground edges, realistic textures, neutral daylight, steel teal and warm ochre accents. Objects fully contained in frame with 6 percent white margin around entire scene. No skyline background, logos, text, letters, labels, arrows, numbers, captions, panels or icons. Hydroelectric power physical landscape cutaway. High blue reservoir nestled between green forested rocky mountain slopes at left, one concrete dam and intake, single large descending steel penstock along the slope leading to low turbine powerhouse and tailrace river in valley, outdoor transformer yard and single transmission tower on right. Show clear elevation change. No wind or solar."
+  },
+  {
+    "id": "EL02",
+    "title": "Từ LNG đến lưới điện",
+    "codes": "POW GAS",
+    "tags": "điện khí, LNG, nhiên liệu nhập khẩu, nhiệt điện, khí tự nhiên",
+    "note": "Tách bên cung cấp kho cảng và chủ nhà máy khi chú thích.",
+    "file": "png/EL02.png",
+    "prompt": "Generate one panoramic 3:1 landscape editorial illustration for a premium Vietnamese sector research library, photorealistic scale model diorama, shallow elevated perspective, soft contact shadows on a seamless pure WHITE field, feathered ground edges, realistic textures, neutral daylight, steel teal and warm ochre accents. Objects fully contained in frame with 6 percent white margin around entire scene. No skyline background, logos, text, letters, labels, arrows, numbers, captions, panels or icons. Combined cycle gas fired power station. On left an LNG carrier at a marine unloading jetty on tiny patch of turquoise water with a pair of domed insulated white LNG tanks, central pipe racks connect to a modern enclosed turbine hall with heat recovery units and two slender exhaust stacks, right outdoor switchyard and a single lattice transmission tower. No coal, smoke, wind or cooling towers."
+  },
+  {
+    "id": "MA01",
+    "title": "Cảng container",
+    "codes": "GMD HAH HSG NKG",
+    "tags": "xuất khẩu, ngoại thương, cước tàu, logistics, vĩ mô, TEU",
+    "note": "Bối cảnh thương mại chung, không dùng cho vận tải quặng rời.",
+    "file": "png/MA01.png",
+    "prompt": "Create one stunning editorial 16:9 documentary photograph, industrial Vietnam, clean natural daylight, subtle blue and warm amber contrast, fine tactile detail. No text, no letters, no brand, no watermarks, no charts. Oblique drone photo looking diagonally across a busy Vietnamese deepwater container terminal. Teal ship to shore cranes over a large berthed container ship, blocks of rust and blue containers and road trucks, mountains distant in humid haze. No readable markings. Show international trade logistics."
+  },
+  {
+    "id": "EL03",
+    "title": "Vành bờ hồ mùa khô",
+    "codes": "VSH REE",
+    "tags": "thủy văn, hạn, mực nước, mùa khô, thủy điện, nước về hồ",
+    "note": "Không xác nhận hạn hán, lưu lượng hay thời điểm cụ thể.",
+    "file": "png/EL03.png",
+    "prompt": "Create one stunning editorial 16:9 documentary photograph, industrial Vietnam, clean natural daylight, subtle blue and warm amber contrast, fine tactile detail. No text, no letters, no brand, no watermarks, no charts. Mountain reservoir in dry season, aerial landscape showing receding turquoise water, strong terraced exposed ochre shoreline, clear high-water marks and lush green forest above, concrete dam very far in background. Natural, restrained. No apocalyptic effects."
+  },
+  {
+    "id": "ST03",
+    "title": "Từ thép cuộn đến tôn mạ",
+    "codes": "HSG NKG",
+    "tags": "HRC, cán nguội, mạ kẽm, tôn màu, thép, tôn mạ, dây chuyền, dây chuyền tôn mạ",
+    "note": "Tôn màu là một lựa chọn gia công thêm.",
+    "file": "png/ST03.png",
+    "prompt": "Generate one panoramic 3:1 landscape editorial illustration for a premium Vietnamese sector research library, photorealistic scale model diorama, shallow elevated perspective, soft contact shadows on a seamless pure WHITE field, feathered ground edges, realistic textures, neutral daylight, steel teal and warm ochre accents. Objects fully contained in frame with 6 percent white margin around entire scene. No skyline background, logos, text, letters, labels, arrows, numbers, captions, panels or icons. Downstream sheet metal coating line, horizontal. On left dark grey hot rolled steel coil on a decoiler spindle, flat strip threading through pickling tanks and cold rolling stands, enclosed galvanizing line with air knives and accumulator tower then gleaming silver galvanized steel coil and a blue prepainted coil at right. No blast furnace or casting."
+  },
+  {
+    "id": "MA02",
+    "title": "Bốc xếp quặng sắt",
+    "codes": "HPG",
+    "tags": "hàng rời, nguyên liệu, ngoại thương, nhập khẩu, vĩ mô, quặng sắt",
+    "note": "Không xác định chiều xuất nhập từ ảnh.",
+    "file": "png/MA02.png",
+    "prompt": "Create one stunning editorial 16:9 documentary photograph, industrial Vietnam, clean natural daylight, subtle blue and warm amber contrast, fine tactile detail. No text, no letters, no brand, no watermarks, no charts. A bulk carrier seen from overhead oblique angle at a deep sea dry bulk terminal. A clamshell grab unloading rusty red iron ore from an open cargo hold, conveyor and reddish iron ore stockpiles ashore. No containers or tanker."
+  },
+  {
+    "id": "MA03",
+    "title": "Điện và nhà xưởng công nghiệp",
+    "codes": "HPG HSG NKG POW REE KBC",
+    "tags": "IIP, FDI, phụ tải, đầu tư, lưới điện, xây dựng, vĩ mô, khu công nghiệp, truyền tải, nhà xưởng",
+    "note": "Tách khu đang thi công và nhà xưởng vận hành.",
+    "file": "png/MA03.png",
+    "prompt": "Generate one panoramic 3:1 landscape editorial illustration for a premium Vietnamese sector research library, photorealistic scale model diorama, shallow elevated perspective, soft contact shadows on a seamless pure WHITE field, feathered ground edges, realistic textures, neutral daylight, steel teal and warm ochre accents. Objects fully contained in frame with 6 percent white margin around entire scene. No skyline background, logos, text, letters, labels, arrows, numbers, captions, panels or icons. Electricity demand in a Vietnamese industrial park. At left a tall lattice transmission tower with wires to a detailed substation with transformers in the middle, right two modern manufacturing sheds and an unfinished steel frame of a third factory under construction."
+  },
+  {
+    "id": "PA01",
+    "title": "Từ giấy thu hồi tới bao bì",
+    "codes": "DHC",
+    "tags": "OCC, giấy kraft, carton, giấy, bao bì, tái chế",
+    "note": "Tách công đoạn nội bộ và khâu khách hàng thực hiện.",
+    "file": "png/PA01.png",
+    "prompt": "Wide 3:1 panoramic high-end industrial diorama illustration on pure white seamless background. Elevated three-quarter photography of a realistic scale model, refined photographic detail, soft neutral daylight and small contact shadows, muted petrol teal, ivory, warm copper highlights, natural material colours. A single continuous horizontal composition with all objects fully inside frame and breathing space on all sides. No text, lettering, labels, logos, titles, arrows, charts, or graphic icons. Paper packaging: compressed bales of brown waste cardboard at left feed a hydrapulper and a long paper mill line with steel rollers, then a large kraft paper reel, ending in folded corrugated shipping boxes at right. Strong legible material transformation."
+  },
+  {
+    "id": "BA01",
+    "title": "Ba kênh dịch vụ chi nhánh",
+    "codes": "ACB MBB VCB",
+    "tags": "ngân hàng, ATM, tín dụng, chi nhánh, giao dịch",
+    "note": "Các kênh song song, không phải quy trình duyệt vay.",
+    "file": "png/BA01.png",
+    "prompt": "Wide 3:1 panoramic high-end industrial diorama illustration on pure white seamless background. Elevated three-quarter photography of a realistic scale model, refined photographic detail, soft neutral daylight and small contact shadows, muted petrol teal, ivory, warm copper highlights, natural material colours. A single continuous horizontal composition with all objects fully inside frame and breathing space on all sides. No text, lettering, labels, logos, titles, arrows, charts, or graphic icons. Retail banking: a cutaway of a modern Vietnamese bank branch. Left a street-facing ATM kiosk and one casually dressed Vietnamese adult customer using it, center an open teller counter with staff and client, right a private glass consultation room with a loan officer showing documents to a small business owner. Physically connected by a continuous pale stone floor. Emphasise different banking channels, human proportions. No currency signs or floating graphics."
+  },
+  {
+    "id": "RE01",
+    "title": "Phát triển căn hộ",
+    "codes": "NLG VHM",
+    "tags": "bất động sản, xây dựng, dự án, bàn giao, chung cư, căn hộ",
+    "note": "Chỉ dùng cho nhà chung cư, không xác nhận tiến độ.",
+    "file": "png/RE01.png",
+    "prompt": "Wide 3:1 panoramic high-end industrial diorama illustration on pure white seamless background. Elevated three-quarter photography of a realistic scale model, refined photographic detail, soft neutral daylight and small contact shadows, muted petrol teal, ivory, warm copper highlights, natural material colours. A single continuous horizontal composition with all objects fully inside frame and breathing space on all sides. No text, lettering, labels, logos, titles, arrows, charts, or graphic icons. Residential development: a single masterplanned development cutaway with adjacent parcels showing phases left to right: levelled earth and excavator, foundation piles, mid-rise exposed concrete apartment frame with yellow tower crane, then one finished elegant ivory apartment building with balconies, planted walkways and trees. No skyline."
+  },
+  {
+    "id": "OG01",
+    "title": "Nhập dầu đường biển",
+    "codes": "BSR",
+    "tags": "dầu thô, phao, kho, SPM, nhập dầu",
+    "note": "Không dùng để xác định tuyến ống thực tế.",
+    "file": "png/OG01.png",
+    "prompt": "Ultra-wide panoramic 3:1 industrial illustration for equity research. One coherent engineering diorama isolated on seamless pure white #ffffff with subtle contact shadows, shallow elevated three quarter view, realistic miniature photography, sharp steel detailing, ivory concrete, accents of safety yellow and dark petrol teal. Entire scene visible with white margins. Single left-to-right connected process, not separate tiles. No titles, labels, text, arrows, logos, borders, people, graphic symbols or sky. Marine intake: on left a fully visible black and red oil tanker on a small feather-edged patch of realistic turquoise sea, attached by a floating hose to an orange offshore mooring buoy; a pipeline cutaway continues right toward a shore manifold and three large ivory crude storage tanks with yellow stairs."
+  },
+  {
+    "id": "OG02",
+    "title": "Xuất hàng bằng xe bồn",
+    "codes": "PLX BSR",
+    "tags": "xăng dầu, phân phối, kho, xe bồn, xuất hàng",
+    "note": "Không gán quyền sở hữu xe hoặc kho.",
+    "file": "png/OG02.png",
+    "prompt": "Ultra-wide panoramic 3:1 industrial illustration for equity research. One coherent engineering diorama isolated on seamless pure white #ffffff with subtle contact shadows, shallow elevated three quarter view, realistic miniature photography, sharp steel detailing, ivory concrete, accents of safety yellow and dark petrol teal. Entire scene visible with white margins. Single left-to-right connected process, not separate tiles. No titles, labels, text, arrows, logos, borders, people, graphic symbols or sky. Downstream dispatch: on left two ivory product tanks with yellow spiral stairs, middle a detailed steel pipe rack with valves pumps metering skid, right a loading bay with teal canopy, an articulated silver tanker truck with white cab visible from the front side connected in loading position."
+  },
+  {
+    "id": "OG03",
+    "title": "Hạt nhựa PP",
+    "codes": "BSR",
+    "tags": "hóa dầu, polypropylene, sản phẩm, hạt nhựa, PP",
+    "note": "Không xác nhận chất lượng sản phẩm.",
+    "file": "png/OG03.png",
+    "prompt": "Wide 16:9 documentary macro photograph from a Vietnamese coastal petrochemical plant lab. On a clean brushed metal bench a shallow stainless steel tray of tiny milky translucent white polypropylene resin pellets, close up, a little metal sampling scoop filled with the same resin beads tilted resting in the pile. A few loose beads on the bench. Background washed in gentle bokeh with window view of industrial distillation towers and pale mountains, late afternoon warm sunlight from right and cool blue shadows, refined realistic tactile surface. Single editorial photograph, no writing, no labels or logos, no people."
+  },
+  {
+    "id": "OG04",
+    "title": "Toàn tuyến lọc dầu",
+    "codes": "BSR",
+    "tags": "dầu thô, lọc dầu, phân phối, chuỗi giá trị, quy trình lọc dầu, nhà máy lọc dầu",
+    "note": "Không dùng làm bản đồ nhà máy.",
+    "file": "png/OG04.png"
+  },
+  {
+    "id": "OG05",
+    "title": "Mẫu dầu và phân đoạn",
+    "codes": "BSR PLX",
+    "tags": "lọc dầu, kiểm nghiệm, xăng dầu, mẫu dầu, phòng thí nghiệm",
+    "note": "Không định danh chất hoặc chất lượng qua màu.",
+    "file": "png/OG05.png"
+  }
+]

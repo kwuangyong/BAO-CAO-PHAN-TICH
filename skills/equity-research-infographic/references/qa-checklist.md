@@ -1,5 +1,8 @@
 # Design QA và Financial QA
 
+- [ ] Mỗi trang cần ảnh hoặc icon có truy vấn theo nội dung, mã nếu có, ID và đường dẫn tệp đã mở kiểm tra. Trang không cần hình có lý do trong kế hoạch.
+- [ ] Mỗi hình mới có hai lượt tra Kho 01 và lý do loại ứng viên. Đã kiểm tra riêng ảnh và icon, giới hạn lặp và nhãn minh họa AI. Chặn tạo mới nếu chưa tra. Không dùng cảnh minh họa để chứng minh tài sản thật.
+
 Chạy cho từng slide trước khi xuất, rồi chạy phần cả deck bằng contact sheet.
 Chưa đạt thì tự chỉnh và render lại; không bàn giao trang chưa đạt kèm lời giải
 thích. Câu hỏi nào trả lời "không" cũng phải sửa được bằng một hành động cụ thể

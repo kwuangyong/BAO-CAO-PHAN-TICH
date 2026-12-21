@@ -1,0 +1,98 @@
+[
+  {
+    "id": "ic-01-tanker",
+    "title": "Tàu dầu",
+    "codes": "BSR PLX",
+    "tags": "phao SPM, tàu chở dầu, nhập dầu, dầu thô",
+    "file": "icons/01-tanker.svg",
+    "note": "Chỉ dùng khi biểu tượng mô tả đúng đối tượng hoặc chỉ tiêu."
+  },
+  {
+    "id": "ic-02-crude-tank",
+    "title": "Bồn dầu thô",
+    "codes": "BSR",
+    "tags": "kho dầu, bể chứa, tồn kho dầu, dầu thô",
+    "file": "icons/02-crude-tank.svg",
+    "note": "Chỉ dùng khi biểu tượng mô tả đúng đối tượng hoặc chỉ tiêu."
+  },
+  {
+    "id": "ic-03-refinery",
+    "title": "Nhà máy lọc dầu",
+    "codes": "BSR",
+    "tags": "lọc dầu, chưng cất, chế biến dầu, công suất lọc dầu",
+    "file": "icons/03-refinery.svg",
+    "note": "Chỉ dùng khi biểu tượng mô tả đúng đối tượng hoặc chỉ tiêu."
+  },
+  {
+    "id": "ic-04-product-storage",
+    "title": "Kho thành phẩm",
+    "codes": "BSR PLX",
+    "tags": "kho sản phẩm, kho xăng, tồn kho xăng dầu",
+    "file": "icons/04-product-storage.svg",
+    "note": "Chỉ dùng khi biểu tượng mô tả đúng đối tượng hoặc chỉ tiêu."
+  },
+  {
+    "id": "ic-05-distribution",
+    "title": "Xe bồn",
+    "codes": "BSR PLX",
+    "tags": "phân phối, xuất hàng, vận tải xăng dầu",
+    "file": "icons/05-distribution.svg",
+    "note": "Chỉ dùng khi biểu tượng mô tả đúng đối tượng hoặc chỉ tiêu."
+  },
+  {
+    "id": "ic-06-lab",
+    "title": "Phòng thí nghiệm",
+    "codes": "BSR PLX",
+    "tags": "kiểm nghiệm, chất lượng, mẫu dầu, phân tích mẫu",
+    "file": "icons/06-lab.svg",
+    "note": "Chỉ dùng khi biểu tượng mô tả đúng đối tượng hoặc chỉ tiêu."
+  },
+  {
+    "id": "ic-coil",
+    "title": "Thép cuộn",
+    "codes": "HPG HSG NKG",
+    "tags": "HRC, tôn mạ, thép cán nóng, thép cuộn, tồn kho thép",
+    "file": "icons/coil.svg",
+    "note": "Chỉ dùng khi biểu tượng mô tả đúng đối tượng hoặc chỉ tiêu."
+  },
+  {
+    "id": "ic-container",
+    "title": "Container",
+    "codes": "GMD HAH",
+    "tags": "hàng container, xuất khẩu, TEU, logistics",
+    "file": "icons/container.svg",
+    "note": "Chỉ dùng khi biểu tượng mô tả đúng đối tượng hoặc chỉ tiêu."
+  },
+  {
+    "id": "ic-grid",
+    "title": "Cột điện",
+    "codes": "VSH POW REE",
+    "tags": "truyền tải, lưới điện, phụ tải, điện khí, trạm biến áp, LNG",
+    "file": "icons/grid.svg",
+    "note": "Chỉ dùng khi biểu tượng mô tả đúng đối tượng hoặc chỉ tiêu."
+  },
+  {
+    "id": "ic-mill",
+    "title": "Nhà máy",
+    "codes": "HPG HSG NKG DHC",
+    "tags": "sản xuất, công nghiệp, luyện thép, dây chuyền, lò cao, nhà xưởng",
+    "file": "icons/mill.svg",
+    "note": "Chỉ dùng khi biểu tượng mô tả đúng đối tượng hoặc chỉ tiêu."
+  },
+  {
+    "id": "ic-rain",
+    "title": "Mưa",
+    "codes": "VSH REE",
+    "tags": "thủy văn, lượng mưa, nước về hồ, thủy điện, hạn, mùa khô",
+    "file": "icons/rain.svg",
+    "note": "Chỉ dùng khi biểu tượng mô tả đúng đối tượng hoặc chỉ tiêu."
+  },
+  {
+    "id": "ic-wind",
+    "title": "Tua-bin gió",
+    "codes": "REE",
+    "tags": "điện gió, sức gió, turbine gió",
+    "file": "icons/wind.svg",
+    "note": "Chỉ dùng khi biểu tượng mô tả đúng đối tượng hoặc chỉ tiêu."
+  }
+]

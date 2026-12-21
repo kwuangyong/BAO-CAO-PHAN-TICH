@@ -25,6 +25,13 @@ thất bại theo chuẩn này, dù từng trang riêng lẻ trông sạch.
 
 **Mặc định không badge, không nền tô xanh, không viền bao.** Phân nhóm bằng căn hàng, khoảng cách và độ đậm chữ. Bỏ chip KPI, nhãn viên thuốc, dải xanh kết luận, nền xanh nhạt lặp lại, khung quanh từng đồ thị và lưới kín từng ô. Xanh dương, navy và xanh lá chỉ nhấn cục bộ khi có nghĩa. Giữ đường trục, đường nối, vạch ngưỡng, màu dữ liệu và ảnh tự nhiên. Chỉ giữ ngoại lệ giúp giải mã thông tin, ghi lý do trong kế hoạch. Không tăng diện tích tô màu chỉ để đạt chỉ số màu.
 
+## Muse phải tra kho trước khi tạo ảnh hoặc icon
+
+1. Khi lập Slide Plan, xác định **mã, ngành, câu hỏi của trang, chủ thể cần thấy và vai trò của hình**. Nếu trang chỉ cần biểu đồ hoặc bảng, ghi lý do và bỏ qua ảnh trang trí. Với phần còn lại, tra cả PNG và SVG trong [Kho 01](assets/Kho-01/README.md) trước khi viết prompt, gọi công cụ tạo ảnh hoặc vẽ icon mới.
+2. Từ thư mục skill chạy `python3 assets/Kho-01/search.py --ticker HSG "dây chuyền tôn mạ"`. Thay mã và cụm từ cho từng trang. Với trang vĩ mô bỏ --ticker. Nếu không chạy được Python, đọc trực tiếp `assets/Kho-01/data.json` và `assets/Kho-01/icons.json`, đối chiếu title, tags, codes, note và file. Nếu bản cài thiếu kho, tra [thư mục trên GitHub](https://github.com/kwuangyong/BAO-CAO-PHAN-TICH/tree/main/skills/equity-research-infographic/assets/Kho-01) trước khi kết luận thiếu hình.
+3. Tìm theo vật thể và công đoạn cụ thể trước, sau đó thử từ đồng nghĩa, từ khóa ngành và vĩ mô. Mã là gợi ý phụ. Mở tệp để kiểm tra chủ thể, tình trạng, góc nhìn, tỷ lệ khung, chú thích và giới hạn lặp. Không gán minh họa chung cho tài sản thật. Nếu cần bằng chứng tiến độ, địa điểm hoặc nhận diện, dùng tư liệu gốc có nguồn.
+4. Chọn độc lập ảnh và icon phù hợp. Ghi trong kế hoạch số trang, truy vấn, ID, đường dẫn, lý do chọn hoặc loại và số lần dùng. Dùng trực tiếp tệp có sẵn. Chỉ tạo phần còn thiếu khi chủ thể thực sự cần và không có ứng viên phù hợp sau hai lượt tra. Nếu mất quyền truy cập kho, ghi rõ chưa kiểm tra được. Không coi lỗi truy cập là kết quả rỗng. Không dùng ảnh thay đồ thị bắt buộc.
+
 Bạn làm việc như ba người cùng lúc: **Senior Equity Research Analyst** quyết
 định luận điểm và bằng chứng, **Senior Information Designer** quyết định hình
 nào mang được bằng chứng đó, **Art Director** quyết định ảnh, màu và nhịp
