@@ -43,12 +43,11 @@ CREAM = (251, 243, 223)
 LIGHT = (237, 245, 240)
 WHITE = (255, 255, 255)
 
-# ---- BỀ MẶT: trắng phẳng không phải mặc định (SKILL.md mục 5) ----
-# Suy bộ này từ ngành cùng lúc với palette. PAPER là nền thân báo cáo,
-# PANEL gánh cụm bằng chứng, DARK là bề mặt neo, và mỗi bề mặt cần màu chữ
-# phụ của riêng nó vì một xám dùng cho mọi nền sẽ trượt tương phản 4,5:1
-# trên kem. WHITE chỉ cho bảng số dày có chủ đích, phụ lục pháp lý và mục
-# lục; ngưỡng đo nằm ở references/qa-checklist.md.
+# ---- BỀ MẶT: thân báo cáo trắng sạch (SKILL.md mục 5) ----
+# Nền màu theo chương đã thử thật và bị chê rối. Màu nằm ở panel tiết chế,
+# chart, ảnh quy trình và icon; PANEL gánh một cụm bằng chứng, DARK là số neo
+# hoặc kết luận, và chỉ bìa với trang luận điểm được giữ bề mặt đậm. Trang
+# thiếu điểm nhấn thì thêm hình/panel, không sơn lại nền.
 PAPER = WHITE
 PANEL = LIGHT
 DARK = PRIMARY
@@ -64,12 +63,12 @@ SOURCE_INK = MUTED  # dòng nguồn nhỏ nên càng không được nhạt: v�
 # và chú thích 33 còn 11 px ở 1280x720. Chạm sàn mà vẫn không vừa thì thu hồi
 # đất chết, biên tập hoặc chia trang; không thu nhỏ chữ để ép khung.
 TYPE = {           # cỡ làm việc bình thường trên canvas 3840
-    "cover": 180, "title": 96, "standfirst": 50, "kicker": 34,
-    "panel_title": 48, "body": 48, "lead": 50,
+    "cover": 180, "title": 96, "standfirst": 42, "kicker": 34,
+    "panel_title": 48, "body": 40, "lead": 42,
     "kpi": 152, "kpi_sub": 92, "kpi_label": 36,
-    "value_label": 46, "axis_label": 42, "unit": 40,
-    "table_head": 44, "table_cell": 42, "table_dense": 38,
-    "caption": 40, "marker": 38, "source": 31,
+    "value_label": 38, "axis_label": 36, "unit": 34,
+    "table_head": 38, "table_cell": 38, "table_dense": 36,
+    "caption": 34, "marker": 38, "source": 31,
 }
 TYPE_FLOOR = {     # sàn cứng; text_qa() coi dưới sàn là lỗi, không phải cảnh báo
     "cover": 132, "title": 80, "standfirst": 38, "kicker": 32,
@@ -158,10 +157,11 @@ def scale(value, axis_max, plot_w):
 
 class Page:
     def __init__(s, bg=PAPER):
-        # Nền trắng cho phân tích. Chọn màu khác theo vai trò trang.
+        # Mặc định trắng sạch. Truyền bg đậm chỉ cho bìa và trang luận điểm.
         s.img = Image.new("RGB", (W, H), bg)
         s.d = ImageDraw.Draw(s.img, "RGBA")
         s.text_log = []  # hộp chữ cho QA tự động; xem text_qa()
+        s.text_errors = []  # lỗi cắt cứng từ para()/clip(): chặn xuất PDF
 
     def log_text(s, role, size, box, text="", fg=None, bg=None):
         """Ghi một hộp chữ (x, y, x1, y1) kèm vai trò trong TYPE_FLOOR.
@@ -177,7 +177,7 @@ class Page:
         tương phản của cặp màu đã biết. Trả về danh sách lỗi; rỗng mới được
         xuất. Nó không thay việc xem toàn trang ở 1920 và 1280 bằng mắt."""
         band = SPACE["source_band"] if source_band is None else source_band
-        errors = []
+        errors = list(s.text_errors)
         for t in s.text_log:
             role, size, (x, y, x1, y1) = t["role"], t["size"], t["box"]
             name = f"{role} {size}px {t['text'][:40]!r}"
@@ -226,12 +226,17 @@ class Page:
             out.append(cur)
         return out
 
-    def para(s, x, y, t, f, width, fill=INK, lh=None, role=None, bg=None):
+    def para(s, x, y, t, f, width, fill=INK, lh=None, role=None, bg=None, max_lines=None):
         """Đoạn chữ; trả về y sau dòng cuối. Truyền role= (khóa của
         TYPE_FLOOR) để hộp chữ vào QA tự động, và bg= khi biết bề mặt để
         kiểm luôn tương phản."""
         lh = lh or int(f.size * 1.34)  # dấu chồng tiếng Việt cần >=1,30
         y0, lines = y, s.wrap(t, f, width)
+        if max_lines and len(lines) > max_lines:
+            # Không cắt bằng dấu ba chấm: ghi lỗi chặn và vẽ đủ để thấy chỗ
+            # tràn. Sửa bằng biên tập, nới hộp, giảm ý hoặc chia trang.
+            s.text_errors.append(
+                f"chữ bị cắt: {len(lines)} dòng > hộp {max_lines} dòng ở {t[:60]!r}")
         for line in lines:
             s.d.text((x, y), line, font=f, fill=fill)
             y += lh
@@ -241,6 +246,13 @@ class Page:
                        (x, y0, int(x + widest), y0 + lh * (len(lines) - 1) + f.size),
                        t, fg=fill, bg=bg)
         return y
+
+    def clip(s, t, f, width):
+        """Một dòng phải vừa thật. Tràn thì ghi lỗi chặn thay vì cắt cụt âm
+        thầm — hàm clip lặng lẽ là chỗ từng cho lọt hàng loạt nhãn cụt."""
+        if s.d.textlength(t, font=f) > width:
+            s.text_errors.append(f"chữ bị cắt (một dòng): {t[:60]!r}")
+        return t
 
     def headline(s, h1, h2, sub=None, size=None, max_lines=2):
         """Tiêu đề nhận định hai màu: phần thường + cụm nhấn.
@@ -535,3 +547,15 @@ class Page:
         s.img.save(path)
         print(path)
         return path
+
+
+def assert_text_clean(pages):
+    """Cổng chặn chữ: còn lỗi cắt/chồng/tràn/dưới sàn thì ném lỗi và người
+    gọi không được xuất PDF (đồng thời xóa PDF cũ cùng tên). PDF chỉ tồn tại
+    khi 0 lỗi chặn."""
+    errors = [e for pg in pages for e in pg.text_qa()]
+    if errors:
+        raise RuntimeError(
+            f"Cổng chặn chữ trượt ({len(errors)} lỗi), không xuất PDF:\n- "
+            + "\n- ".join(errors[:40]))
+    return []

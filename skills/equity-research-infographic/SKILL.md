@@ -7,8 +7,6 @@ description: Làm và sửa báo cáo phân tích cổ phiếu/ngành/vĩ mô d�
 
 > **Content determines design. Design does not determine content.**
 
-Khi tạo hình, icon hoặc bộ ảnh cho từng mã, đọc [Hướng dẫn hình đa ngành](references/visuals-by-business.md). Chọn cảnh theo mô hình kinh doanh và câu hỏi của trang. Nếu brief chỉ cần ảnh, giao từng tài sản rời.
-
 Skill này không phải một bộ template. Nó là một cách ra quyết định thiết kế,
 để hai báo cáo khác ngành trông khác nhau một cách có lý do, và hai slide kề
 nhau trong cùng báo cáo không giống nhau nếu câu hỏi của chúng khác nhau.
@@ -35,6 +33,8 @@ cục của nó sang ngành khác.
 | Lên Slide Plan, hoặc bí hình cho một trang | `references/loai-slide-A-M.md` — 13 loại slide và các loại phụ |
 | Trang về tài sản, cấu trúc, quy trình, vị thế; hoặc người dùng xin "vừa có hình, có quy trình đọc, có giải thích logic ảnh hưởng" | `references/mau-truc-quan-anh-va-luan-diem.md` — hợp đồng ba lớp và năm mẫu dùng lại được |
 | Làm bìa, hoặc đặt bất kỳ ảnh nào | `references/visual-brief-va-bia.md` — kỹ thuật hòa ảnh vào nền, Visual Brief |
+| Chọn hình, icon hoặc bộ ảnh cho một mã cụ thể | `references/visuals-by-business.md` — chọn cảnh theo mô hình kinh doanh, mã và câu hỏi của trang; nếu brief chỉ cần ảnh thì giao từng tài sản rời |
+| Muốn xem hướng editorial thử nghiệm và mẫu cột SVG vector | `references/editorial-v6.md` cùng `templates/editorial.py` — phần đã được kiểm chứng (nền trắng, màu nhấn cục bộ, ô trống năm dở dang, minh họa liền mạch) đã vào chuẩn chính ở bản v7; hai trang thử và asset rời của hướng này nằm ở `examples/bsr-bao-cao-tu-dong/v6/` và vẫn là tài liệu tham chiếu |
 | Trước khi xuất mỗi slide và cả deck | `references/qa-checklist.md` — Design QA + Financial QA |
 | Người dùng giao brief, hoặc bạn cần brief chuẩn | `references/brief-mau.md` |
 | Viết code vẽ | `templates/report_common.py` — design system dùng chung, gồm hàm hòa ảnh bìa |
@@ -141,10 +141,14 @@ cả deck: palette và vai trò màu, typography, hệ ảnh và Visual Brief ch
 định. Hai kế hoạch này ngắn thôi, nhưng chúng phải tồn tại trước trang đầu
 tiên — nếu không, deck sẽ trôi về một khuôn duy nhất sau trang thứ năm.
 
-Ghi nền, điểm nhìn chính, vai trò ảnh và biểu đồ cho từng trang. Đọc
-[Hướng dẫn V6](references/editorial-v6.md) trước khi chọn ảnh và màu.
-Trên màn hình 1280 px, ưu tiên thân bài 16–19 px, nhãn 14–16 px.
-Các mức sàn bên dưới dùng để phát hiện lỗi sau khi dàn trang.
+Visual Design Plan phải có thêm **bản đồ bề mặt (surface map)**: mỗi trang
+một dòng ghi điểm nhấn của trang trên nền trắng (panel đậm, ảnh quy trình,
+icon, panel nhạt tiết chế), dạng chart hoặc bảng, và ảnh/icon nào gánh phần
+trực quan. Đây không phải thủ tục: một deck chỉ được lên kế hoạch theo bố cục
+và kiểu chart gần như luôn kết thúc thành hàng chục trang chỉ có chart và chữ,
+vì không ai từng quyết định hình nào sẽ gánh từng trang.
+Nhìn bản đồ bề mặt trước khi vẽ cũng là lúc duy nhất sửa được một chuỗi năm
+trang nhạt bằng cách dời trang ảnh/panel đậm, thay vì tô màu cứu hộ về sau.
 
 ### Bước 3 — Tám câu hỏi trước mỗi slide
 
@@ -230,38 +234,81 @@ màu chỉ vì trang trông nhạt.
 | Trung tính, đối thủ, thị trường, danh định | Xám hoặc màu lạnh trung tính, khác hẳn màu doanh nghiệp |
 | Dự phóng, ước tính, chưa chắc chắn | **Gạch chéo hoặc nét đứt**, cộng màu nhấn ấm. Quy ước này giữ ở mọi báo cáo |
 | Nguyên liệu, dự án đầu tư | Màu vật liệu của ngành |
-| Nền cụm | Bản rất nhạt của từng màu ngữ nghĩa, thay trắng trơn |
+| Panel cụm | Bản rất nhạt của từng màu ngữ nghĩa, tiết chế trên nền trắng |
 
 Hướng palette khởi đầu theo ngành nằm trong từng Sector Profile. Khi người
 dùng nói vài trang trông nhạt, sửa đúng những trang đó bằng màu có vai trò;
 không áp hệ màu mới cho cả deck nếu họ chỉ xin sửa vài trang.
 
-### Nền và phân cấp thị giác
+### Nền trắng sạch — màu nằm ở panel, ảnh, chart và icon
 
-1. Bắt đầu từ nền trắng cho trang phân tích. Tạo điểm nhìn bằng số, biểu đồ hoặc ảnh.
-2. Dùng màu nhạt cục bộ cho vùng dự phóng, giới hạn mô hình hoặc nhóm dữ liệu.
-3. Bỏ bóng, viền và thẻ lồng nhau nếu chỉ cần căn hàng để thấy quan hệ.
+Chuẩn này thay chuẩn nền màu theo chương trước đó, sau khi người dùng xem
+bản nền màu thật và nói màu background trông rối, để nguyên trắng đi nhưng
+thêm icon và ảnh quy trình kiểu đang làm gì thì hay hơn. Bài học không phải
+"trắng là đẹp" mà là: nền màu phủ kín trang tranh sự chú ý với bằng chứng,
+còn trang trắng chỉ nhạt khi không có hình và điểm nhấn thật. Cách sửa trang
+nhạt là thêm ảnh đúng bước, icon, panel số neo hoặc chart tốt hơn — không sơn
+lại nền.
+
+| Bề mặt | Vai trò | Dùng ở đâu |
+|---|---|---|
+| **Trắng sạch** | Nền của toàn bộ thân báo cáo; cho ảnh, chart và panel nổi lên | Mọi trang nội dung, tài chính, định giá, phụ lục |
+| **Panel nhạt tiết chế** (bản 8–16% của màu ngữ nghĩa) | Nhóm một cụm bằng chứng hoặc KPI mà không cần viền dày | Cụm KPI, ô ma trận, thẻ bước; không phủ kín trang |
+| **Panel đậm** màu doanh nghiệp | Neo thị giác: số quyết định, kết luận, phía "cái giá phải gánh" | Cột số neo, dải ý nghĩa chọn lọc, hộp công bố |
+| **Ảnh tràn / bề mặt đậm** | Chỉ nơi cảm xúc và luận điểm cần sức nặng | Bìa ảnh tràn, trang luận điểm đầu tư; thân báo cáo không mượn lại |
+| **Đầu trang mảnh** | Định hướng chương mà không sơn đỉnh trang | Tam giác hoặc dấu nhấn nhỏ, tên chương, mã/số trang, một kẻ mảnh |
+
+Quy tắc dùng hệ này:
+
+1. **Mỗi trang nội dung có điểm nhấn thật**, đo bằng diện tích đậm và màu bão
+   hòa chứ không bằng tỷ lệ trắng: ảnh quy trình, panel đậm, chart có cấu
+   trúc màu, heatmap, sơ đồ luồng, thang ngưỡng. Trang trắng nhiều mà ảnh và
+   số neo rõ thì đạt; trang gần như không có màu bão hòa hay vùng đậm nào thì
+   thiếu điểm nhấn, và cách sửa là thêm hình/panel, không đổi nền.
+2. **Icon nét mảnh vẽ bằng code đi cạnh thông tin.** Một thư viện icon dùng
+   chung (nhà máy, tàu, bể, ống, xe, lịch, tiền, khiên, bánh răng, khảo sát,
+   cẩu, phòng thí nghiệm...) đặt cạnh KPI, bước timeline, tiêu đề panel và chỉ
+   tiêu theo dõi. Icon suy từ nhãn khi nhãn rõ, truyền thẳng tên icon khi trang
+   biết vật thể. Icon thay chip trang trí, không cộng thêm lên trên chip.
+3. **Ảnh quy trình phải đúng bước đang diễn ra.** Chuỗi dự án đi theo bước thật
+   (ví dụ san lấp → khảo sát → thi công), mỗi ảnh mang nhãn trạng thái ngay
+   trên ảnh (đã làm / đang làm / minh họa tương lai). Ảnh tương lai ghi
+   "minh họa tương lai" tại ảnh và không bao giờ đứng cạnh số tiến độ như bằng
+   chứng hiện trạng. Không ảnh trang trí chung chung, một asset tối đa hai lần,
+   ghi minh họa nguyên lý một lần mỗi trang khi cần.
 4. **Tương phản kiểm bằng số.** Chữ thân, nhãn, chú thích, ô bảng và dòng
-   nguồn trên mọi bề mặt đạt tối thiểu 4,5:1; chỉ tiêu đề đậm và KPI lớn được
-   xuống 3:1, và đó là sàn chứ không phải mục tiêu. Văn bản chính trên nền
-   sáng là charcoal/xám đậm của palette; chữ trên panel đậm dùng kem/trắng
-   ngà, không dùng trắng thuần chói. Chữ xám nhạt trên kem gần như luôn trượt
-   chuẩn này, nên màu chữ phụ phải được chọn theo bề mặt chứ không dùng một
-   xám cho mọi nền, và mỗi màu nhấn cần bản đậm riêng để viết chữ nhỏ. Đỏ chỉ
-   cho rủi ro, suy giảm, thiếu hụt và số âm. Chữ trên ảnh kiểm ở điểm sáng
-   nhất dưới chữ, theo `visual-brief-va-bia.md`; bảng đầy đủ theo bề mặt nằm
-   ở `references/format-chung-linh-hoat.md`.
-5. **Màu bề mặt vẫn theo vai trò ngữ nghĩa.** Ô rủi ro nhạt đỏ trầm, ô dự
-   phóng ấm, ô đối thủ lạnh trung tính. Tô panel chỉ để trang đỡ nhạt mà màu
-   không nói gì là lỗi ngang với để trắng.
-6. **Bề mặt neo không có nghĩa là dải kết luận đậm ở mọi trang.** Luật cũ vẫn
-   giữ: khối kết luận đậm cuối trang tối đa khoảng một phần ba số trang, và
-   thanh tiêu đề đậm không đặt trên mọi panel. Neo có thể là ảnh tràn mép, cột
-   số neo đậm, heatmap thang màu, sơ đồ luồng hay dải chương kèm panel; nếu
-   mọi trang đều neo bằng cùng một dải đậm ở chân, deck chỉ đổi khuôn trắng
-   lấy khuôn đậm.
+   nguồn đạt tối thiểu 4,5:1; chỉ tiêu đề đậm và KPI lớn được xuống 3:1. Văn
+   bản chính trên trắng là charcoal/xám đậm, chữ phụ xám đậm chứ không xám
+   nhạt; chữ trên panel đậm dùng kem/trắng ngà. Đỏ chỉ cho rủi ro, suy giảm,
+   thiếu hụt và số âm.
+5. **Màu panel vẫn theo vai trò ngữ nghĩa.** Ô rủi ro nhạt đỏ trầm, ô dự phóng
+   ấm, ô đối thủ lạnh trung tính. Tô panel chỉ để trang đỡ nhạt mà màu không
+   nói gì là lỗi ngang với để trang không điểm nhấn.
+6. **Điểm nhấn không có nghĩa là dải kết luận đậm ở mọi trang.** Khối kết luận
+   đậm cuối trang tối đa khoảng một phần ba số trang; neo có thể là ảnh, cột số
+   đậm, heatmap hay sơ đồ luồng.
 
-Đối chiếu điểm nhìn và độ đọc theo `references/qa-checklist.md`.
+Phép đo điểm nhấn và cổng chặn chữ nằm ở `references/qa-checklist.md`.
+
+### Cổng chặn chữ — QA không cho xuất PDF khi còn lỗi chữ
+
+Lỗi chữ là lỗi chặn, không phải cảnh báo đọc cho biết. Hàm vẽ chữ đo thật và
+ghi lỗi cứng trong cả ba trường hợp: đoạn văn vượt hộp, một dòng bị hàm clip
+cắt cụt, và ô bảng tràn. Cắt âm thầm bằng dấu ba chấm bị cấm ở tầng hàm, vì
+chính hàm clip một dòng từng cho lọt hàng loạt nhãn cụt qua QA. Chồng chữ,
+tràn khỏi trang và chữ dưới sàn typography cũng là lỗi chặn. Khi còn bất kỳ
+lỗi nào, pipeline ghi ảnh trang và báo cáo QA để sửa, xóa PDF cũ cùng tên rồi
+ném lỗi rõ; PDF chỉ tồn tại khi có 0 lỗi chặn.
+
+Cách sửa hợp lệ, theo thứ tự: biên tập ngắn lại mà giữ ý và số, tăng vùng chữ
+(ảnh nhường đất sau khi đo chữ thật), giảm số ý, rồi chia trang — số trang
+được phép tăng. Không bao giờ thu nhỏ chữ dưới sàn để ép khung, và giới hạn mô
+hình hay số liệu quan trọng không được cắt mất; hàm chọn câu vừa hộp phải ưu
+tiên câu chứa giới hạn và con số, đồng thời chỉ giữ câu nguyên vẹn. Bảng xuống
+dòng thật trong ô, hàng cao theo nội dung đo được; khi cần vừa khung thì chỉ
+thu khoảng đệm, không thu chữ. Chân trang được phép hai dòng thay vì một dòng
+cụt. Nhãn trong sơ đồ nhỏ chỉ xuất hiện khi hộp đủ cao cho nó ở cỡ sàn — nhãn
+bị hình đè còn tệ hơn không nhãn.
 
 ### Typography và tiêu đề
 
@@ -507,8 +554,13 @@ tiết ở cùng mục trong `references/loai-slide-A-M.md`.
 6. **QA cả deck bằng contact sheet, kèm đo bề mặt bằng code.** Đây là cách
    duy nhất thấy được khuôn lặp lại, nhịp mật độ phẳng và ảnh biến mất sau
    trang mười. Nếu hơn một phần ba số trang dùng cùng một bố cục, quay lại
-   bước 3 cho những trang dữ liệu không đòi bố cục đó. Xem từng trang ở 1280 px. Đối chiếu tiêu đề, bằng chứng chính và giới hạn
-   theo `references/qa-checklist.md`. Tỷ lệ trắng chỉ có giá trị mô tả.
+   bước 3 cho những trang dữ liệu không đòi bố cục đó. Đồng thời in bảng đo
+   cho từng trang — tỷ lệ trắng, tỷ lệ nhạt, diện tích neo — và đối chiếu
+   phép đo trong `references/qa-checklist.md`: nền trắng là chuẩn nên tỷ lệ
+   trắng không còn là lỗi; thứ bị bắt là trang thiếu điểm nhấn thật (gần như
+   không có vùng đậm hay màu bão hòa) và chuỗi trang như vậy. Số đo không thay
+   mắt, nhưng nó bắt đúng thứ mắt quen dần sau trang thứ mười: phần sau của
+   deck mất dần hình.
 7. **Gắn thẳng vào PPTX/PDF**, giữ nguyên trang còn lại ở chất lượng gốc, không
    ghi đè file người dùng gửi, lưu bản sao trước đợt sửa lớn. Thêm/bớt slide
    thì dựng lại mục lục từ tiêu đề thật.

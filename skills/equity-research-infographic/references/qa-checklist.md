@@ -21,7 +21,9 @@ thích. Câu hỏi nào trả lời "không" cũng phải sửa được bằng 
    ảnh tạo không?
 5. **Màu đúng ngữ nghĩa chưa, và bề mặt đã được chọn chưa?** Đỏ chỉ ở rủi ro và
    suy giảm; màu nhấn chỉ ở catalyst/dự án; đối thủ và thị trường trung tính;
-   không màu nào xuất hiện chỉ vì trang trông nhạt. Thu nhỏ trang còn 1280 px. Người đọc có nhận ra biến số chính, kỳ và đơn vị?
+   không màu nào xuất hiện chỉ vì trang trông nhạt. Đồng thời: trang có bề
+   mặt neo từ khoảng 12% diện tích trở lên không, hay nó là trắng phẳng với
+   chart lơ lửng? Trắng phải có lý do đã ghi trong bản đồ bề mặt.
 6. **Có khoảng trắng không chức năng không?** Vùng trống liền mạch nào vượt
    khoảng 6% diện tích nội dung, dải ngang trống nào cao hơn khoảng 120 px,
    padding hay gutter nào vượt chuẩn mà không có lý do gọi tên được
@@ -135,15 +137,58 @@ chung ở trên.
       trung tâm. Chữ không dưới chuẩn; chật thì đã cắt bước, cắt ý hoặc tách
       trang chứ không thu nhỏ.
 
-## Kiểm tra phân cấp và diện tích
+## Cổng chặn chữ — lỗi chữ chặn xuất PDF
 
-- Đọc ở 1280×720. Đọc được tiêu đề, đơn vị, nhãn và cảnh báo quan trọng ngay trên trang.
-- Thử bỏ nền màu và khung. Nếu nhóm dữ liệu vẫn rõ, giữ nền trắng.
-- Kiểm tra vùng trống từ vị trí chữ và hình. Tô nền không làm tăng lượng thông tin.
-- Đối chiếu ảnh với đối tượng, giai đoạn và nguồn. Ảnh GPT phải có nhãn minh họa.
-- Với SVG, kiểm tra chữ chọn được và các nhãn không bị cắt khi đổi font.
+Đây là cổng cứng, không phải cảnh báo. Pipeline phải ném lỗi và không xuất PDF
+khi còn bất kỳ lỗi nào trong bốn loại: **chữ bị cắt** (đoạn vượt hộp, một dòng
+bị hàm clip cắt cụt, ô bảng tràn, câu bị thay bằng dấu ba chấm), **chồng chữ**
+(gồm chồng chân trang), **tràn khỏi trang**, và **chữ dưới sàn typography**.
+Hàm vẽ chữ đo thật và ghi lỗi ở cả ba tầng đoạn/dòng/ô bảng, vì hàm clip một
+dòng cắt âm thầm chính là chỗ từng cho lọt hàng loạt nhãn cụt. Khi cổng trượt,
+pipeline vẫn ghi ảnh trang và báo cáo QA để sửa, đồng thời xóa PDF cũ cùng tên
+để không ai nhặt nhầm bản cũ tưởng là bản mới.
 
-### Kiểm tra biểu đồ và bảng
+Cách sửa hợp lệ: biên tập ngắn lại mà giữ ý và số, tăng vùng chữ (ảnh nhường
+đất sau khi đo chữ thật), giảm số ý, hoặc chia trang. Không thu nhỏ chữ dưới
+sàn, không cắt mất giới hạn mô hình hay số quan trọng; hàm chọn câu vừa hộp chỉ
+giữ câu nguyên vẹn và ưu tiên câu chứa giới hạn/con số. Bảng xuống dòng thật
+trong ô và chỉ thu khoảng đệm khi cần vừa khung. Chân trang tối đa hai dòng.
+
+- [ ] Báo cáo QA ghi rõ 0 lỗi cắt/chồng/tràn/dưới sàn, và PDF chỉ tồn tại sau
+      khi cổng đạt.
+- [ ] Không câu nào kết thúc bằng dấu ba chấm thay cho phần bị cắt; không nhãn
+      sơ đồ nào bị hình đè lên (hộp nhỏ thì bỏ nhãn, tiêu đề thẻ đã gọi tên).
+
+## Đo điểm nhấn bằng code — nền trắng là chuẩn
+
+Thân báo cáo trắng sạch là quyết định đã chốt sau khi nền màu theo chương bị
+chê rối trên bản thật. Vì vậy tỷ lệ trắng không còn là lỗi, và ngưỡng trắng cũ
+đã bị gỡ. Thứ QA phải bắt là trang trắng mà **không có điểm nhấn thật**: gần
+như không vùng đậm, không màu bão hòa, không ảnh, chỉ chart xám và chữ. Cách
+sửa trang như vậy luôn là thêm ảnh quy trình đúng bước, icon, panel số neo hoặc
+chart có cấu trúc màu — không bao giờ sơn lại nền.
+
+Đo trên PNG cuối, in bảng cho mọi trang: tỷ lệ trắng/nhạt (để tham khảo), tỷ lệ
+đậm, tỷ lệ màu bão hòa, và chữ nhỏ nhất ở 1920/1280. Trang nội dung có màu bão
+hòa và vùng đậm đều rất thấp thì gắn cờ "thiếu điểm nhấn" kèm hướng sửa; trang
+phụ lục nguồn và bảng tra cứu được phép khô nếu đã ghi lý do. Chuỗi nhiều trang
+thiếu điểm nhấn liên tiếp là lỗi nhịp của cả chương, kể cả khi từng trang riêng
+lẻ trông sạch.
+
+- [ ] Mọi trang nội dung chỉ được điểm nhìn đầu tiên ở thumbnail: ảnh, số neo
+      đậm, thang màu hay sơ đồ luồng.
+- [ ] Icon nét mảnh có mặt cạnh KPI, bước timeline và chỉ tiêu theo dõi; icon
+      đúng vật thể, không phải trang trí ngẫu nhiên.
+- [ ] Ảnh quy trình đúng bước và đúng trạng thái, nhãn trạng thái nằm ngay trên
+      ảnh; ảnh tương lai ghi "minh họa tương lai" và không đứng cạnh số tiến độ.
+      Một asset tối đa hai lần, minh họa nguyên lý ghi một lần mỗi trang.
+- [ ] Bìa và trang luận điểm là hai bề mặt đậm duy nhất; đầu trang thân báo cáo
+      chỉ có dấu nhấn nhỏ và kẻ mảnh, không dải đậm phủ đỉnh.
+
+### Kiểm chart khối phẳng và bảng lưới đều
+
+Số đo bề mặt không bắt được mọi lỗi: một heatmap xám nâu lớn dễ dàng đạt
+phép đo điểm nhấn mà vẫn không mã hóa gì bằng màu. Vì vậy kiểm thêm, từng hình:
 
 - [ ] Không chart nào có hai trong bốn dấu hiệu "khối phẳng chưa đạt" trong
       `loai-slide-A-M.md`. Đặc biệt soi sơ đồ cân đối, cột lịch sử và football
@@ -169,7 +214,11 @@ chung ở trên.
 
 Đây là bước bắt buộc, và nó diễn ra **trước khi xuất**, không phải sau khi đã
 gắn PDF. Render toàn bộ trang, ghép contact sheet, nhìn cả deck trong một
-khung hình. Đánh dấu chuỗi trang lặp bố cục hoặc mất điểm nhấn.
+khung hình, rồi đặt bảng đo W/P/A cạnh contact sheet đó. Lỗi khuôn lặp lại và
+lỗi cả deck trôi về trắng đều không nhìn thấy được khi xem từng trang, vì từng
+trang riêng lẻ đều sạch. Ở khổ contact sheet, câu hỏi đầu tiên rất đơn giản:
+deck này có màu và có hình suốt từ đầu tới cuối không, hay nó nhạt dần sau
+phần giới thiệu?
 
 - [ ] **Hơn một phần ba số trang dùng cùng một bố cục?** Nếu có, quay lại tám câu
       hỏi cho những trang mà dữ liệu không đòi bố cục đó. Hai panel bằng nhau
@@ -181,7 +230,10 @@ khung hình. Đánh dấu chuỗi trang lặp bố cục hoặc mất điểm nh
 - [ ] Trang không có ảnh: nó có vật thể nào đứng sau con số không, và nếu có thì vì sao vật thể đó không có mặt?
 - [ ] Nhịp mật độ có nghỉ không: phân chương, trang editorial, trang hình dẫn
       xen giữa các cụm phân tích dày?
-- [ ] Trang nào có vùng trống lớn trong khi nhãn nhỏ hoặc chạm nhau? Phân bổ lại trước khi xuất.
+- [ ] Cổng chặn chữ đạt 0 lỗi chưa, và bảng đo điểm nhấn có trang nội dung nào
+      gần như không vùng đậm/màu bão hòa không? Trang bị gắn cờ phải thêm ảnh,
+      icon, panel số neo hoặc chart có cấu trúc màu, hoặc ghi lý do khô hợp lệ;
+      không sửa bằng cách sơn nền.
 - [ ] Nhìn contact sheet ở khổ nhỏ: chart nào thành khối đen hoặc khối xám
       không phân biệt được, bảng nào thành vệt xám đều? Những trang đó sửa
       trước khi xuất, kể cả khi số đo của chúng đạt.

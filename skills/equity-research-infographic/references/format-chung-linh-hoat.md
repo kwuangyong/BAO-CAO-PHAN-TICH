@@ -95,12 +95,12 @@ Quy tắc đi kèm thang:
 ## 3. Tương phản theo bề mặt
 
 Màu chữ được chọn **theo bề mặt nó ngồi trên**, không dùng một xám cho mọi
-nền. Hệ bề mặt (kem, màu ngành nhạt, panel đậm, ảnh, trắng cho trang phân tích và bảng) nằm
+nền. Hệ bề mặt (trắng sạch cho thân báo cáo, panel nhạt tiết chế, panel đậm, ảnh) nằm
 ở SKILL.md mục 5; bảng dưới đây gắn chữ vào từng bề mặt đó.
 
 | Bề mặt | Văn bản chính | Văn bản phụ | Cấm |
 |---|---|---|---|
-| Kem / màu ngành nhạt / trắng | Charcoal hoặc xám đậm của palette (không đen thuần, không màu chủ đạo cho đoạn dài) | Xám đậm ấm/lạnh cùng họ bề mặt, vẫn đạt 4,5:1 | Xám nhạt kiểu (130,144,138) — chỉ khoảng 3:1 trên kem; màu nhấn sáng cho chữ nhỏ |
+| Trắng / panel nhạt | Charcoal hoặc xám đậm của palette (không đen thuần, không màu chủ đạo cho đoạn dài) | Xám đậm ấm/lạnh cùng họ bề mặt, vẫn đạt 4,5:1 | Xám nhạt kiểu (130,144,138) — chỉ khoảng 3:1 trên kem; màu nhấn sáng cho chữ nhỏ |
 | Panel đậm | Kem/trắng ngà của palette | Bản nhạt của kem, kiểm 4,5:1 trên đúng màu panel | Trắng thuần chói, màu nhấn ấm cho đoạn văn, xám trung tính |
 | Ảnh có scrim | Kem sáng trên scrim đủ đậm | Chỉ khi vùng chữ đã chốt trong Visual Brief | Bóng đổ chữ để cứu vùng sáng, hộp trắng mờ |
 | Ô heatmap / khối chart | Đổi sáng–tối theo độ sáng của ô | — | Một màu chữ cho cả thang |
@@ -258,7 +258,8 @@ Code vẽ ghi lại hộp chữ (template: truyền `role=` cho `para`, hoặc g
   chữ khác; chữ giao chữ gần như luôn là lỗi.
 - **Tương phản:** `contrast_ratio(màu chữ, màu bề mặt)` cho từng cặp đã biết;
   chữ trên ảnh kiểm ở điểm sáng nhất dưới chữ theo `visual-brief-va-bia.md`.
-- **Khoảng trống** đo theo hộp bố cục. Kiểm tra xem có thể mở rộng chữ hoặc đồ thị vào đó không.
+- **Đất chết và bề mặt:** tỷ lệ trắng/nhạt/neo W/P/A theo `qa-checklist.md`,
+  cộng vùng trống liền mạch lớn nhất suy từ hộp bố cục khi code có ghi hộp.
 - **Thang chart:** trục không xa dữ liệu quá khoảng 15% mỗi phía; hai đại
   lượng lệch nhau hơn khoảng tám lần không chung thang; thanh từ 0.
 - **Ngân sách từ:** đếm từ phần phân tích theo vai trò đã ghi, so với bảng ở
@@ -285,7 +286,7 @@ trang ở khoảng cách đọc laptop bình thường:
    tách rõ khỏi dòng trên. Vỡ dấu ở 1280 thường là chiều cao dòng chật, không
    phải font hỏng.
 
-Ghi kết quả QA hai khổ vào báo cáo xuất deck cùng kết quả kiểm tra bố cục. "Đã xem 1920"
+Ghi kết quả QA hai khổ vào báo cáo xuất deck cùng bảng W/P/A. "Đã xem 1920"
 không thay cho 1280, vì phần lớn lỗi nhãn chỉ lộ ở khổ nhỏ.
 
 ## 7. Lỗi thường gặp và cách sửa đúng
@@ -338,8 +339,42 @@ cho khối có chữ trong.
 - `loai-slide-A-M.md` quyết định hình và bố cục từng loại; ngân sách ở đây chỉ
   là khoảng kiểm tra cho các bố cục đó.
 - `qa-checklist.md` là nơi chạy QA; ngưỡng chữ, hai độ phân giải và đất chết
-  trong file này được kiểm ở đó cùng Financial QA.
+  trong file này được kiểm ở đó cùng W/P/A và Financial QA.
 - `templates/report_common.py` chứa hằng số `TYPE`, `TYPE_FLOOR`, `SPACE`,
   màu chữ theo bề mặt, `contrast_ratio` và ghi hộp chữ cho QA tự động. Sửa
   palette theo báo cáo thì giữ nguyên thang và kiểm lại tương phản của palette
   mới trước trang đầu tiên.
+
+## Bổ sung 21/12/2026 — sau bản thử BSR v6
+
+- **Cỡ chữ có mục tiêu, không chỉ có sàn.** Sàn chỉ chặn trường hợp tệ nhất; trang
+  chạm sàn khắp nơi vẫn khó đọc. Thân phân tích nhắm 16px trở lên ở 1280×720, nhãn
+  giá trị biểu đồ quanh 14px ở những trang cho phép. Nơi không đạt được thì ghi rõ
+  trong QA kèm lý do mật độ, không lặng lẽ hạ chuẩn và không cắt giả định, lịch sử
+  hay giới hạn mô hình để lấy chỗ. Với doanh nghiệp chu kỳ, năm đáy và năm đỉnh là
+  bằng chứng, không phải phần đệm có thể bỏ.
+- **Năm dở dang giữ vị trí trống trên trục.** Nhảy thẳng từ năm đầy đủ gần nhất sang
+  năm dự phóng đầu tiên làm hai cột kề nhau trông cách nhau một năm. Để ô trống có
+  viền đứt và ghi số lũy kế đã công bố; không vẽ cột cùng thang khi số dở dang đã
+  vượt mọi năm đầy đủ, vì cột đó ngụ ý một so sánh cùng kỳ không tồn tại.
+- **Quy trình vật chất ưu tiên một tranh liền mạch** khi tạo được asset đúng cơ chế,
+  đánh số trên tranh và chú thích bên dưới. Tranh liền mạch thường nén khoảng cách
+  thật, nên phải ghi rõ nó là sơ đồ nguyên lý chứ không phải bản đồ, và hạng mục
+  chưa dựng xong không được vẽ như đã tồn tại.
+- **Bỏ bóng và thẻ lồng không mang thông tin.** Phân nhóm do khoảng cách, một
+  viền nhẹ và panel nhạt tiết chế đảm nhiệm. Thân báo cáo giữ nền trắng sạch:
+  nền màu theo chương đã được thử thật và người dùng chê rối, nên màu chuyển
+  hẳn vào panel, chart, ảnh quy trình và icon nét mảnh. QA không còn đánh rớt
+  theo tỷ lệ trắng mà bắt trang thiếu điểm nhấn thật, kèm đọc thật ở 1920 và
+  1280. Bìa ảnh tràn và trang luận điểm là hai chỗ duy nhất được giữ bề mặt đậm.
+- **Cột dự phóng gạch chéo ở mọi biểu đồ**, kèm nhãn F và vạch đứt, để đọc được cả
+  khi in đen trắng. Cột lịch sử có điểm nhấn ở kỳ gần nhất, phần còn lại trầm hơn.
+- **Brief bìa chừa vùng chữ ngay từ đầu**: khoảng một nửa khung tối và yên, chủ thể
+  ở nửa còn lại, chữ do code đặt vào sau. Không tạo ảnh đẹp rồi mới tìm chỗ cho
+  tiêu đề.
+- **Vector text là hướng dài hạn, không phải lời hứa của bản hiện tại.** Khi pipeline
+  còn raster thì nói thẳng; trang mẫu SVG dùng để chứng minh khả thi và để giữ
+  nguyên tắc chữ, trục, bảng là vector còn ảnh chỉ là raster.
+- **Nguồn không được trỏ vòng tròn** về chính báo cáo hay bản trước của nó. Tổng mức
+  đầu tư một dự án phải gọi đúng tên và đi kèm lịch giải ngân nếu có; nó không phải
+  khoản tiền còn phải chi của một năm.

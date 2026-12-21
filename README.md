@@ -51,8 +51,10 @@ Quy trình mà skill ép agent đi qua:
    khoảng trắng chết rồi biên tập hoặc chia trang thay vì thu nhỏ chữ ép khung.
    Đây là chuẩn đọc và chất lượng chung, không phải template: ngành và loại
    slide vẫn quyết định bố cục, màu và hình.
-8. **Design QA + Financial QA** ở 1920 và 1280 px. Kiểm tra thứ tự đọc,
-   độ tương phản, nhãn, thời kỳ và giới hạn mô hình. Tỷ lệ trắng không quyết định đạt hay trượt.
+8. **Design QA + Financial QA** ở 1920 và 1280 px. Nền trắng sạch là chuẩn của
+   thân báo cáo — màu nằm ở panel, ảnh quy trình, chart và icon nét mảnh, nên
+   QA đo điểm nhấn thay vì đánh rớt tỷ lệ trắng. Cổng chặn chữ là điều kiện
+   cứng: PDF chỉ tồn tại khi có 0 lỗi cắt/chồng/tràn/dưới sàn cỡ chữ.
 
 Thứ không đổi ở mọi ngành là kỷ luật số liệu và kỹ thuật vẽ: số thật, tọa độ
 bằng code, dự phóng gạch chéo, ảnh AI chỉ làm asset rời không chữ, kiểm tra tận
@@ -67,16 +69,19 @@ skills/equity-research-infographic/
   references/loai-slide-A-M.md        13 loại slide và các loại phụ
   references/mau-truc-quan-anh-va-luan-diem.md  ảnh + chuỗi đọc + dải ý nghĩa, 5 mẫu
   references/visual-brief-va-bia.md   kỹ thuật hòa bìa, Visual Brief, kỷ luật ảnh
+  references/visuals-by-business.md   chọn hình/icon theo mô hình kinh doanh và câu hỏi trang
+  references/editorial-v6.md          hướng editorial thử nghiệm, mẫu cột SVG vector
   references/format-chung-linh-hoat.md thang chữ, tương phản, ngân sách trang, QA 1920/1280
   references/qa-checklist.md          12 câu hỏi QA, Financial QA, QA cả deck
   references/brief-mau.md             mẫu brief báo cáo / từng trang / ảnh
-  templates/report_common.py          design system dùng chung, gồm hàm bìa
+  templates/report_common.py          design system dùng chung, gồm hàm bìa và cổng chặn chữ
+  templates/editorial.py              hai chuỗi cột SVG vector 2-7 kỳ
 ```
 
 ## Bản mẫu
 
 - [`examples/bsr-bao-cao-tu-dong/`](examples/bsr-bao-cao-tu-dong/) — báo cáo
-  tự động từ một mã cổ phiếu (BSR, dữ liệu công khai tới 21/12/2026), bản v5
+  tự động từ một mã cổ phiếu (BSR, dữ liệu công khai tới 21/12/2026), bản v7
   31 trang theo format chung linh hoạt và QA ở 1920×1080 cùng 1280×720: mười ba
   trang tiêu biểu hiển thị trực tiếp, mô hình CSV giữ công thức, và ghi chú
   nguồn kèm giới hạn, gồm DCF chưa trừ capex nâng cấp. Đây là bản trình diễn hệ
