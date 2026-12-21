@@ -393,3 +393,10 @@ Xếp loại xong thì nhìn cả danh sách: có trang nghỉ nào không, ản
 hiện sau phần giới thiệu không, bao nhiêu trang H liên tiếp dùng cùng tỷ lệ
 chia? Ngưỡng phân bố nằm ở `qa-checklist.md` và là số, không phải lời khuyên: không quá 3 trang nội dung liên tiếp thiếu hình mang thông tin, ít nhất 40% trang nội dung có hình, mỗi chương từ 4 trang có ít nhất một, một asset tối đa hai lần. Vật thể của từng loại: H có cơ chế vật chất đứng sau biến động và chú thích sự kiện trên đường giá; K có tồn kho, sản phẩm, xây dựng dở dang, bảo dưỡng và nhu cầu cạnh tranh cùng một khoản tiền; M có hạng mục của từng thẻ rủi ro vật chất, còn rủi ro pháp lý giữ chữ kèm thanh ngưỡng; L thường không có, vì kịch bản khác nhau ở biên và WACC chứ không khác ở hình dạng nhà máy — sơ đồ trong/ngoài mô hình là hình đúng của loại này, không phải ảnh nhà máy hoàn thành.
 cho trang đầu tiên cần hình.
+
+## Phần đầu bắt buộc có hai trang riêng: tóm tắt và luận điểm đầu tư
+
+1. **Tóm tắt nội dung/khuyến nghị** là tổng hợp nắm trong 30 giây: quan điểm, KPI, định giá, quá trình hoặc trạng thái doanh nghiệp.
+2. **Luận điểm đầu tư** là lập luận ngay sau đó: vì sao cổ phiếu đáng quan tâm hoặc chưa, 3–4 trụ luận điểm mỗi trụ có bằng chứng số và cơ chế, điều thị trường đang định giá sai hoặc chưa phản ánh, catalyst và mốc kiểm chứng, cùng điều kiện làm luận điểm sai.
+
+Trang luận điểm không lặp KPI của tóm tắt dưới dạng khác. Khi pipeline không có khuyến nghị của chuyên gia, luận điểm phải nói rõ giới hạn mô hình và đi kèm điều kiện kiểm chứng/sai thay vì tự đưa mua/bán. Thiếu dữ liệu có nguồn cho luận điểm thì ghi lý do bỏ trang, không bịa lập luận từ KPI.
