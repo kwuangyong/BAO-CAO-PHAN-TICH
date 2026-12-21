@@ -29,6 +29,7 @@ cục của nó sang ngành khác.
 | Lúc nào | Đọc |
 |---|---|
 | Bắt đầu bất kỳ báo cáo nào | File này, rồi `references/sector-profiles.md` để xây Sector Profile |
+| Mọi báo cáo, trước trang đầu tiên và khi trang chật/khó đọc | `references/format-chung-linh-hoat.md` — thang typography theo vai trò, tương phản theo bề mặt, ngân sách diện tích/từ, QA 1920×1080 và 1280×720. Đây là chuẩn đọc chung, không phải template bố cục |
 | Lên Slide Plan, hoặc bí hình cho một trang | `references/loai-slide-A-M.md` — 13 loại slide và các loại phụ |
 | Trang về tài sản, cấu trúc, quy trình, vị thế; hoặc người dùng xin "vừa có hình, có quy trình đọc, có giải thích logic ảnh hưởng" | `references/mau-truc-quan-anh-va-luan-diem.md` — hợp đồng ba lớp và năm mẫu dùng lại được |
 | Làm bìa, hoặc đặt bất kỳ ảnh nào | `references/visual-brief-va-bia.md` — kỹ thuật hòa ảnh vào nền, Visual Brief |
@@ -138,6 +139,15 @@ cả deck: palette và vai trò màu, typography, hệ ảnh và Visual Brief ch
 định. Hai kế hoạch này ngắn thôi, nhưng chúng phải tồn tại trước trang đầu
 tiên — nếu không, deck sẽ trôi về một khuôn duy nhất sau trang thứ năm.
 
+Visual Design Plan phải có thêm **bản đồ bề mặt (surface map)**: mỗi trang
+một dòng ghi nền trang, bề mặt neo (panel đậm, ảnh tràn, dải chương, panel
+kem/màu ngành nhạt), dạng chart hoặc bảng, và lý do nếu trang đó cố ý giữ
+trắng. Đây không phải thủ tục: một deck chỉ được lên kế hoạch theo bố cục và
+kiểu chart gần như luôn kết thúc thành hàng chục trang trắng phẳng có vài
+khối màu lơ lửng, vì không ai từng quyết định bề mặt nào sẽ gánh từng trang.
+Nhìn bản đồ bề mặt trước khi vẽ cũng là lúc duy nhất sửa được một chuỗi năm
+trang nhạt bằng cách dời trang ảnh/panel đậm, thay vì tô màu cứu hộ về sau.
+
 ### Bước 3 — Tám câu hỏi trước mỗi slide
 
 Trả lời thật, ghi vào comment đầu script của trang đó nếu cần:
@@ -228,14 +238,81 @@ Hướng palette khởi đầu theo ngành nằm trong từng Sector Profile. Kh
 dùng nói vài trang trông nhạt, sửa đúng những trang đó bằng màu có vai trò;
 không áp hệ màu mới cho cả deck nếu họ chỉ xin sửa vài trang.
 
+### Nền trang được thiết kế theo vai trò — trắng phẳng không phải mặc định
+
+Trang trắng với biểu đồ đặt lên trên không phải "sạch"; nó là trang chưa được
+thiết kế bề mặt. Một vòng phê bình thật đã gọi đúng tên lỗi này — trắng
+nhiều tới mức hình ảnh không được tối ưu, cả deck nhạt nhòa, chart thành khối
+phẳng và bảng không hợp nội dung — trên những trang mà từng trang riêng lẻ
+đều sạch, đúng số và qua được QA cũ. Vì vậy mỗi trang phải chọn bề mặt có
+chủ đích trong hệ dưới đây, và "không chọn gì" không còn là một lựa chọn.
+
+| Bề mặt | Vai trò | Dùng ở đâu |
+|---|---|---|
+| **Kem / giấy ấm** suy từ chất liệu ngành | Nền mặc định của thân báo cáo khi ngành có chất liệu ấm; làm ảnh và panel ngồi cùng thế giới | Trang phân tích, tài chính, định giá |
+| **Màu ngành nhạt** (bản 8–16% của màu chủ đạo hoặc màu vật liệu) | Nền trang hoặc nền cụm bằng chứng; tách cụm mà không cần viền | Panel chart, cụm KPI, ô ma trận, chuỗi đọc |
+| **Panel đậm** màu doanh nghiệp | Neo thị giác: kết luận, số quyết định, phía "cái giá phải gánh" | Dải ý nghĩa, cột neo của trang định giá/rủi ro, hộp hợp nhất |
+| **Ảnh tràn tan vào nền** | Trang có đối tượng vật chất; ảnh là một phần của nền, không phải vật dán lên | Bìa, phân chương, tổng quan, dự án, mép trang phân tích có vật thể neo |
+| **Dải chương / ribbon** màu chủ đạo kèm màu nhấn | Định hướng chương và nhịp giữa các cụm | Đầu trang hoặc mép trái, nhất quán một kiểu trong deck |
+| **Trắng** | Chỉ khi mật độ số cần tương phản tối đa, và vẫn phải có hệ nhấn đi kèm | Bảng số dày có chủ đích, phụ lục pháp lý, mục lục |
+
+Quy tắc dùng hệ này:
+
+1. **Mỗi trang nội dung có ít nhất một bề mặt neo** chiếm khoảng 12% diện
+   tích nội dung trở lên: panel đậm, ảnh (kể cả ảnh tràn mép), dải chương
+   kèm panel màu, hoặc một hình định lượng lớn thật sự có cấu trúc (heatmap
+   thang màu, sơ đồ luồng). Hai cột đen trên nền trắng không phải bề mặt neo.
+2. **Trắng là quyết định, phải ghi lý do trong bản đồ bề mặt.** Lý do hợp lệ
+   gần như chỉ có một: bảng số dày mà nền màu sẽ làm giảm khả năng rà soát.
+   "Trang này là trang chart" không phải lý do — chart ngồi tốt hơn trên kem
+   hoặc màu ngành nhạt, vì panel khi đó nói được đâu là bằng chứng, đâu là
+   lời bình.
+3. **Nền nhạt phẳng vẫn nhạt.** Đổi trắng thành kem rồi giữ nguyên khối đen
+   lơ lửng không sửa được gì. Bề mặt phải đi theo cấu trúc lập luận: cụm bằng
+   chứng một bề mặt, lời bình một bề mặt khác, kết luận đậm nhất trang.
+4. **Tương phản kiểm bằng số.** Chữ thân, nhãn, chú thích, ô bảng và dòng
+   nguồn trên mọi bề mặt đạt tối thiểu 4,5:1; chỉ tiêu đề đậm và KPI lớn được
+   xuống 3:1, và đó là sàn chứ không phải mục tiêu. Văn bản chính trên nền
+   sáng là charcoal/xám đậm của palette; chữ trên panel đậm dùng kem/trắng
+   ngà, không dùng trắng thuần chói. Chữ xám nhạt trên kem gần như luôn trượt
+   chuẩn này, nên màu chữ phụ phải được chọn theo bề mặt chứ không dùng một
+   xám cho mọi nền, và mỗi màu nhấn cần bản đậm riêng để viết chữ nhỏ. Đỏ chỉ
+   cho rủi ro, suy giảm, thiếu hụt và số âm. Chữ trên ảnh kiểm ở điểm sáng
+   nhất dưới chữ, theo `visual-brief-va-bia.md`; bảng đầy đủ theo bề mặt nằm
+   ở `references/format-chung-linh-hoat.md`.
+5. **Màu bề mặt vẫn theo vai trò ngữ nghĩa.** Ô rủi ro nhạt đỏ trầm, ô dự
+   phóng ấm, ô đối thủ lạnh trung tính. Tô panel chỉ để trang đỡ nhạt mà màu
+   không nói gì là lỗi ngang với để trắng.
+6. **Bề mặt neo không có nghĩa là dải kết luận đậm ở mọi trang.** Luật cũ vẫn
+   giữ: khối kết luận đậm cuối trang tối đa khoảng một phần ba số trang, và
+   thanh tiêu đề đậm không đặt trên mọi panel. Neo có thể là ảnh tràn mép, cột
+   số neo đậm, heatmap thang màu, sơ đồ luồng hay dải chương kèm panel; nếu
+   mọi trang đều neo bằng cùng một dải đậm ở chân, deck chỉ đổi khuôn trắng
+   lấy khuôn đậm.
+
+Ngưỡng đo được (tỷ lệ trắng của trang và của cả deck, chuỗi trang nhạt) nằm
+ở `references/qa-checklist.md`; cách hòa ảnh vào từng loại bề mặt nằm ở
+`references/visual-brief-va-bia.md`.
+
 ### Typography và tiêu đề
 
 Serif đậm cho tiêu đề nhận định (Source Serif 4 Bold đã kiểm chứng đủ dấu
 tiếng Việt), sans cho nội dung/biểu đồ/KPI (IBM Plex Sans). Báo cáo công nghệ
 có thể bỏ serif; báo cáo vĩ mô thì serif càng nên lớn. Kiểm tra dấu tiếng Việt
-trước khi dùng bất kỳ font nào; glyph "−" thường thiếu nên dùng "-". Trên
-canvas 3840: KPI chính 90–150 px, thân chữ tối thiểu 29, chú thích tối thiểu
-25.
+trước khi dùng bất kỳ font nào; glyph "−" thường thiếu nên dùng "-".
+
+**Thang chữ là chuẩn đọc chung, phán xét bằng px hiệu dụng khi xem toàn trang,
+không bằng px trên canvas.** Người đọc xem ở 1920×1080 và cả 1280×720; thân
+29 px trên canvas 3840 chỉ còn 9,7 px ở 1280, và đó là lý do họ phải zoom. Sàn
+cứng trên canvas 3840: tiêu đề trang 80, tiêu đề panel 42, thân phân tích 38
+(12,7 px ở 1280), KPI chính 120, nhãn giá trị chart 36, nhãn trục 34, ô bảng
+36 (bảng dày 34), chú thích và đơn vị 33, dòng nguồn 30. Vùng khó đọc như vậy
+lớn hơn chuẩn cũ khoảng 25–35%, và KPI neo được phép thật sự nổi bật thay vì
+xếp thành hàng thẻ cùng cỡ trung bình. Bảng đầy đủ theo vai trò, chiều cao
+dòng, độ dài dòng và ngân sách từ từng loại trang nằm ở
+`references/format-chung-linh-hoat.md`. Format chung đó cố định khả năng đọc,
+không cố định bố cục: ngành và loại slide vẫn quyết định hình, màu và cách
+chia đất.
 
 **Tiêu đề là kết luận, không phải tên chủ đề.** Không "Phân tích biên lợi
 nhuận", mà "Biên lợi nhuận phục hồi nhờ chênh lệch giá bán – nguyên liệu nới
@@ -251,8 +328,10 @@ typography thuần, đường kẻ mảnh, khoảng trắng. Chip tham chiếu t
 Không "Insight"/"Key Takeaway", không ẩn dụ làm sai tỷ lệ số.
 
 Gradient có một ngoại lệ quan trọng: gradient **chức năng** để hòa ảnh vào nền
-và tạo vùng chữ an toàn là bắt buộc ở bìa. Cấm là gradient trang trí trên thẻ
-và biểu đồ.
+và tạo vùng chữ an toàn là bắt buộc ở bìa, và được dùng ở mọi trang có ảnh
+tràn mép. Thang màu của heatmap cũng là gradient chức năng, vì nó mã hóa giá
+trị. Cấm là gradient trang trí trên thẻ, cột và panel — cột tô gradient cho
+bóng là cách nhanh nhất làm chart trông như tờ rơi.
 
 ## 6. Lưới và tối ưu không gian
 
@@ -276,12 +355,20 @@ Mọi trang dựng trên **lưới 12 cột**. Bố cục chọn từ thư việ
 
 Quy tắc không gian:
 
-- **Tránh khoảng trắng vô nghĩa**, nhưng giữ khoảng trắng có chủ đích quanh
-  điểm nhấn. Trang bỏ trống một phần ba dưới là trang chưa xong; bìa thoáng
-  quanh tiêu đề là trang đã xong.
-- **Không tăng mật độ bằng cách thu nhỏ font.** Chật thì cắt chữ nhỏ trùng
-  lặp, chia trang, hoặc phân bổ lại diện tích. Thân chữ dưới 29 px trên canvas
-  3840 là lỗi, không phải giải pháp.
+- **Thu hồi khoảng trắng không chức năng trước tiên**, nhưng giữ khoảng trắng
+  có chủ đích quanh điểm nhấn. Vùng trống liền mạch vượt khoảng 6% diện tích
+  nội dung, dải ngang trống cao hơn khoảng 120 px, padding panel trên 52 hay
+  gutter 64+ đều phải có lý do gọi tên được; không có lý do thì đó là đất trả
+  lại cho chữ lớn hơn và hình đầy đủ hơn. Trang bỏ trống một phần ba dưới là
+  trang chưa xong; bìa thoáng quanh tiêu đề là trang đã xong. Đất thừa không
+  bao giờ lấp bằng trang trí, phình cột hay tăng padding.
+- **Không tăng mật độ bằng cách thu nhỏ font, và không thu nhỏ chữ để ép
+  khung.** Thứ tự khi trang không vừa: thu hồi đất chết, biên tập chữ trùng
+  lặp, chia lại đất theo trọng lượng bằng chứng, đổi dạng hình, rồi chia
+  trang. Chữ dưới sàn của vai trò nó (thân 38, chú thích 33 trên canvas 3840)
+  là lỗi cứng, không phải giải pháp; điều kiện bắt buộc chia trang — timeline
+  quá khoảng 8 mốc có chữ, bảng quá 16–18 hàng, hai luận điểm độc lập — nằm ở
+  `references/format-chung-linh-hoat.md` mục 5.
 - **Biểu đồ đơn giản không chiếm nhiều diện tích.** Ba cột không xứng đáng nửa
   trang; cho nó một phần ba và viết phân tích sâu hơn, hoặc gộp thành một hình
   giàu hơn. Cột phình to để lấp panel là dấu hiệu bố cục đi trước nội dung.
@@ -388,6 +475,46 @@ bar_w = int(plot_w * value / axis_max)   # thanh bắt đầu từ 0
 - Số tiếng Việt: chấm phân cách nghìn, phẩy thập phân, bằng hàm định dạng
   dùng chung.
 
+### Chart editorial, không phải chart mặc định của thư viện
+
+Đúng tỷ lệ mới là điều kiện cần. Chart trong báo cáo này còn phải trông như
+được vẽ cho đúng luận điểm đó: thanh bo góc nhẹ với nhãn giá trị gắn trực
+tiếp, đường có vùng tô nhạt và mốc sự kiện được gọi tên, donut có tâm mang số
+quyết định, waterfall nổi có đường nối, heatmap thang màu thật của palette,
+sơ đồ cân đối hai phía có vật thể và chú thích cơ chế. Mỗi chart có **một
+điểm nhấn màu** — chuỗi hoặc kỳ gánh luận điểm — còn bối cảnh lùi về màu
+trung tính cùng hệ; mọi cột đen đậm như nhau nghĩa là chart chưa quyết định
+người đọc phải nhìn vào đâu. Chuẩn từng dạng, định nghĩa "chart khối phẳng
+chưa đạt" và cách sửa từng trường hợp nằm ở
+`references/loai-slide-A-M.md`, mục "Chuẩn chart và bảng editorial". Đọc mục
+đó trước khi viết code chart đầu tiên của một báo cáo, không phải sau khi
+deck bị chê nhạt.
+
+Ba lỗi bị gọi tên riêng vì QA cũ không bắt được chúng:
+
+1. **Khối phẳng thay cho cấu trúc.** Hai chồng chữ nhật tô đặc, không vật
+   thể, không chú thích cơ chế, không phân cấp nhãn — dạng bảng cân đối bị
+   phê bình thẳng trong một vòng rà soát thật. Hình như vậy chỉ mã hóa tỷ lệ
+   mà một câu chữ cũng nói được, và nó chiếm đất của một sơ đồ thật.
+2. **Thang nuốt mất nhân vật chính.** Doanh thu và lợi nhuận trên cùng thang
+   cột khi chúng lệch nhau hơn khoảng tám lần sẽ biến lợi nhuận thành vệt ở
+   chân cột. Đó là lỗi chọn hình, không phải lỗi dữ liệu: tách panel, dùng
+   biên, hoặc chỉ số hóa — không dùng trục thứ hai.
+3. **Xám hóa dữ liệu.** Heatmap xám nâu, cột đen, đường xám: màu là một kênh
+   mã hóa, và bỏ kênh đó đi thì trang nhạt dù bố cục đúng.
+
+### Bảng chọn theo nội dung, lưới xám đều là chưa đạt
+
+Bảng chỉ thắng khi người đọc cần tra cứu và đối chiếu từng số. Cần thấy hình
+dạng của biến động thì chart; cần thấy quan hệ thì sơ đồ; bảng 4 dòng × 3 cột
+thường nên thành thanh xếp hạng hoặc cụm số neo. Bảng được giữ lại phải có hệ
+nhấn: hàng quyết định đậm trên nền màu ngành nhạt, nhóm dòng có tiêu đề màu,
+cột dự phóng phân biệt rõ bằng nền ấm cộng nét, số âm một kiểu duy nhất, và
+mini-bar chỉ ở cột mà độ dài thật sự so được (cùng đơn vị, cùng gốc 0, không
+trộn phần trăm với tỷ đồng). Zebra xám 3% trên trắng, mọi hàng cùng độ đậm,
+lưới kẻ đều — đó là bảng xuất từ phần mềm, chưa phải bảng của báo cáo. Chi
+tiết ở cùng mục trong `references/loai-slide-A-M.md`.
+
 ## 10. Quy trình làm việc và QA
 
 1. **Đọc file gốc trước:** khổ trang, slide master, thứ tự slide, quy ước số
@@ -401,12 +528,22 @@ bar_w = int(plot_w * value / axis_max)   # thanh bắt đầu từ 0
    mỗi cụm trang. Tám câu hỏi của trang khó ghi thành comment đầu script.
 5. **Design QA + Financial QA từng slide** theo `references/qa-checklist.md`,
    gồm crop riêng mép dưới và vùng giáp dải kết luận — lỗi chồng chữ gần như
-   luôn nằm ở đó. Kiểm thêm ở khổ 1920. Chưa đạt thì tự chỉnh trước khi xuất,
-   không bàn giao kèm lời xin lỗi.
-6. **QA cả deck bằng contact sheet.** Đây là cách duy nhất thấy được khuôn lặp
-   lại, nhịp mật độ phẳng và ảnh biến mất sau trang mười. Nếu hơn một phần ba
-   số trang dùng cùng một bố cục, quay lại bước 3 cho những trang dữ liệu
-   không đòi bố cục đó.
+   luôn nằm ở đó. Mọi trang qua QA toàn trang ở **1920×1080 và 1280×720**,
+   không zoom: 1920 là điều kiện đọc chính, 1280 là điều kiện sàn nơi nhãn
+   trục, đơn vị, nét đứt và gạch chéo dự phóng vẫn phải sống. Phần đo được
+   (sàn chữ theo vai trò, hộp chữ tràn/chồng, tương phản, ngân sách từ) chạy
+   tự động; phần "đọc có mệt không" xem bằng mắt. Chữ nhỏ, chồng lấn hay chú
+   thích bị cắt ở một trong hai khổ đều tự sửa trước khi xuất, không bàn giao
+   kèm lời xin lỗi.
+6. **QA cả deck bằng contact sheet, kèm đo bề mặt bằng code.** Đây là cách
+   duy nhất thấy được khuôn lặp lại, nhịp mật độ phẳng và ảnh biến mất sau
+   trang mười. Nếu hơn một phần ba số trang dùng cùng một bố cục, quay lại
+   bước 3 cho những trang dữ liệu không đòi bố cục đó. Đồng thời in bảng đo
+   cho từng trang — tỷ lệ trắng, tỷ lệ nhạt, diện tích neo — và đối chiếu
+   ngưỡng trong `references/qa-checklist.md`: trang nội dung thường vượt 68%
+   trắng là không đạt, không quá hai trang liên tiếp trên 55%, trung vị của
+   deck không quá 50%. Số đo không thay mắt, nhưng nó bắt đúng thứ mắt quen
+   dần sau trang thứ mười: cả deck trôi về trắng.
 7. **Gắn thẳng vào PPTX/PDF**, giữ nguyên trang còn lại ở chất lượng gốc, không
    ghi đè file người dùng gửi, lưu bản sao trước đợt sửa lớn. Thêm/bớt slide
    thì dựng lại mục lục từ tiêu đề thật.

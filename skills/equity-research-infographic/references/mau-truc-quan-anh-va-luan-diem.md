@@ -90,7 +90,8 @@ sẽ bám vào bố cục của ảnh:
   không có dải thì tên hạng mục phải chen vào ảnh.
 - Chấm dùng màu ngữ nghĩa của hạng mục: màu doanh nghiệp cho tài sản đang
   chạy, màu nhấn/dự phóng cho hạng mục đang xây hoặc chưa vận hành. Số trong
-  chấm trắng, đủ lớn để đọc ở khổ 1920.
+  chấm sáng trên nền đủ đậm (sàn 36 px, chấm 64–76 px trên canvas 3840), đọc
+  được ở 1280; chấm màu nhấn sáng thì số charcoal hoặc dùng bản đậm của màu đó.
 - Tối đa khoảng sáu hạng mục được đánh số. Nhiều hơn thì gộp hạng mục phụ vào
   thẻ chữ bên cạnh ("phần còn lại của cụm") thay vì rải mười chấm lên ảnh.
 - Đường dẫn (leader line) chỉ khi chấm buộc phải nằm lệch khỏi hạng mục vì
@@ -444,13 +445,21 @@ Profile. Phối cảnh dự án ghi rõ là phối cảnh.
 - Hạn chế badge, chip và pill: chấm đánh số, nhãn sở hữu trên đường nối và
   nhãn neo dưới ảnh trung tâm là những viên duy nhất được phép theo mặc định.
   Số neo trong nút ưu tiên typography đậm.
-- Chữ nhỏ không phải cách nhồi thêm lớp. Thân chữ tối thiểu 29 px và chú thích
-  25 px trên canvas 3840 vẫn giữ; chật thì cắt bước, cắt ý, hoặc tách trang.
+- Chữ nhỏ không phải cách nhồi thêm lớp. Sàn format chung vẫn giữ ở họ trang
+  này — thân 38, chú thích hạng mục 33 trên canvas 3840, dải ý nghĩa tối đa
+  khoảng 90 từ (`format-chung-linh-hoat.md`); chật thì thu hồi đất chết, cắt
+  bước, cắt ý, hoặc tách trang.
 - Một dòng nhãn minh họa mỗi trang, cộng câu tuyên bố trong dòng nguồn khi ảnh
   là sơ đồ nguyên lý. Không rải nhãn "hình minh họa" lên từng ảnh nhỏ.
 - Màu vẫn theo vai trò ngữ nghĩa của báo cáo. Mẫu không mang theo palette của
   báo cáo nào; nền hộp bước, nền ô SWOT và dải cuối đều suy từ palette đã chốt
   trong Sector Profile.
+- Họ trang này là nơi hệ bề mặt (SKILL.md mục 5) hiện rõ nhất, và nó cũng là
+  bằng chứng cho hệ đó: những trang được duyệt làm chuẩn đều có ô màu ngành
+  nhạt, dải đậm cuối trang, ảnh chiếm đất thật và một màu nhấn duy nhất cho
+  số quyết định, trong khi trang chart trắng phẳng của cùng một hệ thống bị
+  chê nhạt. Đừng để trang hình dẫn gánh hết màu của deck rồi bỏ phần tài
+  chính trắng; panel, dải và vật thể neo phải đi tiếp vào các trang sau.
 
 ## Pseudo-spec helper cho `templates/report_common.py`
 
@@ -497,7 +506,7 @@ Ngoài checklist chung trong `qa-checklist.md`:
 - [ ] Che ảnh đi thì mất thông tin thật; đọc riêng chuỗi thì thành lập luận;
       dải cuối nói điều hình chưa nói.
 - [ ] Chấm đánh số nằm trên ảnh tại đúng hạng mục, khớp dải chú thích, đọc
-      được ở khổ 1920 và thumbnail.
+      được ở 1920, 1280 và thumbnail.
 - [ ] Ảnh tạo có tuyên bố minh họa nguyên lý; không số nào suy ra từ ảnh;
       không chữ giả còn sót trong ảnh.
 - [ ] Trạng thái trong ảnh khớp trạng thái thật: đang xây thì đang xây, tương

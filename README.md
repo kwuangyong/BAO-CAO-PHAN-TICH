@@ -41,9 +41,26 @@ Quy trình mà skill ép agent đi qua:
    đơn vị), chuỗi đọc đánh số có bước mặt trái ở cuối, và dải "đọc thế nào /
    ý nghĩa" chạm dòng tài chính cụ thể. Năm mẫu dùng lại được, kèm cách chuyển
    sang ngân hàng và chứng khoán mà không vẽ nhà máy cho ngành không có nhà máy.
-6. **Design QA + Financial QA từng slide, rồi QA cả deck bằng contact sheet**,
-   vì khuôn lặp lại ba mươi trang là lỗi không nhìn thấy được khi xem từng
-   trang.
+6. **Bề mặt trang được thiết kế, chart và bảng theo chuẩn editorial.** Trắng
+   phẳng không phải mặc định — nó chỉ dành cho bảng số dày có chủ đích; thân
+   báo cáo dùng kem hoặc màu ngành nhạt, panel bằng chứng, panel đậm, ảnh tràn
+   tan vào nền và dải chương, theo bản đồ bề mặt lập trước khi vẽ. Chart có
+   một điểm nhấn màu, nhãn trực tiếp, mốc tham chiếu và thang cho nhân vật
+   chính sống; "chart khối phẳng" và "bảng lưới xám đều" có định nghĩa và
+   cách sửa riêng.
+7. **Format chung linh hoạt cho mọi báo cáo sau.** Thang typography theo vai
+   trò phán xét bằng px hiệu dụng khi xem toàn trang — thân chữ 38 và chú thích
+   33 trên canvas 3840, tức 12,7 và 11 px ở 1280×720 — cộng tương phản theo bề
+   mặt, ngân sách diện tích/padding/số từ theo loại trang, và quy tắc thu hồi
+   khoảng trắng chết rồi biên tập hoặc chia trang thay vì thu nhỏ chữ ép khung.
+   Đây là chuẩn đọc và chất lượng chung, không phải template: ngành và loại
+   slide vẫn quyết định bố cục, màu và hình.
+8. **Design QA + Financial QA từng slide ở 1920×1080 và 1280×720, rồi QA cả
+   deck bằng contact sheet kèm đo bề mặt bằng code**, vì khuôn lặp lại ba mươi
+   trang và cả deck trôi về trắng đều là lỗi không nhìn thấy được khi xem từng
+   trang, còn nhãn trục mất nét chỉ lộ ở khổ nhỏ. Ngưỡng là số: trang nội dung
+   thường vượt 68% trắng là không đạt, không quá hai trang liên tiếp trên 55%,
+   trung vị deck không quá 50%, và không hộp chữ nào dưới sàn của vai trò nó.
 
 Thứ không đổi ở mọi ngành là kỷ luật số liệu và kỹ thuật vẽ: số thật, tọa độ
 bằng code, dự phóng gạch chéo, ảnh AI chỉ làm asset rời không chữ, kiểm tra tận
@@ -58,6 +75,7 @@ skills/equity-research-infographic/
   references/loai-slide-A-M.md        13 loại slide và các loại phụ
   references/mau-truc-quan-anh-va-luan-diem.md  ảnh + chuỗi đọc + dải ý nghĩa, 5 mẫu
   references/visual-brief-va-bia.md   kỹ thuật hòa bìa, Visual Brief, kỷ luật ảnh
+  references/format-chung-linh-hoat.md thang chữ, tương phản, ngân sách trang, QA 1920/1280
   references/qa-checklist.md          12 câu hỏi QA, Financial QA, QA cả deck
   references/brief-mau.md             mẫu brief báo cáo / từng trang / ảnh
   templates/report_common.py          design system dùng chung, gồm hàm bìa
@@ -66,10 +84,12 @@ skills/equity-research-infographic/
 ## Bản mẫu
 
 - [`examples/bsr-bao-cao-tu-dong/`](examples/bsr-bao-cao-tu-dong/) — báo cáo
-  tự động từ một mã cổ phiếu (BSR, dữ liệu công khai tới 21/12/2026), bản v3
-  trực quan: bảy trang tiêu biểu hiển thị trực tiếp, mô hình CSV giữ công thức,
-  và ghi chú nguồn kèm giới hạn. Đây là bản trình diễn hệ thống thiết kế,
-  không phải khuyến nghị đầu tư và không mang thương hiệu của tổ chức nào.
+  tự động từ một mã cổ phiếu (BSR, dữ liệu công khai tới 21/12/2026), bản v5
+  31 trang theo format chung linh hoạt và QA ở 1920×1080 cùng 1280×720: mười ba
+  trang tiêu biểu hiển thị trực tiếp, mô hình CSV giữ công thức, và ghi chú
+  nguồn kèm giới hạn, gồm DCF chưa trừ capex nâng cấp. Đây là bản trình diễn hệ
+  thống thiết kế, không phải khuyến nghị đầu tư và không mang thương hiệu của
+  tổ chức nào.
 
 ## Dùng với Claude Code
 

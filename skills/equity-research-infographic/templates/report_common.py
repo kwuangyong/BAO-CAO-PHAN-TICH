@@ -34,12 +34,75 @@ MATERIAL = (176, 132, 84)  # chất liệu ngành: nguyên liệu, dự án
 MATERIAL_L = (243, 232, 214)
 REF = (106, 122, 128)      # tham chiếu, danh định
 REF_L = (231, 236, 238)
-INK = (20, 45, 49)
-MUTED = (90, 107, 100)
+INK = (20, 45, 49)         # charcoal của palette: văn bản chính trên nền sáng
+MUTED = (74, 86, 82)       # xám đậm, không phải xám nhạt: ~6,9:1 trên kem
+FORECAST_TEXT = (128, 92, 28)  # bản đậm để VIẾT chữ nhỏ; FORECAST chỉ để tô hình
+REF_TEXT = (88, 104, 110)      # REF đủ cho nét, trượt 4,5:1 khi thành chữ 34 px
 LINE = (203, 219, 210)
 CREAM = (251, 243, 223)
 LIGHT = (237, 245, 240)
 WHITE = (255, 255, 255)
+
+# ---- BỀ MẶT: trắng phẳng không phải mặc định (SKILL.md mục 5) ----
+# Suy bộ này từ ngành cùng lúc với palette. PAPER là nền thân báo cáo,
+# PANEL gánh cụm bằng chứng, DARK là bề mặt neo, và mỗi bề mặt cần màu chữ
+# phụ của riêng nó vì một xám dùng cho mọi nền sẽ trượt tương phản 4,5:1
+# trên kem. WHITE chỉ cho bảng số dày có chủ đích, phụ lục pháp lý và mục
+# lục; ngưỡng đo nằm ở references/qa-checklist.md.
+PAPER = CREAM
+PANEL = LIGHT
+DARK = PRIMARY
+ON_DARK = CREAM          # chữ trên panel đậm: kem của palette, không trắng thuần
+MUTED_ON_PAPER = (80, 84, 72)
+MUTED_ON_DARK = (196, 208, 198)
+SOURCE_INK = MUTED  # dòng nguồn nhỏ nên càng không được nhạt: vẫn 4,5:1
+
+# ---- FORMAT CHUNG LINH HOẠT (references/format-chung-linh-hoat.md) ----
+# Chuẩn đọc dùng chung, không phải template bố cục: ngành và loại slide vẫn
+# quyết định hình, màu và cách chia đất. Thang phán xét bằng px hiệu dụng khi
+# xem toàn trang (1920 = 0,50 canvas, 1280 = 0,333), nên thân 38 còn 12,7 px
+# và chú thích 33 còn 11 px ở 1280x720. Chạm sàn mà vẫn không vừa thì thu hồi
+# đất chết, biên tập hoặc chia trang; không thu nhỏ chữ để ép khung.
+TYPE = {           # cỡ làm việc bình thường trên canvas 3840
+    "cover": 180, "title": 96, "standfirst": 42, "kicker": 34,
+    "panel_title": 48, "body": 40, "lead": 42,
+    "kpi": 152, "kpi_sub": 92, "kpi_label": 36,
+    "value_label": 38, "axis_label": 36, "unit": 34,
+    "table_head": 38, "table_cell": 38, "table_dense": 36,
+    "caption": 34, "marker": 38, "source": 31,
+}
+TYPE_FLOOR = {     # sàn cứng; text_qa() coi dưới sàn là lỗi, không phải cảnh báo
+    "cover": 132, "title": 80, "standfirst": 38, "kicker": 32,
+    "panel_title": 42, "body": 38, "lead": 38,
+    "kpi": 120, "kpi_sub": 72, "kpi_label": 34,
+    "value_label": 36, "axis_label": 34, "unit": 33,
+    "table_head": 36, "table_cell": 36, "table_dense": 34,
+    "caption": 33, "marker": 36, "source": 30,
+}
+SPACE = {
+    "margin": M, "gutter": 44, "panel_pad": 40, "title_gap": 40,
+    "cluster_gap": 24, "item_gap": 30, "source_band": 96,
+    "marker_d": 70, "line_main": 7, "line_ref": 4, "line_grid": 2,
+}
+VIEW_WIDTHS = (1920, 1280)  # QA toàn trang, không zoom, ở cả hai khổ
+
+
+def effective_px(size, view_w):
+    """Px người đọc thật sự thấy khi xem toàn trang ở chiều rộng view_w."""
+    return round(size * view_w / W, 1)
+
+
+def contrast_ratio(fg, bg):
+    """Tỷ lệ tương phản WCAG của một cặp màu chữ/bề mặt. Thân, nhãn, chú
+    thích, ô bảng và dòng nguồn cần >=4,5; chỉ tiêu đề đậm và KPI lớn >=3."""
+    def lum(c):
+        def chan(v):
+            v = v / 255
+            return v / 12.92 if v <= 0.03928 else ((v + 0.055) / 1.055) ** 2.4
+        r, g, b = (chan(v) for v in c[:3])
+        return 0.2126 * r + 0.7152 * g + 0.0722 * b
+    a, b = lum(fg), lum(bg)
+    return round((max(a, b) + 0.05) / (min(a, b) + 0.05), 2)
 
 SERIF = str(BASE / "fonts/SourceSerif4-Bold.ttf")
 SANS = str(BASE / "fonts/IBMPlexSans.ttf")
@@ -53,7 +116,8 @@ def FS(s, w=700):
 
 
 def F(s, w=400):
-    """Sans — nội dung, biểu đồ, KPI. Thân chữ >=29, chú thích >=25."""
+    """Sans — nội dung, biểu đồ, KPI. Lấy cỡ từ TYPE theo vai trò; sàn cứng
+    nằm ở TYPE_FLOOR (thân 38, chú thích 33, nguồn 30 trên canvas 3840)."""
     f = ImageFont.truetype(SANS, s)
     f.set_variation_by_axes([w, 100])
     return f
@@ -93,9 +157,61 @@ def scale(value, axis_max, plot_w):
 
 
 class Page:
-    def __init__(s, bg=WHITE):
+    def __init__(s, bg=PAPER):
+        # Mặc định là PAPER, không phải WHITE. Truyền bg=WHITE là một quyết
+        # định phải có lý do trong bản đồ bề mặt (thường chỉ bảng số dày).
         s.img = Image.new("RGB", (W, H), bg)
         s.d = ImageDraw.Draw(s.img, "RGBA")
+        s.text_log = []  # hộp chữ cho QA tự động; xem text_qa()
+
+    def log_text(s, role, size, box, text="", fg=None, bg=None):
+        """Ghi một hộp chữ (x, y, x1, y1) kèm vai trò trong TYPE_FLOOR.
+        para() tự gọi khi được truyền role=; chữ vẽ thẳng bằng s.d.text
+        (nhãn trục, ô bảng, giá trị trên cột) thì gọi tay ở đây, vì chữ
+        không ghi vai trò là chữ QA không đo được."""
+        s.text_log.append({"role": role, "size": size, "box": tuple(box),
+                           "text": text, "fg": fg, "bg": bg})
+        return box
+
+    def text_qa(s, source_band=None):
+        """Phần QA chữ đo được: dưới sàn, tràn lề/dải nguồn, chữ chồng chữ,
+        tương phản của cặp màu đã biết. Trả về danh sách lỗi; rỗng mới được
+        xuất. Nó không thay việc xem toàn trang ở 1920 và 1280 bằng mắt."""
+        band = SPACE["source_band"] if source_band is None else source_band
+        errors = []
+        for t in s.text_log:
+            role, size, (x, y, x1, y1) = t["role"], t["size"], t["box"]
+            name = f"{role} {size}px {t['text'][:40]!r}"
+            floor = TYPE_FLOOR.get(role)
+            if floor is None:
+                errors.append(f"vai trò lạ {name}: dùng khóa của TYPE_FLOOR")
+            elif size < floor:
+                errors.append(
+                    f"dưới sàn {name}: sàn {floor}, còn "
+                    f"{effective_px(size, 1280)} px ở 1280; biên tập/chia trang")
+            if x < 0 or y < 0 or x1 > W or y1 > H:
+                errors.append(f"tràn trang {name}: hộp {t['box']}")
+            elif role != "source" and y1 > H - band:
+                errors.append(f"đè dải nguồn {name}: đáy {y1}, dải từ {H - band}")
+            if t["fg"] and t["bg"]:
+                need = 3.0 if role in ("cover", "title", "kpi") else 4.5
+                got = contrast_ratio(t["fg"], t["bg"])
+                if got < need:
+                    errors.append(f"tương phản {got}:1 < {need}:1 ở {name}")
+        for i, a in enumerate(s.text_log):
+            for b in s.text_log[i + 1:]:
+                ox = min(a["box"][2], b["box"][2]) - max(a["box"][0], b["box"][0])
+                oy = min(a["box"][3], b["box"][3]) - max(a["box"][1], b["box"][1])
+                if ox > 6 and oy > 6:
+                    errors.append(
+                        f"chữ chồng chữ: {a['role']} {a['text'][:30]!r} x "
+                        f"{b['role']} {b['text'][:30]!r} ({ox}x{oy} px)")
+        return errors
+
+    def word_count(s, roles=("body", "lead", "standfirst")):
+        """Số từ phần phân tích đã ghi, để so ngân sách từ theo loại trang."""
+        return sum(len(t["text"].split()) for t in s.text_log
+                   if t["role"] in roles)
 
     def wrap(s, t, f, width):
         out, cur = [], ""
@@ -111,26 +227,66 @@ class Page:
             out.append(cur)
         return out
 
-    def para(s, x, y, t, f, width, fill=INK, lh=None):
-        lh = lh or int(f.size * 1.32)
-        for line in s.wrap(t, f, width):
+    def para(s, x, y, t, f, width, fill=INK, lh=None, role=None, bg=None):
+        """Đoạn chữ; trả về y sau dòng cuối. Truyền role= (khóa của
+        TYPE_FLOOR) để hộp chữ vào QA tự động, và bg= khi biết bề mặt để
+        kiểm luôn tương phản."""
+        lh = lh or int(f.size * 1.34)  # dấu chồng tiếng Việt cần >=1,30
+        y0, lines = y, s.wrap(t, f, width)
+        for line in lines:
             s.d.text((x, y), line, font=f, fill=fill)
             y += lh
+        if role and lines:
+            widest = max(s.d.textlength(line, font=f) for line in lines)
+            s.log_text(role, f.size,
+                       (x, y0, int(x + widest), y0 + lh * (len(lines) - 1) + f.size),
+                       t, fg=fill, bg=bg)
         return y
 
-    def headline(s, h1, h2, sub=None, size=96):
-        """Tiêu đề nhận định hai màu: phần thường + cụm nhấn."""
-        f = FS(size)
-        while s.d.textlength(h1 + h2, font=f) > W - 2 * M and f.size > 54:
-            f = FS(f.size - 3)
-        s.d.text((M, 14), h1, font=f, fill=INK)
-        s.d.text((M + s.d.textlength(h1, font=f), 14), h2, font=f,
-                 fill=FORECAST_D)
-        y = 14 + int(f.size * 1.22)
+    def headline(s, h1, h2, sub=None, size=None, max_lines=2):
+        """Tiêu đề nhận định hai màu: phần thường + cụm nhấn.
+
+        Tiêu đề dài thì xuống dòng, không co chữ: cỡ chỉ lùi tới sàn 80 và
+        quá max_lines dòng thì báo lỗi để viết lại kết luận ngắn hơn. Hàm cũ
+        co tới 54 px, tức 18 px ở 1280 cho thứ quan trọng nhất trang."""
+        size = size or TYPE["title"]
+        words = [(w, INK) for w in h1.split()]
+        words += [(w, FORECAST_D) for w in h2.split()]
+        while True:
+            f = FS(size)
+            space = s.d.textlength(" ", font=f)
+            lines, cur, cur_w = [], [], 0
+            for w, col in words:
+                ww = s.d.textlength(w, font=f)
+                add = ww if not cur else cur_w + space + ww
+                if cur and add > W - 2 * M:
+                    lines.append(cur)
+                    cur, cur_w = [(w, col)], ww
+                else:
+                    cur.append((w, col))
+                    cur_w = add
+            if cur:
+                lines.append(cur)
+            if len(lines) <= max_lines or size <= TYPE_FLOOR["title"]:
+                break
+            size -= 4
+        if len(lines) > max_lines:
+            raise ValueError(
+                f"tiêu đề {len(lines)} dòng ở sàn {TYPE_FLOOR['title']} px: "
+                "viết lại kết luận ngắn hơn, đừng co chữ")
+        y = 14
+        for line in lines:
+            x = M
+            for w, col in line:
+                s.d.text((x, y), w, font=f, fill=col)
+                x += s.d.textlength(w, font=f) + space
+            y += int(f.size * 1.14)
+        s.log_text("title", f.size, (M, 14, W - M, y), (h1 + " " + h2).strip())
+        y += 10
         if sub:
-            s.d.text((M, y), sub, font=F(31, 500), fill=MUTED)
-            y += 52
-        return y
+            y = s.para(M, y, sub, F(TYPE["standfirst"], 500), W - 2 * M,
+                       MUTED, int(TYPE["standfirst"] * 1.3), role="standfirst")
+        return y + SPACE["title_gap"] - 16
 
     def photo(s, im, box, r=18, scrim=0):
         """Ảnh asset (không chữ) cắt vừa khung; scrim>0 làm tối dần xuống
@@ -155,29 +311,46 @@ class Page:
         s.d.rounded_rectangle(box, r, fill=fill, outline=outline,
                               width=2 if outline else 1)
 
-    def kpi(s, x, y, val, label, col=PRIMARY, vsize=110, lsize=30, w=700):
-        """Số neo lớn + nhãn. Không bọc trong badge hay chip."""
-        s.d.text((x, y), val, font=F(vsize, 700), fill=col)
-        s.para(x, y + int(vsize * 1.12), label, F(lsize, 500), w, MUTED,
-               int(lsize * 1.3))
+    def kpi(s, x, y, val, label, col=PRIMARY, vsize=None, lsize=None, w=760,
+            role="kpi"):
+        """Số neo lớn + nhãn. Không bọc trong badge hay chip. role='kpi_sub'
+        cho số phụ; sáu số cùng cỡ trung bình nghĩa là trang chưa chọn số neo."""
+        vsize = vsize or TYPE[role]
+        lsize = lsize or TYPE["kpi_label"]
+        f = F(vsize, 700)
+        s.d.text((x, y), val, font=f, fill=col)
+        s.log_text(role, vsize,
+                   (x, y, int(x + s.d.textlength(val, font=f)), y + vsize), val)
+        return s.para(x, y + int(vsize * 1.14), label, F(lsize, 500), w, MUTED,
+                      int(lsize * 1.3), role="kpi_label")
 
     def arrow(s, x0, y, x1, col=FORECAST, wd=7):
         s.d.line((x0, y, x1 - 18, y), fill=col, width=wd)
         s.d.polygon([(x1, y), (x1 - 24, y - 13), (x1 - 24, y + 13)], fill=col)
 
-    def chain(s, x, y, steps, total_w, fs=34, sub_fs=27):
-        """Chuỗi nguyên nhân -> cơ chế -> hệ quả. steps=[(tiêu đề, dòng phụ)]"""
+    def chain(s, x, y, steps, total_w, fs=None, sub_fs=None):
+        """Chuỗi nguyên nhân -> cơ chế -> hệ quả. steps=[(tiêu đề, dòng phụ)].
+
+        Mỗi bước tối đa khoảng 25 từ. Quá năm bước, hoặc bước nào cũng tràn
+        bốn dòng ở cỡ thân chuẩn, thì gộp bước hoặc tách trang."""
+        fs = fs or TYPE["lead"]
+        sub_fs = sub_fs or TYPE_FLOOR["body"]
         n = len(steps)
-        gap = 64
+        gap = 72  # gutter cộng mũi tên chức năng, không phải đất chết
         bw = (total_w - gap * (n - 1)) // n
+        title_lh = int(fs * 1.22)
+        rows = max(len(s.wrap(t, F(fs, 700), bw)) for t, _ in steps)
+        bottom = y
         for i, (t, sub) in enumerate(steps):
             bx = x + i * (bw + gap)
-            s.para(bx, y, t, F(fs, 700), bw, INK, int(fs * 1.25))
+            s.para(bx, y, t, F(fs, 700), bw, INK, title_lh, role="lead")
             if sub:
-                s.para(bx, y + int(fs * 2.6), sub, F(sub_fs, 400), bw, MUTED,
-                       int(sub_fs * 1.3))
+                bottom = max(bottom, s.para(
+                    bx, y + rows * title_lh + 14, sub, F(sub_fs, 400), bw,
+                    MUTED, int(sub_fs * 1.34), role="body"))
             if i < n - 1:
                 s.arrow(bx + bw + 8, y + fs // 2, bx + bw + gap - 8)
+        return bottom
 
     def dashed_vline(s, x, y0, y1, col=RISK, wd=4, dash=14, gap=10):
         """Đường tham chiếu: giá hiện tại, điểm hòa vốn, WACC..."""
@@ -187,14 +360,19 @@ class Page:
             y += dash + gap
 
     # --- Hàm theo loại slide -------------------------------------------
-    def org_node(s, cx, y, w, title, sub="", col=PRIMARY, h=150):
-        """Một nút org chart. Trả về (cx, y, y+h) để nối đường."""
+    def org_node(s, cx, y, w, title, sub="", col=PRIMARY, h=196):
+        """Một nút org chart. Trả về (cx, y, y+h) để nối đường. Hơn ba tầng
+        có chú thích thì tách trang, không thu nút và chữ cùng lúc."""
         x = cx - w // 2
+        pad = 32
         s.card((x, y, x + w, y + h), WHITE, 16, col)
         s.d.rectangle((x, y, x + w, y + 10), fill=col)
-        s.para(x + 28, y + 30, title, F(34, 700), w - 56, INK, 42)
+        ty = s.para(x + pad, y + 32, title, F(TYPE["lead"], 700), w - 2 * pad,
+                    INK, int(TYPE["lead"] * 1.2), role="lead")
         if sub:
-            s.para(x + 28, y + h - 58, sub, F(27, 400), w - 56, MUTED, 34)
+            s.para(x + pad, max(ty + 6, y + h - 82), sub,
+                   F(TYPE["caption"], 400), w - 2 * pad, MUTED,
+                   int(TYPE["caption"] * 1.3), role="caption")
         return cx, y, y + h
 
     def org_link(s, parent, child, label="", associate=False):
@@ -207,31 +385,56 @@ class Page:
         pts = [(px, py1), (px, mid), (cx, mid), (cx, cy0)]
         for a, b in zip(pts, pts[1:]):
             if associate and a[0] == b[0]:
-                s.dashed_vline(a[0], min(a[1], b[1]), max(a[1], b[1]), col, 3)
+                s.dashed_vline(a[0], min(a[1], b[1]), max(a[1], b[1]), col,
+                               SPACE["line_ref"])
             else:
-                s.d.line((a, b), fill=col, width=3)
+                s.d.line((a, b), fill=col, width=SPACE["line_ref"])
         if label:
-            s.d.text((cx + 14, mid + 8), label, font=F(28, 700), fill=col)
+            f = F(TYPE["value_label"], 700)
+            s.d.text((cx + 16, mid + 8), label, font=f,
+                     fill=REF_TEXT if associate else col)
+            s.log_text("value_label", f.size,
+                       (cx + 16, mid + 8,
+                        int(cx + 16 + s.d.textlength(label, font=f)),
+                        mid + 8 + f.size), label)
 
-    def timeline(s, x, y, w, events, year_min=None, year_max=None):
+    def timeline(s, x, y, w, events, year_min=None, year_max=None,
+                 max_events=8, label_w=540):
         """Timeline có trục thời gian THẬT: vị trí mốc theo năm, không cách
-        đều. events=[(năm, sự kiện, ý nghĩa)] — nhãn luân phiên trên/dưới."""
+        đều. events=[(năm, sự kiện, ý nghĩa)] — nhãn luân phiên trên/dưới.
+
+        Mỗi mốc tối đa khoảng 30 từ. Hơn max_events mốc có chữ đầy đủ thì
+        gộp mốc phụ thành dải giai đoạn, tách làn, hoặc chia trang; hàm báo
+        lỗi thay vì chồng nhãn rồi để QA 1280 phát hiện hộ."""
+        if len(events) > max_events:
+            raise ValueError(
+                f"timeline {len(events)} mốc > {max_events}: gộp giai đoạn, "
+                "tách làn pháp lý/xây dựng/dòng tiền, hoặc chia trang")
         years = [e[0] for e in events]
         lo = year_min if year_min is not None else min(years)
         hi = year_max if year_max is not None else max(years)
-        s.d.line((x, y, x + w, y), fill=PRIMARY, width=5)
-        s.arrow(x + w - 60, y, x + w, PRIMARY, 5)
+        s.d.line((x, y, x + w, y), fill=PRIMARY, width=6)
+        s.arrow(x + w - 60, y, x + w, PRIMARY, 6)
         for i, (yr, title, why) in enumerate(events):
             ex = x + int(w * (yr - lo) / max(1, hi - lo))
-            s.d.ellipse((ex - 13, y - 13, ex + 13, y + 13), fill=FORECAST,
+            s.d.ellipse((ex - 15, y - 15, ex + 15, y + 15), fill=FORECAST,
                         outline=WHITE, width=4)
             up = i % 2 == 0
-            ty = y - 300 if up else y + 60
-            s.d.line((ex, y + (-20 if up else 20), ex,
-                      y + (-56 if up else 56)), fill=REF, width=3)
-            s.d.text((ex, ty), str(yr), font=F(44, 700), fill=PRIMARY)
-            s.para(ex, ty + 58, title, F(31, 700), 460, INK, 40)
-            s.para(ex, ty + 142, why, F(27, 400), 460, MUTED, 36)
+            lx = min(max(x, ex), x + w - label_w)  # nhãn cuối không tràn mép
+            title_f, why_f = F(TYPE["lead"], 700), F(TYPE_FLOOR["body"], 400)
+            block = (64 + len(s.wrap(title, title_f, label_w)) * 52 + 10
+                     + len(s.wrap(why, why_f, label_w)) * 51)
+            ty = y - 64 - block if up else y + 64
+            s.d.line((ex, y + (-22 if up else 22), ex,
+                      y + (-60 if up else 60)), fill=REF, width=4)
+            yf = F(52, 700)
+            s.d.text((lx, ty), str(yr), font=yf, fill=PRIMARY)
+            s.log_text("value_label", yf.size,
+                       (lx, ty, int(lx + s.d.textlength(str(yr), font=yf)),
+                        ty + yf.size), str(yr))
+            by = s.para(lx, ty + 64, title, title_f, label_w, INK, 52,
+                        role="lead")
+            s.para(lx, by + 10, why, why_f, label_w, MUTED, 51, role="body")
 
     # --- Bìa: hòa ảnh vào background -----------------------------------
     # Cấm: khung ảnh dán nền, mép cắt cứng, bo góc ảnh bìa. Xem
@@ -317,8 +520,17 @@ class Page:
                         "at_frac": round(worst[1] / W, 3)})
         return out
 
-    def source(s, text):
-        s.d.text((M, H - 52), text, font=F(25, 400), fill=(130, 144, 138))
+    def source(s, text, bg=PAPER):
+        """Dòng nguồn trong dải đã dự trữ của lưới, tối đa hai dòng. Cỡ 31 và
+        SOURCE_INK đạt 4,5:1; bản cũ 25 px xám nhạt chỉ khoảng 3:1 và còn
+        8,3 px ở 1280. Chật thì cắt nội dung phía trên, không ăn dải này."""
+        f = F(TYPE["source"], 500)
+        lines = s.wrap(text, f, W - 2 * M)
+        if len(lines) > 2:
+            raise ValueError("dòng nguồn quá hai dòng: rút gọn nguồn/phạm vi")
+        lh = int(f.size * 1.28)
+        y = H - 18 - lh * len(lines)
+        s.para(M, y, text, f, W - 2 * M, SOURCE_INK, lh, role="source", bg=bg)
 
     def save(s, path):
         s.img.save(path)

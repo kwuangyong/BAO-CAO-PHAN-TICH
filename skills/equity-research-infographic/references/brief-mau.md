@@ -24,7 +24,9 @@ Cách tài liệu sẽ được đọc: in và đọc kỹ / gửi email / trìn
 
 Từ brief này agent trả lại ba thứ trước khi vẽ: Sector Profile cụ thể hóa,
 Slide Plan (mỗi trang một câu hỏi và một loại A–M), Visual Design Plan
-(palette, hệ ảnh, nhịp mật độ, chỗ cố ý phá mặc định).
+(palette kèm bộ bề mặt, hệ ảnh, nhịp mật độ, chỗ cố ý phá mặc định, và bản đồ
+bề mặt từng trang: nền, bề mặt neo, dạng chart hoặc bảng, lý do nếu trang cố
+ý giữ trắng).
 
 ## 2. Brief từng trang
 
@@ -46,6 +48,12 @@ Số liệu chính xác (nguyên văn mô hình, kèm năm và phạm vi)
 Ảnh/asset sẵn có, nếu có
 Trang trước để lại câu hỏi gì, trang này mở câu hỏi gì:
 ```
+
+Hai trường agent tự điền từ bản đồ bề mặt, người dùng không phải ghi, nhưng
+trang chưa sẵn sàng để vẽ nếu chúng trống: **bề mặt của trang** (nền gì, panel
+nào gánh bằng chứng, bề mặt neo là gì) và **dạng hình kèm điểm nhấn màu**
+(chart nào, kỳ hoặc chuỗi nào được nhấn, mốc tham chiếu nào có mặt; hoặc bảng
+vì sao thắng chart ở trang này).
 
 Agent tự trả lời tám câu hỏi thiết kế trong SKILL.md mục 3 từ brief này. Người
 dùng không phải điền cả tám; họ chỉ cần không để trống câu hỏi của trang và số

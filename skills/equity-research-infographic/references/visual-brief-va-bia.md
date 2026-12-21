@@ -123,6 +123,86 @@ Bìa đạt khi không có bước nhảy nào lớn bất thường trong vùng
 
 ---
 
+## Bề mặt trang và ảnh trong thân báo cáo
+
+Luật bìa ở trên là trường hợp chặt nhất của một luật rộng hơn: **ảnh hòa vào
+trang, và trang có bề mặt đã chọn**. Thân báo cáo hỏng theo cách ngược với
+bìa — không phải ảnh dán lên nền, mà là không có bề mặt nào cả, chỉ có trắng
+và vài khối chart lơ lửng. Hệ bề mặt và vai trò từng loại nằm ở SKILL.md mục
+5; phần này nói cách thực hiện.
+
+### Chọn bề mặt trước khi chọn ảnh
+
+Nền trang suy từ Sector Profile cùng lúc với palette, không chọn lại từng
+trang theo cảm hứng. Một báo cáo cần đủ bộ sau, ghi thành giá trị màu thật
+trong Visual Design Plan: nền thân báo cáo (kem hoặc màu ngành rất nhạt),
+panel bằng chứng, panel đậm, nền dự phóng ấm, nền rủi ro nhạt, và màu chữ phụ
+cho **từng** bề mặt. Thiếu màu chữ phụ theo bề mặt là lý do chữ xám nhạt cứ
+trượt tương phản trên kem.
+
+Rồi bản đồ bề mặt gán mỗi trang một tổ hợp. Nhịp tốt thường trông thế này:
+trang ảnh tràn hoặc panel đậm mở cụm, vài trang kem có panel bằng chứng ở
+giữa, trang bảng dày trắng có chủ đích khi số gốc cần tra cứu, rồi lại một
+trang neo đậm cho định giá hoặc rủi ro. Nhịp hỏng là mười trang cùng một nền
+và cùng một tỷ lệ chia, dù nền đó là kem chứ không phải trắng.
+
+### Bốn cách ảnh ngồi trong trang nội dung
+
+| Cách | Khi nào | Kỹ thuật |
+|---|---|---|
+| **Tràn mép, tan vào nền** | Ảnh là nhân vật chính hoặc neo của trang phân tích | Ảnh chạm ít nhất một mép trang, tan về phía chữ bằng dải chuyển smoothstep 8–20% chiều ngang; nền trang lấy từ vùng tối hoặc vùng ấm của chính ảnh |
+| **Panel ảnh có scrim** | Ảnh gánh một vùng bằng chứng, có chữ hoặc chấm đánh số chồng lên | Scrim chức năng ở phần đặt chữ, màu scrim là màu đậm của palette chứ không đen thuần; tương phản kiểm ở điểm sáng nhất dưới chữ |
+| **Vật thể trong sơ đồ** | Nút chuỗi giá trị, khối cân đối, đầu thanh xếp hạng, thẻ rủi ro | Khung được phép vì ảnh là đối tượng trong sơ đồ; cùng góc máy, hướng sáng và nhiệt độ màu cho cả bộ; nền ảnh yên để không tranh với nhãn |
+| **Chất liệu nhỏ** | Góc ô ma trận, dải chương, mép mục lục | Macro chất liệu thật của ngành, hạ bão hòa hoặc phủ màu palette ở độ mờ thấp để nó là chất liệu chứ không phải một tấm ảnh nữa |
+
+Ảnh chữ nhật có lề trắng bao quanh, đặt giữa một panel trắng, không thuộc
+cách nào trong bốn cách trên. Đó là dạng "ảnh minh họa đính kèm" và nó gần như
+luôn trượt bài kiểm tra che ảnh.
+
+### Tông màu: ảnh phải thuộc về palette
+
+Ảnh lấy từ nhiều nguồn sẽ kéo trang về nhiều thế giới màu khác nhau. Trước
+khi ghép, đưa mọi asset về cùng một xử lý: cân bằng trắng theo nhiệt độ của
+palette, hạ bão hòa vùng không phải chủ thể, cho vùng tối ngả về màu chủ đạo
+thay vì đen trung tính, và khi ảnh ngồi trên kem thì làm ấm vùng sáng của ảnh
+cho khớp giấy. Ảnh tạo bằng AI ghi thẳng palette và ánh sáng trong Visual
+Brief để đỡ phải cứu về sau. Kiểm nhanh: thu cả trang về thumbnail, ảnh nào
+trông như cắt từ tài liệu khác là ảnh chưa qua xử lý tông.
+
+### Kích thước và vai trò bố cục
+
+- Ảnh neo của trang phân tích chiếm khoảng 12–30% diện tích nội dung. Nhỏ hơn
+  khoảng 8% thì nó là tem dán; lớn hơn một phần ba thì nó đang lấy đất của
+  bằng chứng, trừ khi trang thuộc họ hình dẫn.
+- Ảnh đặt ở mép hoặc ở đầu cụm bằng chứng nó neo, không đặt ở góc còn trống
+  sau khi xếp xong mọi thứ. Nếu vị trí của ảnh được quyết định sau cùng, nó
+  gần như chắc chắn là trang trí.
+- Một trang một ảnh gánh vai trò chính. Vật thể nhỏ trong sơ đồ không tính vào
+  luật này, nhưng chúng phải cùng một bộ xử lý.
+- Chữ chồng lên ảnh chỉ khi vùng chữ đã được quyết định trong Visual Brief và
+  scrim đủ đậm. Không bóng đổ chữ để cứu vùng chữ tồi, không hộp trắng mờ đặt
+  lên ảnh — hộp mờ là mép dán phiên bản khác.
+
+### Tương phản, đo chứ không cảm
+
+Chữ thân, nhãn, chú thích và dòng nguồn tối thiểu 4,5:1 trên bề mặt của nó;
+chỉ KPI lớn và tiêu đề đậm cỡ lớn được xuống 3:1. Nhãn trong ô heatmap và
+trong khối chart cũng 4,5:1 nên màu chữ phải đổi theo độ sáng của ô. Văn bản
+chính trên nền sáng là charcoal/xám đậm, chữ trên panel đậm dùng kem của
+palette, đỏ chỉ cho rủi ro và số âm. Bảng theo từng bề mặt nằm ở
+`format-chung-linh-hoat.md` mục 3.
+Đường lưới, nét đứt tham chiếu và chấm đánh số phải còn thấy ở khổ 1280; lưới
+nhạt tới mức biến mất khi thu nhỏ thì hoặc đậm lên, hoặc bỏ hẳn và dựa vào
+nhãn trực tiếp.
+
+Kỷ luật hạng mục không đổi khi ảnh được cho nhiều đất hơn: mẫu tham khảo cho
+cách tư duy, không cho danh sách tài sản. Cảng, kho, dây chuyền hay nhà máy
+thứ hai chỉ xuất hiện khi hồ sơ nghiên cứu xác nhận doanh nghiệp có nó, kèm
+cơ chế và trạng thái thật. Ảnh lớn hơn làm hạng mục bịa trông đáng tin hơn,
+nên trường bằng chứng tồn tại trong Visual Brief càng phải chặt.
+
+---
+
 ## Visual Brief cho mọi ảnh lớn
 
 Viết brief trước khi tạo hoặc chọn ảnh. Mười trường:

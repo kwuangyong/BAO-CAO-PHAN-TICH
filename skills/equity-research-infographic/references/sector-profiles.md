@@ -29,6 +29,18 @@ Hướng palette trong từng profile là điểm khởi đầu, không phải l
 hiệu đơn vị phát hành và slide master có thể ghi đè gốc màu, còn ngành quyết
 định màu nhấn, chất liệu ảnh và mật độ.
 
+Palette chưa xong khi nó mới có màu chủ đạo và màu nhấn. Mỗi báo cáo phải suy
+ra **bộ bề mặt** từ ngành của nó, ghi thành giá trị màu thật: nền thân báo cáo
+(kem từ chất liệu ấm của ngành, hoặc màu ngành rất nhạt khi chất liệu lạnh),
+panel bằng chứng, panel đậm, nền dự phóng, nền rủi ro, thang heatmap hai đầu,
+và màu chữ phụ cho từng bề mặt. Ngành vật liệu ấm (giấy, bất động sản) hợp
+giấy kem và panel nâu nhạt; ngành lạnh (ngân hàng, chứng khoán, điện nước)
+hợp nền xanh xám rất nhạt với panel navy đậm, không ép kem lên cho giống báo
+cáo công nghiệp; năng lượng hợp nền thép nhạt, panel than chì và cam lò làm
+điểm nhấn duy nhất. Bỏ bước này là lý do phổ biến nhất khiến deck kết thúc ở
+trắng phẳng: khi không có bề mặt nào được định nghĩa sẵn, mỗi trang tự chọn
+trắng. Chuẩn bề mặt ở SKILL.md mục 5, ngưỡng đo ở `qa-checklist.md`.
+
 ---
 
 ## 1. Giấy và bao bì

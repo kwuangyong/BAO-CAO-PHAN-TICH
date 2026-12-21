@@ -24,6 +24,191 @@ Trước khi vào từng loại, bảng tra nhanh từ cấu trúc dữ liệu s
 
 ---
 
+## Chuẩn chart và bảng editorial
+
+Bảng trên chọn *dạng* hình. Mục này quy định hình đó phải được vẽ tới mức nào
+mới tính là đạt, vì một vòng phê bình thật đã cho thấy khoảng cách giữa hai
+việc: deck chọn đúng dạng ở gần như mọi trang — cân đối hai phía, cột lịch sử,
+football field, heatmap, bảng đầy đủ — mà vẫn bị chê là nhạt nhòa, chart xấu
+và bảng không phù hợp. Lý do không nằm ở dạng. Nó nằm ở chỗ mọi chart đều là
+khối tô đặc trên trắng, mọi cột cùng một màu đen, heatmap xám nâu, và bảng là
+lưới zebra gần như vô hình. Đúng dạng cộng vẽ mặc định vẫn là chưa đạt.
+
+### Bảy luật chung cho mọi chart
+
+1. **Chart ngồi trên một bề mặt đã chọn.** Panel kem hoặc màu ngành nhạt cho
+   cụm bằng chứng, theo hệ bề mặt ở SKILL.md mục 5. Chart lơ lửng trên trắng
+   chỉ hợp khi cả trang là một hình duy nhất có chủ đích.
+2. **Một điểm nhấn màu.** Kỳ, chuỗi hoặc lát gánh luận điểm mang màu doanh
+   nghiệp hoặc màu nhấn; bối cảnh dùng bản nhạt hơn cùng hệ hoặc màu lạnh
+   trung tính. Nếu người đọc không chỉ được ngay "nhìn vào đây trước" ở khổ
+   thumbnail, chart chưa có điểm nhấn. Đỏ vẫn chỉ cho suy giảm và rủi ro.
+3. **Nhãn trực tiếp, chú giải là phương án cuối.** Giá trị trên thanh hoặc ở
+   đầu thanh, tên chuỗi ở cuối đường, % trên lát donut. Trục chỉ giữ khi nhãn
+   trực tiếp không đủ, và khi đó lưới ngang rất nhạt, tối đa khoảng năm vạch.
+4. **Tỷ lệ do code, gốc 0 cho mọi độ dài.** Thanh, cột, mini-bar và độ dày
+   luồng đều qua một hàm thang chung. Cắt trục để phóng đại khác biệt là lỗi
+   số liệu, không phải lựa chọn thẩm mỹ. Ngoại lệ duy nhất là đường xu hướng
+   mà mức tuyệt đối không phải thông điệp — khi đó ghi rõ trục và không tô
+   vùng xuống một gốc giả.
+5. **Thang phải cho nhân vật chính sống.** Hai đại lượng lệch nhau hơn khoảng
+   tám lần không chung thang cột. Tách thành hai panel chung trục thời gian,
+   đổi đại lượng nhỏ thành tỷ lệ (biên, % doanh thu), hoặc chỉ số hóa về một
+   năm gốc gọi tên. Trục thứ hai không nằm trong các phương án.
+6. **Mốc tham chiếu có mặt khi nó quyết định cách đọc.** Giá hiện tại, hòa
+   vốn, chi phí vốn, trung vị lịch sử, dải giữa chu kỳ — nét đứt có nhãn ngay
+   tại đường. Chart định giá không có đường giá là chart thiếu nhân vật.
+7. **Chú thích cơ chế đứng cạnh chart, không dồn hết lên đầu trang.** Một tới
+   ba ghi chú ngắn tại đúng chỗ bất thường (năm đổi dấu, kỳ kế toán ngắn,
+   bảo dưỡng tổng thể, đổi chính sách) biến chart thành lập luận. Ghi chú chỉ
+   được nói điều có nguồn; không suy diễn nguyên nhân từ hình dạng đường.
+
+Dự phóng gạch chéo hoặc nét đứt ở mọi dạng, không chỉ cột: vùng dự phóng của
+đường có nền ấm rất nhạt và đường đứt, thanh tương lai gạch chéo, ô kịch bản
+phân biệt với ô lịch sử.
+
+### Chuẩn từng dạng
+
+**Thanh và cột.** Bo góc nhẹ ở đầu thanh (khoảng 6–10 px trên canvas 3840),
+độ dày vừa phải — thanh phình tới mức khoảng trống giữa các thanh nhỏ hơn một
+phần ba độ dày là chart đang lấp panel. Giá trị ở đầu thanh, đậm cho thanh
+nhấn. Xếp hạng thì sắp theo giá trị và ghi hạng khi hạng là thông điệp; thời
+gian thì giữ thứ tự thời gian. Thanh chồng tối đa khoảng năm lớp, lớp gánh
+luận điểm đặt ở gốc để so được qua các kỳ, tổng ghi trên đỉnh, và lớp nào mỏng
+tới mức nhãn không vừa thì gộp vào "khác" có ghi rõ hoặc đổi dạng. Thanh có
+vật thể ở đầu hàng (sản phẩm, nguyên liệu, cơ sở) khi vật thể đó phân biệt
+được các hàng — ảnh nhỏ cùng kích thước, không phải icon.
+
+**Đường.** Nét đủ đậm để sống ở khổ 1280 (đường chính 6–8 px, tham chiếu 4–5
+px, lưới 2–3 px trên canvas 3840; xem `format-chung-linh-hoat.md`),
+vùng tô dưới đường chính ở bản rất nhạt của màu chuỗi, chấm chỉ ở mốc có
+nghĩa chứ không ở mọi điểm dữ liệu. Mốc sự kiện được gọi tên bằng đường dọc
+mảnh cộng nhãn ngắn: đỉnh và đáy chu kỳ, sự kiện chính sách, kỳ dừng máy.
+Dải tham chiếu (biên giữa chu kỳ, vùng bội số lịch sử) là nền nhạt có nhãn ở
+mép. Tối đa khoảng bốn chuỗi; nhiều hơn thì tách panel nhỏ chung thang
+(small multiples) thay vì một búi đường.
+
+**Donut và cơ cấu.** Chỉ khi ít lát (khoảng sáu trở xuống) và lát nào cũng
+đáng kể. Tâm donut mang số quyết định — tổng, hoặc tỷ trọng của lát gánh luận
+điểm — không để trống. Lát nhấn màu doanh nghiệp, các lát còn lại cùng hệ
+nhạt dần hoặc trung tính; nhãn ngoài lát kèm %, không chú giải rời. Cơ cấu
+đổi theo thời gian thì thanh chồng 100% hoặc vùng chồng, không phải ba donut
+cạnh nhau.
+
+**Waterfall và cầu nối.** Cột nổi thật với đường nối mảnh giữa các cột, cột
+đầu và cột cuối đậm màu doanh nghiệp, tăng và giảm phân biệt bằng màu ngữ
+nghĩa cộng dấu trên nhãn. Mỗi bước ghi giá trị thay đổi, không ghi mức tích
+lũy trừ hai đầu. Bước nào là ước tính hoặc phần dư thì gọi đúng tên ("khác và
+làm tròn"), không giấu vào một bước nghe có vẻ cụ thể.
+
+**Heatmap độ nhạy.** Thang màu là thang thật của palette: một họ màu đi từ
+bản rất nhạt tới bản đậm bão hòa, hoặc thang hai phía quanh một mốc có nghĩa
+(giá hiện tại, chi phí vốn) khi mốc đó là thông điệp. Xám, xám nâu và đen
+không phải thang màu — chúng là việc bỏ kênh mã hóa. Kiểm được bằng số: đầu
+đậm của thang phải có độ bão hòa nhìn thấy rõ (hiệu kênh RGB lớn nhất trừ nhỏ
+nhất khoảng 30 trở lên) và hai đầu thang chênh độ sáng ít nhất khoảng 35
+điểm phần trăm. Ô cơ sở đóng khung màu nhấn và gọi tên trong chú thích; ô nào
+vượt mốc tham chiếu phải đọc được từ màu trước khi đọc số. Chữ trong ô đổi
+sáng/tối theo độ sáng của ô để giữ tương phản 4,5:1. Ô to tới mức số lọt thỏm
+giữa khoảng trống là dấu hiệu ma trận đang lấp trang: thu ma trận lại và cho
+phần đất thừa cho cột "cách đọc" có số neo, hoặc thêm một ma trận thứ hai cho
+cặp biến khác.
+
+**Football field và khoảng kịch bản.** Khoảng phải là khoảng thật của phương
+pháp; dấu vị trí trang trí quanh một điểm thì ghi rõ nó là dấu vị trí, hoặc
+tốt hơn là bỏ và dùng điểm cộng nhãn. Thanh đủ dày và có đầu mút rõ, đường
+giá hiện tại nét đứt cắt toàn bộ hình, vùng trên và dưới giá có thể khác nền
+nhạt để mắt đọc được phía nào của giá. Trục không kéo xa hơn dữ liệu quá
+khoảng 15% mỗi phía — hình mà mọi thanh dồn vào một phần ba giữa trang trắng
+là hình chưa chọn trục. Kịch bản đứng trên panel riêng theo màu ngữ nghĩa của
+từng kịch bản, không phải ba cột chữ trần dưới hình.
+
+**Sơ đồ cân đối hai phía.** Đây là dạng dễ hỏng nhất, nên chuẩn của nó chặt
+hơn. Hai phía bằng nhau về tổng chiều cao do code tính, dấu bằng ở giữa, và
+mỗi khối lớn mang ba thứ: tên, giá trị kèm tỷ trọng, và một neo nhìn thấy
+được — ảnh vật thể thật của khoản mục đó (kho tồn kho, nhà máy cho tài sản cố
+định, sản phẩm đang chờ thu tiền cho phải thu) hoặc, khi khoản mục không có
+vật thể, một dòng cơ chế ngắn ngay trong hoặc cạnh khối. Khối mỏng không chứa
+được nhãn thì nhãn ra ngoài với đường dẫn mảnh, không thu nhỏ chữ. Khoản mục
+gánh luận điểm (nợ vay tách khỏi phải trả người bán, tiền ròng) được nhấn bằng
+màu và một ghi chú cơ chế đặt cạnh hình, vì phân biệt khái niệm đó thường là
+lý do trang tồn tại. Sơ đồ ngồi trên panel, có cột hoặc dải "đọc thế nào" đi
+kèm; hai chồng chữ nhật tô đặc trên trắng, không vật thể, không tỷ trọng,
+không cơ chế, là chưa đạt bất kể tỷ lệ đúng tới đâu. Vật thể vẫn chịu kỷ luật
+hạng mục thật: kho, cảng hay dây chuyền chỉ vẽ khi doanh nghiệp có nó.
+
+**Scatter, ma trận, bản đồ.** Điểm doanh nghiệp lớn hơn và mang màu nhấn,
+peer trung tính có nhãn; đường hồi quy chỉ khi nó có nghĩa kinh tế và ghi rõ
+nó là gì. Ma trận 2×2 dùng nền nhạt theo vai trò từng ô, không bốn ô trắng
+viền xám. Bản đồ có nền địa lý nhạt màu ngành, cờ và nhãn do code vẽ, và
+doanh nghiệp được đánh dấu khác hẳn bối cảnh.
+
+### "Chart khối phẳng chưa đạt" — định nghĩa và cách sửa
+
+Một chart là khối phẳng chưa đạt khi nó có **hai trong bốn dấu hiệu** sau:
+
+1. Hình chỉ gồm chữ nhật hoặc cột tô đặc một màu, không nhãn cơ chế, không
+   mốc tham chiếu, không vật thể, không phân cấp nào ngoài độ dài.
+2. Mọi phần tử cùng cường độ màu — cột đen như nhau, ô xám như nhau — nên
+   không có điểm nhìn đầu tiên.
+3. Chart lơ lửng trên trắng với khoảng trống chết quanh nó lớn hơn chính
+   chart, hoặc ngược lại phình to để lấp panel trong khi dữ liệu chỉ có vài
+   giá trị.
+4. Bỏ chart đi và đọc một câu chữ thay thế, người đọc không mất thông tin nào
+   đáng kể.
+
+Cách sửa đi theo nguyên nhân, không phải "thêm màu":
+
+| Nguyên nhân | Cách sửa |
+|---|---|
+| Dạng đúng nhưng vẽ mặc định | Đưa lên panel, chọn một điểm nhấn màu, nhãn trực tiếp, thêm mốc tham chiếu và ghi chú tại chỗ bất thường |
+| Thang nuốt nhân vật chính | Tách panel chung trục thời gian, đổi sang biên/tỷ lệ, hoặc chỉ số hóa |
+| Dữ liệu là quan hệ, không phải độ lớn | Đổi sang sơ đồ: luồng, hai phía có vật thể, cây, ma trận |
+| Quá ít dữ liệu cho diện tích | Thu chart, viết phân tích sâu hơn, hoặc gộp với bằng chứng kề thành một hình giàu hơn |
+| Màu bị xám hóa | Dựng lại thang từ palette theo chuẩn heatmap ở trên; bối cảnh trung tính cùng hệ chứ không đen |
+| Chart lặp lại chữ đầu trang | Cắt một trong hai; chữ giữ cơ chế, chart giữ số |
+
+### Bảng: khi nào giữ, khi nào thay, và bảng đạt trông thế nào
+
+**Thay bảng bằng hình khi** bảng có khoảng sáu dòng trở xuống và thông điệp là
+so sánh (thanh xếp hạng), khi các cột là thời gian và thông điệp là hình dạng
+biến động (đường hoặc cột), khi quan hệ giữa các dòng là luồng hoặc phân rã
+(sơ đồ, waterfall), hoặc khi phần lớn ô là dấu gạch vì dữ liệu chưa có — bảng
+đầy dấu gạch nên tách thành phần có số thật và một ghi chú về phần chưa có,
+không trình bày khoảng trống như thể nó là cấu trúc.
+
+**Giữ bảng khi** người đọc cần tra cứu từng số để đối chiếu mô hình, khi nhiều
+đơn vị khác nhau cùng xuất hiện, hoặc khi bảng là phụ lục số gốc. Khi đó bảng
+là nhân vật chính của trang và phải được thiết kế như nhân vật chính:
+
+- **Hệ nhấn ba nấc.** Hàng quyết định (doanh thu, lợi nhuận gánh luận điểm,
+  tiền ròng, ROE — chọn ít thôi) đậm trên nền màu ngành nhạt; hàng thường chữ
+  thường; hàng tỷ lệ dẫn xuất lùi một nấc. Tiêu đề nhóm dòng là dải màu có
+  chữ, không phải một dòng chữ màu trên trắng.
+- **Cột dự phóng phân biệt không thể nhầm:** nền ấm đủ đậm để thấy ở thumbnail
+  cộng nét dọc phân cách tại ranh giới lịch sử/dự phóng, và nhãn F trên năm.
+  Nền kem 4% gần như vô hình không tính là phân biệt.
+- **Mini-bar chỉ khi hợp lệ.** Một cột mini-bar cho một chỉ tiêu qua các năm,
+  hoặc một cột so các doanh nghiệp cùng đơn vị; gốc 0, thang ghi trong tiêu đề
+  cột, màu theo vai trò. Không mini-bar cho cột trộn đơn vị, không mini-bar
+  cho phần trăm đổi dấu, và không rải mini-bar vào mọi hàng của bảng phụ lục —
+  một cột hình đặt đúng chỗ hơn mười cột trang trí.
+- **Số âm, số thiếu, số đổi dấu một quy ước duy nhất**, ghi trong dòng phụ của
+  trang. Ô trống vì nguồn không có khác số 0, và trang phải nói rõ.
+- **Căn số theo hàng đơn vị**, đơn vị ở tiêu đề nhóm hoặc dòng phụ, không lặp
+  trong từng ô. Chữ bảng không dưới chuẩn chung; bảng không vừa thì tách theo
+  nhóm dòng sang trang sau hoặc cắt năm ít giá trị, không thu nhỏ.
+- **Lưới xám đều là chưa đạt:** zebra chênh dưới khoảng 5% độ sáng, mọi hàng
+  cùng độ đậm, viền mọi ô, không hàng nào được nhấn. Bảng đạt gần như không
+  cần viền dọc; nó dùng nền nhóm, khoảng trắng giữa nhóm và một vài đường kẻ
+  ngang có vai trò.
+
+Bảng dày là ngoại lệ trắng hợp lệ duy nhất trong thân báo cáo, và ngoại lệ đó
+chỉ miễn nền trang — nó không miễn hệ nhấn. Ngưỡng đo cho trang bảng nằm ở
+`qa-checklist.md`.
+
+---
+
 ## A. Cover — bìa
 
 **Câu hỏi:** đây là báo cáo về ai, và cảm giác đầu tiên là gì?
@@ -226,6 +411,12 @@ chúng.
   nửa trang ngang với biểu đồ chính. Đây là quyết định phải làm từng trang,
   và là chỗ khuôn cứng sinh ra nếu bạn lười.
 - Đi đủ Claim–Evidence–Mechanism–Implication (mục 8 của SKILL.md).
+- **Bề mặt phân biệt lời bình với bằng chứng.** Chữ đầu trang ngồi trên nền
+  trang (kem hoặc màu ngành rất nhạt), mỗi vùng bằng chứng là một panel riêng,
+  và số neo có bề mặt của nó — cột đậm, dải, hoặc ảnh tràn mép. Trang H là
+  loại hay trôi về trắng nhất vì nó lặp lại nhiều nhất; nếu bản đồ bề mặt cho
+  thấy bốn trang H liên tiếp cùng nền và cùng tỷ lệ chia, đổi bề mặt và tỷ lệ
+  trước khi vẽ, không chờ contact sheet.
 
 **Khi nào phá mặc định:** một sơ đồ luồng/org chart/timeline lớn chiếm trọn
 trang; bảng tài chính toàn trang; waterfall hay football field cần toàn chiều
@@ -295,9 +486,16 @@ trang dự án yếu nhất và phổ biến nhất.
 | Tiền đi đâu | Cash flow bridge: CFO → CAPEX → nợ → cổ tức |
 | Bảng số gốc | Bảng là nhân vật chính, nhấn dòng quan trọng |
 
-- Bảng toàn trang là lựa chọn hợp lệ: đậm và nền nhạt cho dòng/cột quan trọng,
-  dự phóng phân biệt bằng nền và nét, đơn vị rõ, số âm nhất quán một kiểu. Kèm
-  biểu đồ nhỏ chỉ khi nó chỉ ra điều bảng khó thấy.
+- Bảng toàn trang là lựa chọn hợp lệ, với hệ nhấn ba nấc trong mục "Chuẩn
+  chart và bảng editorial": hàng quyết định đậm trên màu ngành nhạt, dải màu
+  cho nhóm dòng, cột dự phóng nền ấm thấy được ở thumbnail cộng nét ranh giới,
+  đơn vị rõ, số âm nhất quán một kiểu. Kèm biểu đồ nhỏ chỉ khi nó chỉ ra điều
+  bảng khó thấy. Bảng mà gần nửa số ô là dấu gạch thì tách phần có số thật ra
+  trước khi trình bày.
+- Trang cân đối và đòn bẩy dùng sơ đồ hai phía có vật thể và ghi chú cơ chế
+  theo chuẩn ở trên, không dùng hai chồng khối phẳng. Trang lịch sử kết quả
+  kiểm thang trước: doanh thu và lợi nhuận lệch cấp thì tách panel hoặc đưa
+  lợi nhuận thành biên, và năm đổi dấu được gọi tên trên hình.
 - Cập nhật quý sống bằng so sánh cùng kỳ và mức hoàn thành dự phóng năm, không
   phải chuỗi mười năm.
 
@@ -328,7 +526,11 @@ thấy chu kỳ rõ hơn.
 **Lỗi:** bình quân kịch bản thành giá mục tiêu khi brief cấm; giấu WACC và tăng
 trưởng dài hạn; trục giá trị cắt làm khoảng trông hẹp hơn thật; EPS và giá trị
 mỗi cổ phiếu trên cùng thang cột; ma trận độ nhạy không tô nhiệt và không đánh
-dấu ô cơ sở.
+dấu ô cơ sở. Thêm ba lỗi bề mặt hay gặp ở loại này nhất: football field là vài
+viên thanh mỏng lơ lửng giữa trang trắng vì trục kéo xa hơn dữ liệu; heatmap
+xám nâu đạt tỷ lệ trắng nhưng không mã hóa gì bằng màu; ba kịch bản là ba cột
+chữ trần không panel, nên trang định giá — trang người đọc nhớ nhất — lại là
+trang nhạt nhất deck. Chuẩn sửa nằm trong mục "Chuẩn chart và bảng editorial".
 
 ## M. Risk & Monitoring — rủi ro và theo dõi
 
