@@ -5,3 +5,6 @@ tests/financial_research/fixtures/private/
 tmp/
 output/
 *.pdf
+# Dữ liệu doanh nghiệp tải về: không commit
+data/
+input/
