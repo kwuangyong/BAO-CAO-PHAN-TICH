@@ -200,3 +200,7 @@ chung là:
   không dùng ảnh người mẫu cười trước máy móc. Không mascot, không icon hoạt hình.
 - Kiểm tra ảnh tạo ở khổ đầy đủ: tay, chữ giả trên thùng hàng, đường ống nối vào
   hư không, máy móc lai hai ngành. Lỗi này người trong ngành thấy ngay.
+
+## Trường bắt buộc: hạng mục và bằng chứng tồn tại
+
+Mọi Visual Brief phải có tên hạng mục, tài liệu xác nhận doanh nghiệp có nó, cơ chế vận hành thật, trạng thái tại ngày báo cáo, và điều ảnh không được ngụ ý (thiết bị không có thật, tiến độ đi trước công bố, tài sản của bên thứ ba vẽ thành của doanh nghiệp). Brief thiếu trường này thì chưa được tạo ảnh.

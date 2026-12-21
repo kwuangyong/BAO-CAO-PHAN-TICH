@@ -129,7 +129,9 @@ vì từng trang riêng lẻ đều sạch.
       chạy suốt thân báo cáo là dấu hiệu chắc chắn nhất.
 - [ ] Tỷ lệ chia có thay đổi theo trọng lượng bằng chứng không: 50:50, 60:40,
       70:30, ba hình, hình toàn chiều rộng?
-- [ ] Ảnh còn xuất hiện sau phần giới thiệu không? Trang dự án có ảnh dự án không?
+- [ ] Phân bố hình mang thông tin (ảnh có chú thích, vật thể gắn số, bản đồ, sơ đồ cơ chế; biểu đồ/bảng không tính): không quá 3 trang nội dung liên tiếp thiếu hình, chuỗi chạm 3 phải ghi lý do từng trang; ít nhất 40% trang nội dung có hình; mọi chương từ 4 trang có ít nhất một; trang dự án vật chất bắt buộc có ảnh đúng trạng thái; một asset tối đa hai lần, lần thứ hai là cắt khác/chú thích khác/so sánh. Code phải ghi nhận hình theo trang và in bản đồ phân bố, không chỉ đếm nhãn layout — họ layout hai panel phải gom lại trước khi đếm chuỗi.
+- [ ] Mọi hạng mục nhìn thấy trong ảnh có tồn tại thật ở doanh nghiệp này không, cơ chế có đúng không, và trạng thái trong ảnh có khớp mốc công bố mới nhất không?
+- [ ] Trang không có ảnh: nó có vật thể nào đứng sau con số không, và nếu có thì vì sao vật thể đó không có mặt?
 - [ ] Nhịp mật độ có nghỉ không: phân chương, trang editorial, trang hình dẫn
       xen giữa các cụm phân tích dày?
 - [ ] Màu giữ vai trò suốt deck, và dự phóng gạch chéo ở mọi trang có dự phóng?

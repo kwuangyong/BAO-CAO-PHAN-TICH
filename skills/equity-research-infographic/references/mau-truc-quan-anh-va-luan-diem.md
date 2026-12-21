@@ -513,3 +513,9 @@ Ngoài checklist chung trong `qa-checklist.md`:
 - [ ] Ngành không có nhà máy thì asset là dòng vốn/khách hàng/cấu trúc sản
       phẩm, không phải isometric công nghiệp.
 - [ ] Badge chỉ còn chấm số, nhãn sở hữu và nhãn neo; chữ không dưới chuẩn.
+
+## Hạng mục phải có thật, và hình không chỉ ở phần đầu
+
+Mỗi hạng mục trong ảnh cụm tài sản cần nguồn xác nhận tồn tại, cơ chế và trạng thái tại ngày báo cáo. Hạng mục chưa kiểm chứng thì bỏ, không vẽ rồi chú thích dè dặt. Ví dụ trong file này nên đọc như câu hỏi (nguyên liệu vào bằng gì, sản phẩm ra bằng gì, ai sở hữu hạ tầng đó, dự án đang ở trạng thái nào) chứ không chép nguyên bộ hạng mục.
+
+Biểu đồ và hình không loại trừ nhau. Biểu đồ giữ vai trò bằng chứng chính; vật thể neo đứng cạnh nó để nói con số đó là thứ gì ngoài đời. Chỉ bỏ hình khi nó trượt bài kiểm tra che ảnh hoặc lấy đất của bảng cần toàn trang. Các mẫu nhỏ cho trang sau gồm vật thể neo cạnh biểu đồ, dải vật thể ba bước cho vốn lưu động, thẻ sự kiện có ảnh cho rủi ro, thanh sản phẩm có vật thể ở đầu thanh, ảnh thời kỳ gắn mốc timeline, và sơ đồ cơ chế đầu vào ra sản phẩm có số trên mũi tên.

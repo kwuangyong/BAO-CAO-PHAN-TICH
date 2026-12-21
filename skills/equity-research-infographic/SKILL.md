@@ -58,6 +58,10 @@ mọi trang dùng chung một bố cục.
 
 ## 2. Kỷ luật số liệu — phần không đổi ở mọi ngành
 
+**Hạng mục trong ảnh cũng là dữ liệu.** Báo cáo mẫu cho cách đặt câu hỏi và cách sắp xếp bằng chứng; nó không cho danh sách tài sản. Cầu cảng, phao rót dầu, kho ngầm, dây chuyền, phòng điều khiển hay nhà máy thứ hai chỉ được vẽ khi hồ sơ nghiên cứu xác nhận doanh nghiệp đó có nó, kèm cơ chế vận hành thật, trạng thái tại ngày báo cáo và nguồn ghi lại. Ngành khác, doanh nghiệp khác thì hạng mục khác — một nhà máy giấy ven sông có cảng sông không có nghĩa nhà máy lọc dầu cũng có bến tàu dầu thô. Hạng mục chưa kiểm chứng thì bỏ khỏi ảnh, hoặc ghi rõ là minh họa nguyên lý mà không khẳng định doanh nghiệp có nó; chú thích dè dặt không cứu được một hình vẽ sai cơ chế. Ảnh AI cũng không được tự thêm thiết bị mà hạng mục thật không có (cẩu hàng tổng hợp trên một cầu dẫn ống, tháp đang dựng trên mặt bằng mới san lấp).
+
+**Hình đi suốt báo cáo, không dừng ở phần giới thiệu.** Ba mức: trang hình dẫn (hợp đồng ba lớp đầy đủ), trang biểu đồ có vật thể neo (vật thể + số neo + một câu cơ chế đứng cạnh bằng chứng chính), và trang biểu đồ thuần có lý do ghi rõ. Vật thể neo thuộc về mọi trang có tài sản, hàng hóa, dự án hay sự kiện vật chất đứng sau con số, kể cả tồn kho, thuyết minh, dòng tiền và rủi ro. Bài kiểm tra luôn là "che ảnh đi có mất thông tin không"; hạn mức phân bố không bao giờ thắng bài kiểm tra đó, và trang bảng cần toàn diện tích thì giữ nguyên. Slide Plan phải ghi cho từng trang hình dự kiến hoặc lý do thuần biểu đồ trước khi vẽ trang đầu tiên.
+
 Thiết kế linh hoạt không cho phép số liệu linh hoạt.
 
 1. **Số trong mô hình của người dùng là nguồn sự thật.** Không tự sửa. Nguồn

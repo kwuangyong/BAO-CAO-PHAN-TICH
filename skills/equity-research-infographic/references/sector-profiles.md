@@ -120,7 +120,7 @@ nhuận năm bàn giao lớn không nhân bội số được.
 | Đòn bẩy tăng trưởng | Dự án nâng cấp/mở rộng nâng công suất và chất lượng sản phẩm, đa dạng hóa dầu thô rẻ hơn, tối ưu cơ cấu sản phẩm theo crack từng loại, hóa dầu xuống hạ nguồn, chu kỳ crack spread khu vực |
 | Rủi ro đặc thù | Crack spread thu hẹp, giá dầu rơi nhanh gây lỗ tồn kho, tỷ giá trên khoản vay nhập khẩu, sự cố và kéo dài bảo dưỡng, chính sách giá xăng dầu và thuế nhập khẩu, dự án nâng cấp chậm, vốn lưu động phình khi giá dầu tăng |
 | Phương pháp định giá | Kịch bản theo crack spread giữa chu kỳ × sản lượng, EV/EBITDA giữa chu kỳ so peer lọc dầu khu vực, DCF có độ nhạy crack spread × hệ số sử dụng, P/B làm sàn. Không bao giờ nhân bội số với lợi nhuận một năm crack đỉnh hoặc đáy |
-| Hệ hình ảnh | Tháp chưng cất và đường ống lúc chạng vạng, bồn chứa, cầu cảng và tàu dầu, phòng điều khiển, isometric nhà máy lọc dầu cho trang quy trình. Ánh sáng công nghiệp ấm trên nền xanh thép |
+| Hệ hình ảnh | Câu hỏi phải trả lời cho từng doanh nghiệp, không phải bộ ảnh có sẵn: dầu thô vào bằng gì (phao SPM, cầu cảng, ống dẫn đất liền)? Sản phẩm ra bằng gì và ai sở hữu cảng đó? Bể chứa nằm đâu, cách khu công nghệ bao xa? Dự án đang ở trạng thái vật chất nào? Chỉ vẽ hạng mục đã kiểm chứng bằng công bố doanh nghiệp/nhà nước, kèm cơ chế thật — cầu dẫn ống có cần xuất không có cẩu bốc hàng, kho ngầm không phải bồn trên mặt đất, mặt bằng san lấp không phải công trường đang dựng tháp. Ánh sáng công nghiệp ấm trên nền xanh thép |
 | Biểu đồ ưu tiên | Sơ đồ quy trình chế biến (G), crack spread theo thời gian có dải giữa chu kỳ, cầu nối lợi nhuận cốt lõi với tồn kho và tỷ giá, sản lượng + hệ số sử dụng, lịch bảo dưỡng, heatmap crack spread × sản lượng, kịch bản giá dầu |
 
 **Hướng palette:** than chì và xanh dương công nghiệp, cam lò trầm làm màu nhấn,
@@ -172,3 +172,6 @@ Dữ liệu chưa có và nguồn sẽ lấy:
 Điền xong mới sang Slide Plan: mỗi đòn bẩy tăng trưởng và mỗi rủi ro đặc thù
 thường thành một trang, mỗi KPI chính xuất hiện ít nhất một lần dưới dạng hình,
 và trang G dựng thẳng từ trường 2.
+
+
+Cảnh báo chung cho mọi ngành ở trên: danh sách hình ảnh của một Sector Profile là câu hỏi cần kiểm chứng cho doanh nghiệp đang làm, không phải danh sách hạng mục để gán cho nó. Mẫu tham khảo cho cách tư duy; hạng mục phải đúng thực tế doanh nghiệp, có nguồn ghi lại.

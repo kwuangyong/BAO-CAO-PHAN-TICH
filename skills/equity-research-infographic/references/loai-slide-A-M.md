@@ -391,6 +391,5 @@ chứng chưa có mặt.
 
 Xếp loại xong thì nhìn cả danh sách: có trang nghỉ nào không, ảnh còn xuất
 hiện sau phần giới thiệu không, bao nhiêu trang H liên tiếp dùng cùng tỷ lệ
-chia? Deck tốt thường xen một trang hình dẫn (G, I, J) sau mỗi bốn năm trang
-phân tích, và để dành hình lớn nhất cho luận điểm quan trọng nhất chứ không
+chia? Ngưỡng phân bố nằm ở `qa-checklist.md` và là số, không phải lời khuyên: không quá 3 trang nội dung liên tiếp thiếu hình mang thông tin, ít nhất 40% trang nội dung có hình, mỗi chương từ 4 trang có ít nhất một, một asset tối đa hai lần. Vật thể của từng loại: H có cơ chế vật chất đứng sau biến động và chú thích sự kiện trên đường giá; K có tồn kho, sản phẩm, xây dựng dở dang, bảo dưỡng và nhu cầu cạnh tranh cùng một khoản tiền; M có hạng mục của từng thẻ rủi ro vật chất, còn rủi ro pháp lý giữ chữ kèm thanh ngưỡng; L thường không có, vì kịch bản khác nhau ở biên và WACC chứ không khác ở hình dạng nhà máy — sơ đồ trong/ngoài mô hình là hình đúng của loại này, không phải ảnh nhà máy hoàn thành.
 cho trang đầu tiên cần hình.
