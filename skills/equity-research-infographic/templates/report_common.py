@@ -49,7 +49,7 @@ WHITE = (255, 255, 255)
 # phụ của riêng nó vì một xám dùng cho mọi nền sẽ trượt tương phản 4,5:1
 # trên kem. WHITE chỉ cho bảng số dày có chủ đích, phụ lục pháp lý và mục
 # lục; ngưỡng đo nằm ở references/qa-checklist.md.
-PAPER = CREAM
+PAPER = WHITE
 PANEL = LIGHT
 DARK = PRIMARY
 ON_DARK = CREAM          # chữ trên panel đậm: kem của palette, không trắng thuần
@@ -64,12 +64,12 @@ SOURCE_INK = MUTED  # dòng nguồn nhỏ nên càng không được nhạt: v�
 # và chú thích 33 còn 11 px ở 1280x720. Chạm sàn mà vẫn không vừa thì thu hồi
 # đất chết, biên tập hoặc chia trang; không thu nhỏ chữ để ép khung.
 TYPE = {           # cỡ làm việc bình thường trên canvas 3840
-    "cover": 180, "title": 96, "standfirst": 42, "kicker": 34,
-    "panel_title": 48, "body": 40, "lead": 42,
+    "cover": 180, "title": 96, "standfirst": 50, "kicker": 34,
+    "panel_title": 48, "body": 48, "lead": 50,
     "kpi": 152, "kpi_sub": 92, "kpi_label": 36,
-    "value_label": 38, "axis_label": 36, "unit": 34,
-    "table_head": 38, "table_cell": 38, "table_dense": 36,
-    "caption": 34, "marker": 38, "source": 31,
+    "value_label": 46, "axis_label": 42, "unit": 40,
+    "table_head": 44, "table_cell": 42, "table_dense": 38,
+    "caption": 40, "marker": 38, "source": 31,
 }
 TYPE_FLOOR = {     # sàn cứng; text_qa() coi dưới sàn là lỗi, không phải cảnh báo
     "cover": 132, "title": 80, "standfirst": 38, "kicker": 32,
@@ -158,8 +158,7 @@ def scale(value, axis_max, plot_w):
 
 class Page:
     def __init__(s, bg=PAPER):
-        # Mặc định là PAPER, không phải WHITE. Truyền bg=WHITE là một quyết
-        # định phải có lý do trong bản đồ bề mặt (thường chỉ bảng số dày).
+        # Nền trắng cho phân tích. Chọn màu khác theo vai trò trang.
         s.img = Image.new("RGB", (W, H), bg)
         s.d = ImageDraw.Draw(s.img, "RGBA")
         s.text_log = []  # hộp chữ cho QA tự động; xem text_qa()

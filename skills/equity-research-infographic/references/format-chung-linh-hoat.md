@@ -95,7 +95,7 @@ Quy tắc đi kèm thang:
 ## 3. Tương phản theo bề mặt
 
 Màu chữ được chọn **theo bề mặt nó ngồi trên**, không dùng một xám cho mọi
-nền. Hệ bề mặt (kem, màu ngành nhạt, panel đậm, ảnh, trắng cho bảng dày) nằm
+nền. Hệ bề mặt (kem, màu ngành nhạt, panel đậm, ảnh, trắng cho trang phân tích và bảng) nằm
 ở SKILL.md mục 5; bảng dưới đây gắn chữ vào từng bề mặt đó.
 
 | Bề mặt | Văn bản chính | Văn bản phụ | Cấm |
@@ -258,8 +258,7 @@ Code vẽ ghi lại hộp chữ (template: truyền `role=` cho `para`, hoặc g
   chữ khác; chữ giao chữ gần như luôn là lỗi.
 - **Tương phản:** `contrast_ratio(màu chữ, màu bề mặt)` cho từng cặp đã biết;
   chữ trên ảnh kiểm ở điểm sáng nhất dưới chữ theo `visual-brief-va-bia.md`.
-- **Đất chết và bề mặt:** tỷ lệ trắng/nhạt/neo W/P/A theo `qa-checklist.md`,
-  cộng vùng trống liền mạch lớn nhất suy từ hộp bố cục khi code có ghi hộp.
+- **Khoảng trống** đo theo hộp bố cục. Kiểm tra xem có thể mở rộng chữ hoặc đồ thị vào đó không.
 - **Thang chart:** trục không xa dữ liệu quá khoảng 15% mỗi phía; hai đại
   lượng lệch nhau hơn khoảng tám lần không chung thang; thanh từ 0.
 - **Ngân sách từ:** đếm từ phần phân tích theo vai trò đã ghi, so với bảng ở
@@ -286,7 +285,7 @@ trang ở khoảng cách đọc laptop bình thường:
    tách rõ khỏi dòng trên. Vỡ dấu ở 1280 thường là chiều cao dòng chật, không
    phải font hỏng.
 
-Ghi kết quả QA hai khổ vào báo cáo xuất deck cùng bảng W/P/A. "Đã xem 1920"
+Ghi kết quả QA hai khổ vào báo cáo xuất deck cùng kết quả kiểm tra bố cục. "Đã xem 1920"
 không thay cho 1280, vì phần lớn lỗi nhãn chỉ lộ ở khổ nhỏ.
 
 ## 7. Lỗi thường gặp và cách sửa đúng
@@ -339,7 +338,7 @@ cho khối có chữ trong.
 - `loai-slide-A-M.md` quyết định hình và bố cục từng loại; ngân sách ở đây chỉ
   là khoảng kiểm tra cho các bố cục đó.
 - `qa-checklist.md` là nơi chạy QA; ngưỡng chữ, hai độ phân giải và đất chết
-  trong file này được kiểm ở đó cùng W/P/A và Financial QA.
+  trong file này được kiểm ở đó cùng Financial QA.
 - `templates/report_common.py` chứa hằng số `TYPE`, `TYPE_FLOOR`, `SPACE`,
   màu chữ theo bề mặt, `contrast_ratio` và ghi hộp chữ cho QA tự động. Sửa
   palette theo báo cáo thì giữ nguyên thang và kiểm lại tương phản của palette

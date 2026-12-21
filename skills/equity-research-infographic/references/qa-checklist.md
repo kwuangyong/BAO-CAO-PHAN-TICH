@@ -21,9 +21,7 @@ thích. Câu hỏi nào trả lời "không" cũng phải sửa được bằng 
    ảnh tạo không?
 5. **Màu đúng ngữ nghĩa chưa, và bề mặt đã được chọn chưa?** Đỏ chỉ ở rủi ro và
    suy giảm; màu nhấn chỉ ở catalyst/dự án; đối thủ và thị trường trung tính;
-   không màu nào xuất hiện chỉ vì trang trông nhạt. Đồng thời: trang có bề
-   mặt neo từ khoảng 12% diện tích trở lên không, hay nó là trắng phẳng với
-   chart lơ lửng? Trắng phải có lý do đã ghi trong bản đồ bề mặt.
+   không màu nào xuất hiện chỉ vì trang trông nhạt. Thu nhỏ trang còn 1280 px. Người đọc có nhận ra biến số chính, kỳ và đơn vị?
 6. **Có khoảng trắng không chức năng không?** Vùng trống liền mạch nào vượt
    khoảng 6% diện tích nội dung, dải ngang trống nào cao hơn khoảng 120 px,
    padding hay gutter nào vượt chuẩn mà không có lý do gọi tên được
@@ -137,73 +135,15 @@ chung ở trên.
       trung tâm. Chữ không dưới chuẩn; chật thì đã cắt bước, cắt ý hoặc tách
       trang chứ không thu nhỏ.
 
-## Đo bề mặt bằng code — ngưỡng trắng và chuỗi trang nhạt
+## Kiểm tra phân cấp và diện tích
 
-"Trông nhạt" phải đo được, vì mắt quen dần với trắng sau trang thứ mười và
-người vẽ là người cuối cùng còn thấy nó. Một vòng phê bình thật đã chê cả deck
-nhạt nhòa trong khi từng trang đều qua QA định tính; đo lại cho thấy các trang
-bị chê nằm ở khoảng 73–90% trắng, còn những trang được duyệt làm chuẩn nằm ở
-khoảng 30–55%. Ngưỡng dưới đây rút từ khoảng cách đó, không rút từ lý thuyết.
+- Đọc ở 1280×720. Đọc được tiêu đề, đơn vị, nhãn và cảnh báo quan trọng ngay trên trang.
+- Thử bỏ nền màu và khung. Nếu nhóm dữ liệu vẫn rõ, giữ nền trắng.
+- Kiểm tra vùng trống từ vị trí chữ và hình. Tô nền không làm tăng lượng thông tin.
+- Đối chiếu ảnh với đối tượng, giai đoạn và nguồn. Ảnh GPT phải có nhãn minh họa.
+- Với SVG, kiểm tra chữ chọn được và các nhãn không bị cắt khi đổi font.
 
-### Cách đo
-
-Đo trên PNG cuối cùng của **vùng nội dung** — bỏ header, footer và số trang
-của slide master, vì master trắng không phải lỗi của trang. Thu nhỏ về khoảng
-960 px chiều ngang rồi đếm điểm ảnh:
-
-- **W, tỷ lệ trắng:** điểm ảnh có kênh RGB nhỏ nhất từ 246 trở lên và hiệu
-  kênh lớn nhất trừ nhỏ nhất không quá 8. Kem và màu ngành nhạt không bị đếm,
-  đúng như mong muốn.
-- **P, tỷ lệ nhạt:** điểm ảnh có kênh nhỏ nhất từ 225 trở lên. P bắt trường
-  hợp đổi trắng thành kem rất nhạt rồi không làm gì thêm.
-- **A, diện tích neo:** phần diện tích nội dung thuộc về panel đậm, ảnh, dải
-  chương hoặc hình định lượng lớn, lấy từ hộp bố cục mà code vẽ ghi lại, chứ
-  không suy từ điểm ảnh. Code không ghi lại hộp thì đo xấp xỉ bằng tỷ lệ điểm
-  ảnh tối (độ sáng trung bình dưới 90) cộng diện tích ảnh đã biết, và ghi rõ
-  đó là xấp xỉ.
-
-In bảng W/P/A cho mọi trang trong script xuất deck. Bảng này là một phần của
-QA, không phải việc làm khi còn thời gian.
-
-### Ngưỡng từng trang
-
-| Loại trang | Đạt | Vùng xem lại | Không đạt |
-|---|---|---|---|
-| Nội dung thường (phân tích, tài chính, định giá, ngành, dự án) | W ≤ 55% và P ≤ 80% | W 56–68% hoặc P 81–88% | W > 68% hoặc P > 88% |
-| Hình dẫn, tóm tắt, luận điểm | W ≤ 55% | W 56–68% nếu A ≥ 12% | W > 68%, hoặc không có bề mặt neo |
-| Bìa, phân chương | W ≤ 20% | — | W > 20% |
-| Bảng số dày có chủ đích | W ≤ 70% và P ≤ 88%, kèm hệ nhấn ba nấc | — | Vượt một trong hai, hoặc lưới xám đều |
-| Mục lục, phụ lục pháp lý, liên hệ | Miễn đo | — | Vẫn phải có dải hoặc bề mặt neo của riêng nó |
-
-Trang ở vùng xem lại không tự động hỏng, nhưng nó phải trả lời được hai câu:
-diện tích neo A có từ 12% trở lên không, và ở khổ thumbnail trang có điểm
-nhìn đầu tiên rõ ràng không. Không trả lời được cả hai thì nó là trang không
-đạt. Trang không đạt thì sửa bề mặt và hình, không sửa bằng cách hạ ngưỡng.
-
-Ngoại lệ phải ghi lý do trong bản đồ bề mặt trước khi vẽ, không viện dẫn sau
-khi đo. Lý do hợp lệ: bảng số gốc cần tra cứu, trang pháp lý, mục lục, hoặc
-một hình duy nhất cố ý chiếm trang trên nền yên (bản đồ lớn, sơ đồ phức tạp)
-mà panel màu sẽ làm giảm khả năng đọc. "Trang này nhiều chart" không phải lý
-do.
-
-### Ngưỡng cả deck và chuỗi trang nhạt
-
-- **Trung vị W của các trang nội dung không quá 50%.** Trung vị nói về deck;
-  vài trang ảnh đẹp không cứu được một thân báo cáo trắng.
-- **Ít nhất ba phần tư số trang nội dung ở W ≤ 55%.**
-- **Không quá hai trang nội dung liên tiếp trên 55%**, và không trang nào trên
-  68% ngoài ngoại lệ đã ghi lý do. Chuỗi nhạt là thứ người đọc thật sự cảm
-  nhận: một trang bảng trắng giữa hai trang có bề mặt thì ổn, bốn trang trắng
-  liên tiếp thì cả chương trông như bản nháp.
-- **Không quá ba trang liên tiếp cùng một tổ hợp bề mặt và tỷ lệ chia**, kể cả
-  khi từng trang đạt ngưỡng. Kem lặp lại cũng phẳng như trắng lặp lại.
-- Mỗi chương từ bốn trang có ít nhất một trang với A từ 25% trở lên — trang
-  neo của chương.
-
-### Kiểm chart khối phẳng và bảng lưới đều
-
-Số đo bề mặt không bắt được mọi lỗi: một heatmap xám nâu lớn dễ dàng đạt
-ngưỡng trắng mà vẫn không mã hóa gì bằng màu. Vì vậy kiểm thêm, từng hình:
+### Kiểm tra biểu đồ và bảng
 
 - [ ] Không chart nào có hai trong bốn dấu hiệu "khối phẳng chưa đạt" trong
       `loai-slide-A-M.md`. Đặc biệt soi sơ đồ cân đối, cột lịch sử và football
@@ -229,11 +169,7 @@ ngưỡng trắng mà vẫn không mã hóa gì bằng màu. Vì vậy kiểm th
 
 Đây là bước bắt buộc, và nó diễn ra **trước khi xuất**, không phải sau khi đã
 gắn PDF. Render toàn bộ trang, ghép contact sheet, nhìn cả deck trong một
-khung hình, rồi đặt bảng đo W/P/A cạnh contact sheet đó. Lỗi khuôn lặp lại và
-lỗi cả deck trôi về trắng đều không nhìn thấy được khi xem từng trang, vì từng
-trang riêng lẻ đều sạch. Ở khổ contact sheet, câu hỏi đầu tiên rất đơn giản:
-deck này có màu và có hình suốt từ đầu tới cuối không, hay nó nhạt dần sau
-phần giới thiệu?
+khung hình. Đánh dấu chuỗi trang lặp bố cục hoặc mất điểm nhấn.
 
 - [ ] **Hơn một phần ba số trang dùng cùng một bố cục?** Nếu có, quay lại tám câu
       hỏi cho những trang mà dữ liệu không đòi bố cục đó. Hai panel bằng nhau
@@ -245,11 +181,7 @@ phần giới thiệu?
 - [ ] Trang không có ảnh: nó có vật thể nào đứng sau con số không, và nếu có thì vì sao vật thể đó không có mặt?
 - [ ] Nhịp mật độ có nghỉ không: phân chương, trang editorial, trang hình dẫn
       xen giữa các cụm phân tích dày?
-- [ ] Bảng đo bề mặt đạt ngưỡng cả deck chưa: trung vị W không quá 50%, ít nhất
-      ba phần tư trang nội dung ở W ≤ 55%, không quá hai trang liên tiếp trên
-      55%, không trang nào trên 68% ngoài ngoại lệ đã ghi lý do, mỗi chương từ
-      bốn trang có một trang neo A ≥ 25%? Trang ở vùng xem lại đã trả lời được
-      hai câu về diện tích neo và điểm nhìn ở thumbnail chưa?
+- [ ] Trang nào có vùng trống lớn trong khi nhãn nhỏ hoặc chạm nhau? Phân bổ lại trước khi xuất.
 - [ ] Nhìn contact sheet ở khổ nhỏ: chart nào thành khối đen hoặc khối xám
       không phân biệt được, bảng nào thành vệt xám đều? Những trang đó sửa
       trước khi xuất, kể cả khi số đo của chúng đạt.

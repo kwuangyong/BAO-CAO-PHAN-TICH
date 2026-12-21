@@ -1,0 +1,11 @@
+{
+  "sector":"oil", "section":"BSR     /     DỰ PHÓNG                                      2027–2029",
+  "title":"Lợi nhuận 2029 ước đạt 6.734 tỷ đồng theo biên giữa chu kỳ",
+  "summary":["Mô hình giả định biên EBIT 5,3% và biên lợi nhuận ròng của công ty mẹ 3,5%.",
+             "Dự phóng dựa trên năm 2025. Năm 2026 mới có số liệu 9 tháng nên để trống cả năm."],
+  "periods":[2023,2024,2025,2026,2027,2028,2029], "forecast_start":4,
+  "metrics":[["Doanh thu","Tỷ đồng",[147423,123027,141582,null,171314,184488,195189]],
+             ["Lợi nhuận sau thuế công ty mẹ","Tỷ đồng",[8650,631,5214,null,5910,6365,6734]]],
+  "note":"Mô hình chưa tính vốn nâng cấp 36.397 tỷ đồng, công suất tăng thêm và kỳ bảo dưỡng TA6.",
+  "source":"Nguồn: BSR V5, trang 23  ·  F và cột gạch chéo là dự phóng mô hình  ·  Bản minh họa thiết kế, không phải khuyến nghị đầu tư."
+}

@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080">
+    <title>Lợi nhuận 2029 ước đạt 6.734 tỷ đồng theo biên giữa chu kỳ</title>
+    <defs><pattern id="estimate" width="10" height="10" patternUnits="userSpaceOnUse">
+    <rect width="10" height="10" fill="#FAEFE5"/><path d="M0 10L10 0" stroke="#A64D15" stroke-width="3"/></pattern></defs>
+    <rect width="1920" height="1080" fill="white"/>
+<text x="72" y="65" font-family="Arial, Liberation Sans, sans-serif" font-size="23" font-weight="700" fill="#A64D15" text-anchor="start">BSR     /     DỰ PHÓNG                                      2027–2029</text>
+<path d="M72 90H1848" stroke="#103846" stroke-width="2"/>
+<text x="72" y="166" font-family="Georgia, DejaVu Serif, serif" font-size="49" font-weight="700" fill="#103846" text-anchor="start">Lợi nhuận 2029 ước đạt 6.734 tỷ đồng theo biên giữa chu kỳ</text>
+<text x="72" y="227" font-family="Arial, Liberation Sans, sans-serif" font-size="29" font-weight="500" fill="#293E45" text-anchor="start">Mô hình giả định biên EBIT 5,3% và biên lợi nhuận ròng của công ty mẹ 3,5%.</text>
+<text x="72" y="267" font-family="Arial, Liberation Sans, sans-serif" font-size="29" font-weight="500" fill="#293E45" text-anchor="start">Dự phóng dựa trên năm 2025. Năm 2026 mới có số liệu 9 tháng nên để trống cả năm.</text>
+<text x="72" y="373" font-family="Arial, Liberation Sans, sans-serif" font-size="34" font-weight="700" fill="#103846" text-anchor="start">Doanh thu</text>
+<text x="72" y="412" font-family="Arial, Liberation Sans, sans-serif" font-size="23" font-weight="500" fill="#425663" text-anchor="start">Tỷ đồng</text>
+<path d="M72 805.0h858" stroke="#85969A" stroke-width="2"/>
+<text x="133.28571428571428" y="861" font-family="Arial, Liberation Sans, sans-serif" font-size="23" font-weight="600" fill="#103846" text-anchor="middle">2023</text>
+<rect x="97.74" y="563.3093309561502" width="71.09142857142857" height="241.6906690438498" fill="#103846" stroke="#103846" stroke-width="1"/>
+<text x="133.28571428571428" y="549.3093309561502" font-family="Arial, Liberation Sans, sans-serif" font-size="25" font-weight="700" fill="#103846" text-anchor="middle">147.423</text>
+<text x="255.85714285714286" y="861" font-family="Arial, Liberation Sans, sans-serif" font-size="23" font-weight="600" fill="#103846" text-anchor="middle">2024</text>
+<rect x="220.31142857142856" y="603.3050274349476" width="71.09142857142857" height="201.69497256505232" fill="#103846" stroke="#103846" stroke-width="1"/>
+<text x="255.85714285714286" y="589.3050274349476" font-family="Arial, Liberation Sans, sans-serif" font-size="25" font-weight="700" fill="#103846" text-anchor="middle">123.027</text>
+<text x="378.42857142857144" y="861" font-family="Arial, Liberation Sans, sans-serif" font-size="23" font-weight="600" fill="#103846" text-anchor="middle">2025</text>
+<rect x="342.8828571428572" y="572.8852804205155" width="71.09142857142857" height="232.1147195794845" fill="#103846" stroke="#103846" stroke-width="1"/>
+<text x="378.42857142857144" y="558.8852804205155" font-family="Arial, Liberation Sans, sans-serif" font-size="25" font-weight="700" fill="#103846" text-anchor="middle">141.582</text>
+<text x="501.0" y="861" font-family="Arial, Liberation Sans, sans-serif" font-size="23" font-weight="600" fill="#103846" text-anchor="middle">2026</text>
+<text x="501.0" y="650" font-family="Arial, Liberation Sans, sans-serif" font-size="28" font-weight="500" fill="#53676C" text-anchor="middle">—</text>
+<text x="623.5714285714286" y="861" font-family="Arial, Liberation Sans, sans-serif" font-size="23" font-weight="600" fill="#A64D15" text-anchor="middle">2027F</text>
+<rect x="588.0257142857142" y="524.1415499848865" width="71.09142857142857" height="280.85845001511353" fill="url(#estimate)" stroke="#A64D15" stroke-width="1"/>
+<text x="623.5714285714286" y="510.1415499848865" font-family="Arial, Liberation Sans, sans-serif" font-size="25" font-weight="700" fill="#A64D15" text-anchor="middle">171.314</text>
+<text x="746.1428571428571" y="861" font-family="Arial, Liberation Sans, sans-serif" font-size="23" font-weight="600" fill="#A64D15" text-anchor="middle">2028F</text>
+<rect x="710.5971428571428" y="502.543611576472" width="71.09142857142857" height="302.456388423528" fill="url(#estimate)" stroke="#A64D15" stroke-width="1"/>
+<text x="746.1428571428571" y="488.543611576472" font-family="Arial, Liberation Sans, sans-serif" font-size="25" font-weight="700" fill="#A64D15" text-anchor="middle">184.488</text>
+<text x="868.7142857142857" y="861" font-family="Arial, Liberation Sans, sans-serif" font-size="23" font-weight="600" fill="#A64D15" text-anchor="middle">2029F</text>
+<rect x="833.1685714285713" y="485.0" width="71.09142857142857" height="320.0" fill="url(#estimate)" stroke="#A64D15" stroke-width="1"/>
+<text x="868.7142857142857" y="471.0" font-family="Arial, Liberation Sans, sans-serif" font-size="25" font-weight="700" fill="#A64D15" text-anchor="middle">195.189</text>
+<text x="990" y="373" font-family="Arial, Liberation Sans, sans-serif" font-size="34" font-weight="700" fill="#103846" text-anchor="start">Lợi nhuận sau thuế công ty mẹ</text>
+<text x="990" y="412" font-family="Arial, Liberation Sans, sans-serif" font-size="23" font-weight="500" fill="#425663" text-anchor="start">Tỷ đồng</text>
+<path d="M990 805.0h858" stroke="#85969A" stroke-width="2"/>
+<text x="1051.2857142857142" y="861" font-family="Arial, Liberation Sans, sans-serif" font-size="23" font-weight="600" fill="#103846" text-anchor="middle">2023</text>
+<rect x="1015.7399999999999" y="485.0" width="71.09142857142857" height="320.0" fill="#103846" stroke="#103846" stroke-width="1"/>
+<text x="1051.2857142857142" y="471.0" font-family="Arial, Liberation Sans, sans-serif" font-size="25" font-weight="700" fill="#103846" text-anchor="middle">8.650</text>
+<text x="1173.857142857143" y="861" font-family="Arial, Liberation Sans, sans-serif" font-size="23" font-weight="600" fill="#103846" text-anchor="middle">2024</text>
+<rect x="1138.3114285714287" y="781.6566473988439" width="71.09142857142857" height="23.34335260115607" fill="#103846" stroke="#103846" stroke-width="1"/>
+<text x="1173.857142857143" y="767.6566473988439" font-family="Arial, Liberation Sans, sans-serif" font-size="25" font-weight="700" fill="#103846" text-anchor="middle">631</text>
+<text x="1296.4285714285716" y="861" font-family="Arial, Liberation Sans, sans-serif" font-size="23" font-weight="600" fill="#103846" text-anchor="middle">2025</text>
+<rect x="1260.8828571428573" y="612.1121387283237" width="71.09142857142857" height="192.88786127167631" fill="#103846" stroke="#103846" stroke-width="1"/>
+<text x="1296.4285714285716" y="598.1121387283237" font-family="Arial, Liberation Sans, sans-serif" font-size="25" font-weight="700" fill="#103846" text-anchor="middle">5.214</text>
+<text x="1419.0" y="861" font-family="Arial, Liberation Sans, sans-serif" font-size="23" font-weight="600" fill="#103846" text-anchor="middle">2026</text>
+<text x="1419.0" y="650" font-family="Arial, Liberation Sans, sans-serif" font-size="28" font-weight="500" fill="#53676C" text-anchor="middle">—</text>
+<text x="1541.5714285714284" y="861" font-family="Arial, Liberation Sans, sans-serif" font-size="23" font-weight="600" fill="#A64D15" text-anchor="middle">2027F</text>
+<rect x="1506.0257142857142" y="586.364161849711" width="71.09142857142857" height="218.63583815028903" fill="url(#estimate)" stroke="#A64D15" stroke-width="1"/>
+<text x="1541.5714285714284" y="572.364161849711" font-family="Arial, Liberation Sans, sans-serif" font-size="25" font-weight="700" fill="#A64D15" text-anchor="middle">5.910</text>
+<text x="1664.142857142857" y="861" font-family="Arial, Liberation Sans, sans-serif" font-size="23" font-weight="600" fill="#A64D15" text-anchor="middle">2028F</text>
+<rect x="1628.597142857143" y="569.5317919075144" width="71.09142857142857" height="235.46820809248555" fill="url(#estimate)" stroke="#A64D15" stroke-width="1"/>
+<text x="1664.142857142857" y="555.5317919075144" font-family="Arial, Liberation Sans, sans-serif" font-size="25" font-weight="700" fill="#A64D15" text-anchor="middle">6.365</text>
+<text x="1786.7142857142858" y="861" font-family="Arial, Liberation Sans, sans-serif" font-size="23" font-weight="600" fill="#A64D15" text-anchor="middle">2029F</text>
+<rect x="1751.1685714285716" y="555.8809248554913" width="71.09142857142857" height="249.11907514450868" fill="url(#estimate)" stroke="#A64D15" stroke-width="1"/>
+<text x="1786.7142857142858" y="541.8809248554913" font-family="Arial, Liberation Sans, sans-serif" font-size="25" font-weight="700" fill="#A64D15" text-anchor="middle">6.734</text>
+<rect x="72" y="913" width="1776" height="75" fill="#FAEFE5"/><path d="M72 913v75" stroke="#A64D15" stroke-width="9"/>
+<text x="100" y="961" font-family="Arial, Liberation Sans, sans-serif" font-size="26" font-weight="700" fill="#103846" text-anchor="start">Mô hình chưa tính vốn nâng cấp 36.397 tỷ đồng, công suất tăng thêm và kỳ bảo dưỡng TA6.</text>
+<text x="72" y="1042" font-family="Arial, Liberation Sans, sans-serif" font-size="20" font-weight="500" fill="#425663" text-anchor="start">Nguồn: BSR V5, trang 23  ·  F và cột gạch chéo là dự phóng mô hình  ·  Bản minh họa thiết kế, không phải khuyến nghị đầu tư.</text>
+</svg>
