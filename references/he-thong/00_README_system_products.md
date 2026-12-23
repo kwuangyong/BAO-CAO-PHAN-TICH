@@ -1,0 +1,18 @@
+# ASEANSC Investment AI Pilot / Research AI và sản phẩm định kỳ
+## Kiến trúc và quy trình
+- Có file nguồn kiến trúc Research AI V1.0-RC, V1.3.0 Central Dataset, V1.4.0 Valuation Update; Pilot patches v1.2.0 router, v1.2.1 quality, v1.2.2 artifact verification; Oracle/ALGO V0.4.12 và V0.4.13 DATA_DICTIONARY; Driver–KPI–Proxy SQLite.
+- Phân biệt cấu trúc thiết kế/khai báo schema với tình trạng thật của Oracle. V0.4.13 ghi rõ mapping code-derived, không phải kiểm chứng runtime; LATEST_SNAPSHOT không PIT; STRICT_PUBLICATION cần bằng chứng ngày công bố. Không tự đổi thiếu thành số 0.
+- Theo yêu cầu vận hành của người dùng: GENERATOR tổng hợp tăng trưởng doanh thu, lợi nhuận, biên, tài chính, định giá, catalyst, rủi ro; CRITIC phản biện bằng chứng, tính hợp lý nền so sánh, đã phản ánh vào giá hay chưa; OPTIMIZER viết lại luận điểm→số liệu→hàm ý, 100% tiếng Việt, không bịa. Chỉ tự gọi kết quả production nếu gate và evidence xác nhận.
+- Các file trong ARCHITECTURE chứa toàn văn tài liệu/skill/schema được truy xuất. Không sao chép secrets, access tokens, URI/mật khẩu DB, config tài khoản hoặc bộ cài thực thi vào AI mới. 
+## Sản phẩm định kỳ
+- Bản tin sáng/trưa/chiều: V34_20TH_FIXED_EXPORT giữ core cũ; theo chỉ đạo ngày 23/12 xuất ảnh vào I:\My Drive\Daily\SANG, tên file không đổi theo ngày. Bản trích hàm render trong PERIODIC không phải app thực thi hoàn chỉnh.
+- Cập nhật VN-Index 11:40 và 14:55 giờ Việt Nam theo lịch sử; giải thích tác nhân, nhóm chi phối (ngoại/tự doanh/nội), top mua/bán, tránh nguyên nhân suy diễn.
+- Nhận định tuần: 2 đoạn, mỗi đoạn khoảng 4 câu; đoạn 1 trạng thái tuần trước và nguyên nhân, đoạn 2 dự báo tuần mới, mức cần theo dõi và hành động; thêm tiêu đề chính và tiêu đề phụ về luận điểm.
+- Lịch sự kiện: Thứ Sáu 15:00; ngày GDKHQ, mã, tỷ lệ, ĐKCC, thanh toán; PMI, CPI, GDP, ETF; quốc tế Fed/BLS/BEA; bố cục 16:9 nền trắng. Có mẫu PPTX gốc và code kết xuất lịch.
+- Multi-Asset V1.3: chỉ đạo 23/12 giữ nguyên theme gốc và trang 1, 6, 19; tái cấu trúc 16 trang nội dung, 180–250 từ trang phân tích, 250–350 từ trang chiến lược khi đủ dữ liệu, cân bằng text và 2–3 bảng/biểu, bố cục linh hoạt, không bịa số; render từng trang. Đây là brief riêng, không phải quy chuẩn cứng toàn bộ 20th.
+- V31 định lượng 3–6 tháng: xem file QUANT, các default nguyên văn và hàm ranking/deployment; không dùng thứ hạng như khuyến nghị ngoài gate.
+## Script và Video
+**KHÔNG CÓ FILE GỐC** riêng mang đúng tên “ASEANSC Script – Final Editorial Standard V1.0”. Có mẫu kịch bản La bàn đầu tư V11.0 FINAL, script short, Investment Editorial Standard V2.0.10 là chuẩn khác, và source kịch bản master video. Lịch sử đã thống nhất: La bàn đầu tư 2027 60 phút (3 phút dự phòng), 9 phần, 27–32 lượt thoại, 4.800–5.000 chữ, Host ~30%, Speaker đọc nguyên văn đoạn phía trên slide, Q&A gợi ý; không áp máy móc cho mọi livestream.
+- Video Factory V2.10 RC9 có file gốc workflow; các patch V3.2.10 và V3.2.11 có tài liệu QA và mô tả bổ sung, không coi patch là bundle đầy đủ.
+- Chỉ đạo lịch sử: Real Photo Only, Full-Screen, không subtitle dài, Smart Annotation, logo ASEAN Securities góc trái, nền trắng, 9:16/4K/30fps; long 180–240 giây, short 60–90 giây. **Phân biệt bản**: RC9 workflow nghiêm hơn (không highlight hoặc subtitle; chỉ short locked KPI/source label/brand; ưu tiên danh sách overlay rỗng); README cũ ghi 1080×1920/30 FPS; không coi chỉ đạo 4K đương nhiên đã đạt native 4K. Chọn theo phiên bản và brief hiện hành, kiểm pixel thật, quyền ảnh, voice, nhịp, decoded MP4, brand và approval.
+- KHÔNG CÓ FILE GỐC riêng cho toàn bộ thông số thumbnail/giọng đọc cuối cùng của Script V1.0. Đọc audio/director/editorial/reference/clean-photo workflows gốc trong VIDEO để biết các tiêu chí thật, không tự thêm tốc độ nói cụ thể hay font thumbnail.
