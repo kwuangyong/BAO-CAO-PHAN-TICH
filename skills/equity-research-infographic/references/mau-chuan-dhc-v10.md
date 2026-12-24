@@ -5,6 +5,17 @@ của giám đốc khối phòng ngày 24/12/2026. Gói đầy đủ ở
 `examples/dhc-mau-chuan-giam-doc/` gồm hệ thiết kế, bản đồ 38 trang và đối
 chiếu chuẩn hiện hành. File này chỉ giữ phần áp dụng khi dựng báo cáo.
 
+## Thứ tự ưu tiên người dùng chốt 24/12/2026
+
+Lấy kiến trúc quyết định của giám đốc khối trước, rồi mới đến chuẩn của người
+dùng. Kiến trúc của giám đốc gánh cấu trúc và thứ tự đọc của báo cáo; chuẩn
+của người dùng gánh cách sản xuất và kiểm chứng gồm sàn chữ 25/32, mặt báo
+cáo sạch kèm truy vết nội bộ, palette theo ngành, thuật ngữ tiếng Việt, hình
+trực quan xuyên suốt, mô hình Excel sống, hồi quy khóa giả định và lớp chữ
+search/copy được. Khuyến nghị, giá mục tiêu và vùng hành động chỉ trình bày
+kiểu mẫu này khi brief hoặc mô hình đã chốt con số; không tự sinh giá mục
+tiêu để lấp bìa.
+
 ## Kiến trúc lập luận bảy lớp
 
 1. Quyết định là gì: bìa và hai trang tóm tắt nêu luận điểm, hành động, dự

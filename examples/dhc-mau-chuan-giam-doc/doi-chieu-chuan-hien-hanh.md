@@ -55,9 +55,21 @@ dùng, rồi ràng buộc ASEANSC hiện hành, rồi tài liệu gốc và mẫ
   bản báo cáo đó và thời điểm đó. Không mang sang báo cáo khác, không trộn với
   các bản DHC khác; mỗi lần dùng phải kiểm chứng lại từ tài liệu gốc hiện hành.
 
-## Kết luận áp dụng
+## Kết luận áp dụng — thứ tự ưu tiên người dùng chốt 24/12/2026
 
-Dùng mẫu này làm chuẩn về **kiến trúc lập luận và nhịp trang** cho báo cáo
-doanh nghiệp sản xuất: quyết định trước, cơ chế ở giữa, định giá nhìn thấy
-được, ngưỡng bác bỏ ở cuối. Giữ chuẩn hiện hành về cỡ chữ, mặt báo cáo sạch,
-palette theo ngành, thuật ngữ tiếng Việt và kỷ luật không tự đặt giá mục tiêu.
+**Lấy kiến trúc quyết định của giám đốc khối trước, rồi mới đến chuẩn của
+người dùng.** Cụ thể:
+
+1. **Kiến trúc quyết định của giám đốc khối gánh cấu trúc và thứ tự đọc:**
+   quyết định và hành động ở bìa cùng hai trang tóm tắt, chuỗi doanh nghiệp
+   là ai, cỗ máy vận hành, thị trường, tiền và dự phóng, mỗi luận điểm một
+   trang, định giá bằng công thức nhìn thấy được kèm kiểm chứng chéo, rủi ro
+   thành ngưỡng và thang hành động ở cuối.
+2. **Chuẩn của người dùng gánh cách sản xuất và kiểm chứng:** sàn chữ 25/32,
+   mặt báo cáo sạch kèm truy vết nội bộ, palette theo ngành, thuật ngữ tiếng
+   Việt, hình trực quan xuyên suốt, mô hình Excel sống, hồi quy khóa giả định
+   và lớp chữ search/copy được.
+3. Kiến trúc quyết định không tự sinh con số quyết định: khuyến nghị, giá mục
+   tiêu và vùng hành động chỉ trình bày kiểu mẫu giám đốc khi brief hoặc mô
+   hình đã chốt các con số đó; chưa chốt thì giữ kịch bản và ngưỡng kiểm
+   chứng, không bịa giá mục tiêu để lấp bìa.
