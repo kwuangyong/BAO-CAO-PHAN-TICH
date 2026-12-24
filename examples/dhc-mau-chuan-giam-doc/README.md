@@ -6,14 +6,15 @@ Gói mẫu học đúc kết từ bản PDF 38 trang khổ 16:9 do người dùn
 
 ## Phạm vi gói này
 
-- Chỉ gồm văn bản phương pháp: hệ thiết kế, bản đồ 38 trang theo loại trang,
-  và đối chiếu với chuẩn hiện hành của pipeline.
-- Không kèm PDF, ảnh trang, mô hình hay bảng số của báo cáo gốc. File PDF là
-  nhị phân, công cụ đẩy repo chỉ nhận văn bản UTF-8; đồng thời repo này công
-  khai nên không đưa nguyên báo cáo khuyến nghị của phòng lên đây.
-- Không chép khuyến nghị, giá mục tiêu, vùng mua hay dự phóng của bản gốc vào
-  gói mẫu. Các con số đó thuộc brief của từng báo cáo, không phải chuẩn
-  thiết kế.
+- Gồm văn bản phương pháp: hệ thiết kế, bản đồ 38 trang theo loại trang, và
+  đối chiếu với chuẩn hiện hành của pipeline.
+- Kèm PDF gốc `1_BCPT_DHC_2026_ASEANSC_v10_compressed.pdf` (38 trang) để đối
+  chiếu trực tiếp từng trang với bản đúc kết. Người dùng đã chốt đưa cả PDF
+  lên repo này ngày 24/12/2026 sau khi được cảnh báo repo công khai và bản gốc
+  chứa khuyến nghị của phòng.
+- Văn bản phương pháp không chép khuyến nghị, giá mục tiêu, vùng mua hay dự
+  phóng của bản gốc. Các con số đó thuộc brief của từng báo cáo, không phải
+  chuẩn thiết kế.
 
 ## Cách dùng
 
