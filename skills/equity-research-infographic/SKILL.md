@@ -57,6 +57,7 @@ cục của nó sang ngành khác.
 | Chọn hình, icon hoặc bộ ảnh cho một mã cụ thể | `references/visuals-by-business.md` — chọn cảnh theo mô hình kinh doanh, mã và câu hỏi của trang; nếu brief chỉ cần ảnh thì giao từng tài sản rời |
 | Muốn xem hướng editorial thử nghiệm và mẫu cột SVG vector | `references/editorial-v6.md` cùng `templates/editorial.py` — phần đã được kiểm chứng (nền trắng, màu nhấn cục bộ, ô trống năm dở dang, minh họa liền mạch) đã vào chuẩn chính ở bản v7; hai trang thử và asset rời của hướng này nằm ở `examples/bsr-bao-cao-tu-dong/v6/` và vẫn là tài liệu tham chiếu |
 | Trước khi xuất mỗi slide và cả deck | `references/qa-checklist.md` — Design QA + Financial QA |
+| Viết chữ trên mặt báo cáo, và QA thuật ngữ trước khi xuất | `references/thuat-ngu-viet-hoa.md` — bảng quy đổi thuật ngữ Anh sang Việt và danh sách quét phải bằng 0 |
 | Người dùng giao brief, hoặc bạn cần brief chuẩn | `references/brief-mau.md` |
 | Viết code vẽ | `templates/report_common.py` — design system dùng chung, gồm hàm hòa ảnh bìa |
 
@@ -643,3 +644,13 @@ Trang luận điểm không lặp KPI của tóm tắt dưới dạng khác. Khi
 ### Giọng văn luận điểm: tích cực dứt khoát, rủi ro tách riêng
 
 Mặc định trang luận điểm viết theo hướng tích cực dứt khoát: khẳng định rõ vì sao là cơ hội, mỗi trụ là câu khẳng định có bằng chứng số và cơ chế, không nước đôi ("có thể nhưng...", "cần theo dõi thêm"). Rủi ro, yếu tố bất lợi và điều kiện làm luận điểm sai nằm ở phần rủi ro riêng, không pha vào luận điểm. Ranh giới trung thực không đổi: số không bịa, giả định ở trang định giá, giới hạn mô hình ở trang định giá/công bố — giới hạn không bị giấu khỏi báo cáo, chúng chỉ không nằm trong trang luận điểm. Khi người dùng chỉ định quan điểm khác cho một mã cụ thể (ví dụ THEO DÕI), luận điểm theo quan điểm đó.
+
+## Thuật ngữ trên mặt báo cáo: ưu tiên tiếng Việt
+
+- Mặt báo cáo (tiêu đề, nhãn biểu đồ, chú thích, mục lục, đoạn văn) ưu tiên tiếng Việt: peers là doanh nghiệp so sánh, catalyst là sự kiện xúc tác, governance là quản trị doanh nghiệp, driver là động lực, proxy là biến đại diện, free float là cổ phiếu tự do chuyển nhượng. Bảng quy đổi đầy đủ và danh sách quét QA nằm ở `references/thuat-ngu-viet-hoa.md`, đọc file đó trước khi viết chữ trên trang.
+
+- Chỉ giữ tiếng Anh cho tên riêng và viết tắt phổ biến không có bản dịch gọn (DCF, WACC, EPS, P/E, P/B, EV/EBITDA, Qc/Qm/Pc, MW, kWh). Thuật ngữ kỹ thuật còn lại ghi rõ nghĩa tiếng Việt ngay cạnh lần đầu xuất hiện.
+
+- Tên file, tên biến, mã nguồn và ghi chú nội bộ giữ tiếng Anh bình thường; quy tắc chỉ áp cho chữ người đọc nhìn thấy. Trong tài liệu skill, tên loại biểu đồ ghi tiếng Việt trước, tiếng Anh trong ngoặc một lần để tra cứu; nhãn trên trang chỉ dùng tiếng Việt.
+
+- QA trước khi xuất: quét text PDF với danh sách thuật ngữ cấm trong `references/thuat-ngu-viet-hoa.md`, kết quả phải bằng 0 (trừ tên riêng và viết tắt được giữ). Còn thuật ngữ tiếng Anh trên mặt báo cáo là lỗi chặn xuất, sửa chữ chứ không thu nhỏ hay giấu nhãn.
